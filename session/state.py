@@ -22,14 +22,22 @@ class ReasoningState:
     question: str
     goal: Optional[Goal] = None
     wm_lines: list[str] = field(default_factory=list)
+    remaining_budget: float = 0.0
 
     @classmethod
-    def from_kernel(cls, kernel: Any, session_id: str, question: str) -> "ReasoningState":
+    def from_kernel(
+        cls,
+        kernel: Any,
+        session_id: str,
+        question: str,
+        remaining_budget: float = 0.0,
+    ) -> "ReasoningState":
         return cls(
             session_id=session_id,
             question=question,
             goal=kernel.goal,
             wm_lines=list(kernel.wm),
+            remaining_budget=remaining_budget,
         )
 
     def format_wm(self) -> str:

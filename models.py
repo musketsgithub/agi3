@@ -155,7 +155,6 @@ def compute_token_probability(generated_ids: torch.Tensor, scores: tuple) -> flo
     """
     log_prob = 0.0
     for token_id, score in zip(generated_ids, scores):
-        # score is (batch_size, vocab_size) — take first batch element
         log_prob += torch.log_softmax(score[0], dim=-1)[token_id].item()
     return math.exp(log_prob)
 
@@ -220,7 +219,7 @@ class ValueHead(nn.Module):
     """
     Scalar value estimate in [0, 1].
     Reads last hidden state, concatenates [joint_p, max_sigma, n_steps].
-    remaining_budget already injected into trunk residual stream.
+    remaining_budget injected into trunk residual stream via budget hook.
     """
 
     def __init__(self, trunk: PNSRTrunk, config: ModelConfig):
@@ -321,6 +320,9 @@ class GeneratorModel:
     Separate causal LM for artifact generation.
     No probability heads — pure autoregressive generation.
     Receives full WM as context via make_generator_fn.
+
+    capture_log_probs=True stores per-token log probs in self.last_log_probs
+    after each generation call — used by RL rollout collector.
     """
 
     def __init__(self, config: ModelConfig):
@@ -330,9 +332,13 @@ class GeneratorModel:
             config.base_model_name,
             torch_dtype=torch.bfloat16,
         )
+        self.last_log_probs: list[float] = []
 
-    def make_generator_fn(self, goal_line: str):
+    def make_generator_fn(self, goal_line: str, capture_log_probs: bool = False):
         """Returns generator_fn(id, state) compatible with kernel.admit_generate."""
+        # Reset at factory time so stale probs are never read if generate is never called
+        self.last_log_probs = []
+
         def generator_fn(artifact_id: str, state: "ReasoningState") -> str:
             text = (
                 f"Artifact to generate: {artifact_id}\n\n"
@@ -346,8 +352,19 @@ class GeneratorModel:
                     **inputs,
                     max_new_tokens=self.config.max_new_tokens_generator,
                     do_sample=True,
+                    output_scores=capture_log_probs,
+                    return_dict_in_generate=True,
                 )
             prompt_len = inputs['input_ids'].shape[1]
-            generated = output[0][prompt_len:]
+            generated = output.sequences[0][prompt_len:]
+
+            if capture_log_probs and output.scores:
+                log_probs = []
+                for token_id, score in zip(generated, output.scores):
+                    lp = torch.log_softmax(score[0], dim=-1)[token_id].item()
+                    log_probs.append(lp)
+                self.last_log_probs = log_probs
+
             return self.tokenizer.decode(generated, skip_special_tokens=True).strip()
+
         return generator_fn

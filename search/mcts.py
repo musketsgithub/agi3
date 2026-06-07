@@ -9,6 +9,11 @@ Flow:
 5. Steps 2-4 repeat until budget exhausted
 
 Per-level: each session runs its own MCTS instance.
+
+Trajectory logging:
+  self.trajectory records one entry per expansion step along the best-child
+  path, capturing log_prob, value, cost_log_prob, and remaining_budget at
+  the time of selection. Used by RolloutCollector for RL training.
 """
 from __future__ import annotations
 import copy
@@ -34,13 +39,8 @@ from session.state import ReasoningState
 
 class PolicySkeleton:
     def propose(
-        self, state: ReasoningState, k: int, remaining_budget: Optional[float] = None
+        self, state: ReasoningState, k: int, remaining_budget: float = 0.0
     ) -> list[tuple[str, float, bool, Optional[float]]]:
-        """
-        Returns list of (candidate_line, token_probability, commit_flag, cost_estimate).
-        cost_estimate is set only for SUBGOAL candidates (predicted total steps),
-        None for all other candidates. Comes from cost head on same forward pass.
-        """
         raise NotImplementedError
 
 
@@ -51,6 +51,7 @@ class ValueSkeleton:
         joint_p: float,
         max_sigma: float,
         n_steps: int,
+        remaining_budget: float = 0.0,
     ) -> float:
         raise NotImplementedError
 
@@ -59,7 +60,7 @@ class ProbabilitySkeleton:
     def score(
         self,
         state: ReasoningState,
-        candidate,   # Triple or Rule
+        candidate,
     ) -> tuple[float, float]:
         raise NotImplementedError
 
@@ -89,7 +90,7 @@ class ScoreCache:
 
 @dataclass
 class MCTSNode:
-    kernel_snapshot: dict  # plain dict copy of kernel.__dict__
+    kernel_snapshot: dict
     p_prior: float = 0.5
     q_value: float = 0.0
     n_visits: int = 0
@@ -97,7 +98,7 @@ class MCTSNode:
     is_terminal: bool = False
     goal_result: Optional[GoalResult] = None
     pending_subgoals: list[Subgoal] = field(default_factory=list)
-    subgoal_cost_estimates: list[float] = field(default_factory=list)  # parallel to pending_subgoals
+    subgoal_cost_estimates: list[float] = field(default_factory=list)
 
     def ucb(self, parent_n: int, c: float = 1.4) -> float:
         if self.n_visits == 0:
@@ -117,7 +118,7 @@ class MCTSNode:
 class MCTSResult:
     success: bool
     goal_result: Optional[GoalResult]
-    best_kernel: Optional[dict]  # plain dict copy of kernel.__dict__
+    best_kernel: Optional[dict]
     best_joint_p: float = 0.0
     best_max_sigma: float = 1.0
     total_steps: int = 0
@@ -126,16 +127,29 @@ class MCTSResult:
 
 
 # ---------------------------------------------------------------------------
+# Trajectory entry
+# ---------------------------------------------------------------------------
+
+@dataclass
+class TrajectoryStep:
+    """One expansion step recorded for RL training."""
+    session_id: str
+    log_prob: float         # log token_p of the best child selected this expansion
+    value: float            # value estimate of that child
+    cost_log_prob: float    # log token_p if child was SUBGOAL, else 0.0
+    remaining_budget: float
+
+
+# ---------------------------------------------------------------------------
 # MCTS
 # ---------------------------------------------------------------------------
 
 class MCTS:
     """
-    Per-level MCTS with time budget.
+    Per-level MCTS with LLM call budget.
 
     COMMIT handling: when policy emits [COMMIT] on a goal-satisfying fact,
     search pauses, subgoals run, search resumes from current node.
-    This repeats whenever COMMIT is emitted on a goal-satisfying fact.
     """
 
     def __init__(
@@ -143,13 +157,13 @@ class MCTS:
         session_id: str,
         question: str,
         kernel: Kernel,
-        policy,          # PolicySkeleton or PolicyHead
-        value,           # ValueSkeleton or ValueHead
-        probability,     # ProbabilitySkeleton
+        policy,
+        value,
+        probability,
         max_llm_calls: int,
         k: int = 4,
         c: float = 1.4,
-        budget_multiplier: float = 2.0,  # scales cost_estimate -> llm_calls
+        budget_multiplier: float = 2.0,
         child_mcts_factory: Optional[Callable] = None,
         on_generate: Optional[Callable] = None,
     ):
@@ -172,9 +186,12 @@ class MCTS:
         self.best_node: Optional[MCTSNode] = None
         self.current_node: MCTSNode = self.root
         self.total_steps = 0
-        self.llm_calls_used = 0       # forward passes consumed
+        self.llm_calls_used = 0
         self.commit_requested = False
         self.leave_requested = False
+
+        # Trajectory log — one entry per expansion, best child each time
+        self.trajectory: list[TrajectoryStep] = []
 
     def run(self) -> MCTSResult:
         start = time.time()
@@ -183,12 +200,10 @@ class MCTS:
         while True:
             self._run_search(resume_from=resume_from)
 
-            # Run subgoals if any pending on best node
             post_subgoal_node = None
             if self.best_node is not None and self.best_node.pending_subgoals:
                 post_subgoal_node = self._run_subgoals(self.best_node)
 
-            # Stop if budget exhausted, goal found, or LEAVE requested
             if self.llm_calls_used >= self.max_llm_calls:
                 break
             if self.leave_requested:
@@ -198,7 +213,6 @@ class MCTS:
             ):
                 break
 
-            # Resume from post-subgoal node if subgoals ran, else from current
             resume_from = post_subgoal_node if post_subgoal_node is not None else self.current_node
             self.commit_requested = False
         self.leave_requested = False
@@ -213,9 +227,7 @@ class MCTS:
                     "This is a training failure — policy must always propose GOAL first."
                 )
             else:
-                logging.warning(
-                    "MCTS failed: budget exhausted without satisfying goal."
-                )
+                logging.warning("MCTS failed: budget exhausted without satisfying goal.")
             return MCTSResult(
                 success=False,
                 goal_result=None,
@@ -233,7 +245,6 @@ class MCTS:
         return self.best_result
 
     def _run_search(self, resume_from: Optional[MCTSNode] = None):
-        """Run iterations until LLM call budget exhausted or COMMIT triggered."""
         start_node = resume_from
         while self.llm_calls_used < self.max_llm_calls:
             self._restore(start_node)
@@ -248,7 +259,6 @@ class MCTS:
                 break
 
     def _select(self, node: MCTSNode, path: Optional[list[MCTSNode]] = None) -> tuple[MCTSNode, list[MCTSNode]]:
-        """Walk tree selecting best child by UCB until leaf. Returns (leaf, path)."""
         if path is None:
             path = []
         path.append(node)
@@ -260,10 +270,8 @@ class MCTS:
         return self._select(best, path)
 
     def _expand_and_evaluate(self, node: MCTSNode) -> float:
-        """Expand leaf node, evaluate children, return best value."""
         self._restore(node)
 
-        # Check terminal
         goal_result = self.kernel.check_goal()
         if goal_result.satisfied:
             node.is_terminal = True
@@ -274,10 +282,10 @@ class MCTS:
         if not node.is_leaf():
             return node.q_value
 
-        # Expand — policy returns (line, token_p, commit_flag)
-        state = self._build_state()
-        candidates = self.policy.propose(state, self.k)
-        self.llm_calls_used += self.k  # k independent policy/value forward passes
+        remaining = max(0.0, float(self.max_llm_calls - self.llm_calls_used))
+        state = self._build_state(remaining)
+        candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+        self.llm_calls_used += self.k
 
         # Deduplicate
         seen = set()
@@ -289,7 +297,9 @@ class MCTS:
 
         wm_h = _wm_hash(self.kernel.wm)
         best_value = 0.0
-        # Snapshot parent state — all candidates must fork from same parent
+        best_child_log_prob = 0.0
+        best_child_cost_log_prob = 0.0
+        best_child_value = 0.0
         parent_snapshot = copy.deepcopy(self.kernel.__dict__)
 
         for raw, token_p, commit_flag, cost_est in unique:
@@ -303,9 +313,8 @@ class MCTS:
             tag, obj = parsed
 
             p_epistemic, sigma = self._score(tag, obj, state, wm_h)
-            p_prior = token_p  # UCB prior — how good a move is this
+            p_prior = token_p
 
-            # Build child kernel — always fork from parent, not previous child
             self._restore_from_snapshot(parent_snapshot)
             child_kernel = Kernel.__new__(Kernel)
             child_kernel.__dict__ = copy.deepcopy(parent_snapshot)
@@ -319,11 +328,9 @@ class MCTS:
 
             self._admit(child_kernel, tag, obj, p_epistemic, sigma, state)
 
-            # LEAVE — signal set after _admit handles kernel admission
             if tag == "LEAVE":
                 self.leave_requested = True
 
-            # Check if this step satisfies the goal AND has COMMIT flag
             if commit_flag:
                 child_kernel.session_id = self.session_id
                 goal_check = child_kernel.check_goal()
@@ -338,32 +345,39 @@ class MCTS:
             )
 
             self._restore(child)
-            child_state = self._build_state()
+            child_state = self._build_state(remaining)
             joint_p, max_sigma, n_steps = self.kernel.session_stats(self.session_id)
-            v = self.value.evaluate(child_state, joint_p, max_sigma, n_steps)
+            v = self.value.evaluate(child_state, joint_p, max_sigma, n_steps, remaining_budget=remaining)
             child.q_value = v
             child.n_visits = 0
             node.children.append(child)
 
             if v > best_value:
                 best_value = v
+                best_child_log_prob = math.log(max(token_p, 1e-8))
+                best_child_cost_log_prob = math.log(max(token_p, 1e-8)) if tag == "SUBGOAL" else 0.0
+                best_child_value = v
 
         node.q_value = best_value
+
+        # Record trajectory step for the expansion we just did
+        if node.children:
+            self.trajectory.append(TrajectoryStep(
+                session_id=self.session_id,
+                log_prob=best_child_log_prob,
+                value=best_child_value,
+                cost_log_prob=best_child_cost_log_prob,
+                remaining_budget=remaining,
+            ))
+
         return best_value
 
     def _backpropagate(self, path: list[MCTSNode], value: float):
-        """Walk path from leaf to root updating Q values."""
         for node in reversed(path):
             node.q_value = (node.q_value * node.n_visits + value) / (node.n_visits + 1)
             node.n_visits += 1
 
     def _run_subgoals(self, node: MCTSNode) -> Optional[MCTSNode]:
-        """
-        Run pending subgoals as child MCTSs in order.
-        Each child starts from the previous child's final kernel state.
-        After all subgoals complete, creates a new MCTSNode and attaches
-        it as a child of node. Returns the new node, or None if none ran.
-        """
         if self.child_mcts_factory is None:
             return None
         self._restore(node)
@@ -388,7 +402,6 @@ class MCTS:
         return post_subgoal_node
 
     def _score(self, tag: str, obj, state: ReasoningState, wm_h: str) -> tuple[float, float]:
-        """Score with probability model. Structural steps get P=1.0, sigma=0.0."""
         if tag in ("GOAL", "GOAL_NEGATED", "GIVEN", "CREATE",
                    "SUBGOAL", "GENERATE", "PRIMITIVE", "LEAVE", "COMMIT", "SCOPE"):
             return 1.0, 0.0
@@ -400,7 +413,7 @@ class MCTS:
 
         if tag in ("FACT", "NEGATED_FACT", "RULE"):
             result = self.probability.score(state, obj)
-            self.llm_calls_used += 1  # one probability model forward pass
+            self.llm_calls_used += 1
         else:
             result = (0.9, 0.05)
 
@@ -433,7 +446,7 @@ class MCTS:
             if self.on_generate:
                 self.on_generate(obj, kernel, state)
         elif tag == "SCOPE":
-            pass  # informational only — already in WM, never re-admitted
+            pass
         elif tag == "LEAVE":
             kernel.admit_leave()
 
@@ -441,11 +454,12 @@ class MCTS:
         self._restore_from_snapshot(node.kernel_snapshot)
 
     def _restore_from_snapshot(self, snapshot: dict):
-        # snapshot is already a clean copy — just assign new deepcopy for isolation
         self.kernel.__dict__ = {k: copy.deepcopy(v) for k, v in snapshot.items()}
 
-    def _build_state(self) -> ReasoningState:
-        return ReasoningState.from_kernel(self.kernel, self.session_id, self.question)
+    def _build_state(self, remaining_budget: float = 0.0) -> ReasoningState:
+        return ReasoningState.from_kernel(
+            self.kernel, self.session_id, self.question, remaining_budget
+        )
 
     def _update_best(self, node: MCTSNode):
         if node.goal_result is None:
@@ -459,7 +473,7 @@ class MCTS:
             self.best_result = MCTSResult(
                 success=True,
                 goal_result=node.goal_result,
-                best_kernel=node.kernel_snapshot,  # already a plain dict copy
+                best_kernel=node.kernel_snapshot,
                 best_joint_p=jp,
                 best_max_sigma=ms,
             )
@@ -479,11 +493,6 @@ def make_child_factory(
     budget_multiplier: float = 2.0,
     on_generate=None,
 ):
-    """
-    Returns a recursive child_mcts_factory for use with MCTS.
-    The factory creates a child MCTS for each subgoal, passing itself
-    as the child_mcts_factory so nesting works to arbitrary depth.
-    """
     def factory(subgoal, kernel, max_llm_calls: int) -> MCTSResult:
         child = MCTS(
             session_id=subgoal.id,
@@ -496,7 +505,7 @@ def make_child_factory(
             k=k,
             c=c,
             budget_multiplier=budget_multiplier,
-            child_mcts_factory=factory,  # recursive
+            child_mcts_factory=factory,
             on_generate=on_generate,
         )
         return child.run()
