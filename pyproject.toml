@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pnsr"
+version = "0.1.0"
+description = "Probabilistic Neuro-Symbolic Reasoning System"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.35.0",
+    "accelerate>=0.24.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[tool.setuptools]
+py-modules = ["prompts", "api_prompts", "models", "inference", "config", "main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "kernel*",
+    "policy*",
+    "probability*",
+    "search*",
+    "session*",
+    "training*",
+]
+
+[project.scripts]
+pnsr = "main:main"

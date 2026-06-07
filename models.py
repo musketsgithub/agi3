@@ -73,7 +73,7 @@ class BudgetInjectionHook:
 
     def __call__(self, module, input, output):
         hidden_states = output[0] if isinstance(output, tuple) else output
-        injection = self.remaining_budget * self.budget_projection
+        injection = self.remaining_budget * self.budget_projection.to(hidden_states.device)
         hidden_states = hidden_states + injection
         if isinstance(output, tuple):
             return (hidden_states,) + output[1:]
