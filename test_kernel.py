@@ -379,7 +379,7 @@ class TestCreateAndSubgoal:
 
 class TestAdmitGenerate:
 
-    def _gen(self, id, wm):
+    def _gen(self, id, state):
         return "This is the generated essay content."
 
     def test_generate_stores_text(self):
@@ -425,29 +425,28 @@ class TestAdmitGenerate:
 
 class TestDerivationChain:
 
-    def test_joint_probability_only_chain(self):
+    def test_joint_probability_from_satisfying_entry(self):
         """
-        Joint probability must only include facts in the derivation chain,
-        not all facts in belief state.
+        joint_probability is read directly from the satisfying entry.
+        p propagates via _fire_rule multiplication — no chain walk needed.
+        Irrelevant facts do not contribute.
         """
         k = Kernel()
         k.admit_goal(Goal(Triple(Const("C"), Const("is"), Const("true"))))
-        # Fact in chain
         k.admit_fact(Triple(Const("A"), Const("is"), Const("true")), p=0.9, sigma2=0.0)
         k.admit_rule(Rule(
             premises=[Triple(Const("A"), Const("is"), Const("true"))],
             conclusion=Triple(Const("C"), Const("is"), Const("true")), p=1.0,
         ))
-        # Irrelevant fact NOT in chain
+        # Irrelevant fact — must not affect result
         k.admit_fact(Triple(Const("X"), Const("is"), Const("irrelevant")), p=0.1, sigma2=0.0)
 
         result = k.check_goal()
         assert result.satisfied
-        # Chain: A (p=0.9) and C derived from A (p=1.0*0.9=0.9) — joint=0.81
-        # X (p=0.1) is NOT in chain and must not contribute
-        assert abs(result.joint_probability - 0.81) < 1e-6
+        # C.p = 1.0 * 0.9 = 0.9 (rule.p * premise.p)
+        assert abs(result.joint_probability - 0.9) < 1e-6
 
-    def test_derivation_chain_tracks_premises(self):
+    def test_multi_premise_probability_propagates(self):
         k = Kernel()
         k.admit_goal(Goal(Triple(Const("C"), Const("is"), Const("true"))))
         a = Triple(Const("A"), Const("is"), Const("true"))
@@ -455,17 +454,26 @@ class TestDerivationChain:
         c = Triple(Const("C"), Const("is"), Const("true"))
         k.admit_fact(a, p=0.9, sigma2=0.0)
         k.admit_fact(b, p=0.8, sigma2=0.0)
+        k.admit_rule(Rule(premises=[a, b], conclusion=c, p=1.0))
+        result = k.check_goal()
+        assert result.satisfied
+        # C.p = 1.0 * 0.9 * 0.8 = 0.72
+        assert abs(result.joint_probability - 0.72) < 1e-6
+
+    def test_max_sigma_propagates(self):
+        k = Kernel()
+        k.admit_goal(Goal(Triple(Const("C"), Const("is"), Const("true"))))
+        k.admit_fact(Triple(Const("A"), Const("is"), Const("true")), p=0.9, sigma2=0.1)
+        k.admit_fact(Triple(Const("B"), Const("is"), Const("true")), p=0.8, sigma2=0.4)
         k.admit_rule(Rule(
-            premises=[a, b],
-            conclusion=c, p=1.0,
+            premises=[Triple(Const("A"), Const("is"), Const("true")),
+                      Triple(Const("B"), Const("is"), Const("true"))],
+            conclusion=Triple(Const("C"), Const("is"), Const("true")), p=1.0, sigma2=0.0,
         ))
         result = k.check_goal()
         assert result.satisfied
-        # Chain: A, B, C — joint = 0.9 * 0.8 * (0.9*0.8) = wrong
-        # Actually chain is just A and B as premises, C is derived
-        # C.p = 0.9 * 0.8 = 0.72, chain entries = {A, B, C}
-        # joint = 0.9 * 0.8 * 0.72
-        assert abs(result.joint_probability - 0.9 * 0.8 * 0.72) < 1e-6
+        # max sigma in chain = max(0.0_rule, 0.1_A, 0.4_B) = 0.4
+        assert abs(result.max_sigma - 0.4) < 1e-6
 
 
 class TestWorklist:
@@ -604,6 +612,64 @@ class TestParser:
         tag, triple = parse_line("FACT(?X, is, safe)")
         assert tag == "FACT"
         assert triple.subject == Var("X")
+
+
+class TestSessionStats:
+
+    def test_session_stats_single_session(self):
+        k = Kernel(session_id="root")
+        k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
+        k.admit_fact(Triple(Const("A"), Const("is"), Const("true")), p=0.9, sigma2=0.1)
+        k.admit_fact(Triple(Const("B"), Const("is"), Const("true")), p=0.8, sigma2=0.4)
+        joint_p, max_sigma, n_steps = k.session_stats("root")
+        assert abs(joint_p - 0.72) < 1e-6
+        assert abs(max_sigma - 0.4) < 1e-6
+        assert n_steps == 2
+
+    def test_session_stats_includes_descendants(self):
+        k = Kernel(session_id="root")
+        k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
+        k.admit_fact(Triple(Const("A"), Const("is"), Const("true")), p=0.9, sigma2=0.1)
+
+        # Register and switch to child session
+        k.register_session("s1", "root")
+        k.session_id = "s1"
+        k.admit_fact(Triple(Const("B"), Const("is"), Const("true")), p=0.8, sigma2=0.4)
+
+        # root stats should include s1 facts
+        joint_p, max_sigma, n_steps = k.session_stats("root")
+        assert abs(joint_p - 0.72) < 1e-6
+        assert abs(max_sigma - 0.4) < 1e-6
+        assert n_steps == 2
+
+    def test_session_stats_excludes_sibling(self):
+        k = Kernel(session_id="root")
+        k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
+
+        k.register_session("s1", "root")
+        k.session_id = "s1"
+        k.admit_fact(Triple(Const("A"), Const("is"), Const("true")), p=0.9, sigma2=0.1)
+
+        k.register_session("s2", "root")
+        k.session_id = "s2"
+        k.admit_fact(Triple(Const("B"), Const("is"), Const("true")), p=0.5, sigma2=0.9)
+
+        # s1 stats should NOT include s2
+        joint_p, max_sigma, n_steps = k.session_stats("s1")
+        assert abs(joint_p - 0.9) < 1e-6
+        assert abs(max_sigma - 0.1) < 1e-6
+        assert n_steps == 1
+
+    def test_descendant_dfs(self):
+        k = Kernel(session_id="root")
+        k.register_session("s1", "root")
+        k.register_session("s1_1", "s1")
+        k.register_session("s1_2", "s1")
+        k.register_session("s2", "root")
+        ids = k._descendant_session_ids("s1")
+        assert ids == {"s1", "s1_1", "s1_2"}
+        ids_root = k._descendant_session_ids("root")
+        assert ids_root == {"root", "s1", "s1_1", "s1_2", "s2"}
 
 
 if __name__ == "__main__":

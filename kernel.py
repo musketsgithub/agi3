@@ -41,6 +41,7 @@ class BeliefEntry:
     p: float
     sigma2: float
     construct_type: ConstructType
+    session_id: str = "root"
     derived_from: Optional[str] = None
     premise_triples: list[Triple] = field(default_factory=list)
 
@@ -69,14 +70,14 @@ class GoalResult:
     matching_entry: Optional[BeliefEntry] = None
     binding: Optional[Substitution] = None
     joint_probability: float = 0.0
-    geometric_mean_p: float = 0.0
+    max_sigma: float = 0.0
 
     def __repr__(self):
         if not self.satisfied:
             return "GoalResult(unsatisfied)"
         return (f"GoalResult(satisfied, P={self.matching_entry.p:.3f}, "
                 f"joint={self.joint_probability:.4f}, "
-                f"geo_mean={self.geometric_mean_p:.4f})")
+                f"max_sigma={self.max_sigma:.4f})")
 
 
 # ---------------------------------------------------------------------------
@@ -88,7 +89,8 @@ class Kernel:
     The symbolic kernel. Global belief state is shared across all subgoal sessions.
     """
 
-    def __init__(self):
+    def __init__(self, session_id: str = "root"):
+        self.session_id = session_id
         self.belief_state: list[BeliefEntry] = []
         self.rules: list[Rule] = []
         self.created_objects: set[str] = set()
@@ -98,6 +100,7 @@ class Kernel:
         self.trace: list[str] = []     # full audit log with probabilities
         self.rejected: list[str] = []
         self.generated_artifacts: dict[str, str] = {}
+        self.session_children: dict[str, list[str]] = {session_id: []}
 
     def _wm(self, line: str):
         self.wm.append(line)
@@ -131,6 +134,8 @@ class Kernel:
                 self.rejected.append(msg)
                 self._trace(msg)
             return False
+        # Stamp session_id at admission time
+        entry.session_id = self.session_id
         self.belief_state.append(entry)
         return True
 
@@ -350,9 +355,9 @@ class Kernel:
             for e in premise_entries:
                 derived_p *= e.p
 
-            derived_sigma2 = rule.sigma2
-            for e in premise_entries:
-                derived_sigma2 = max(derived_sigma2, e.sigma2)
+            # max propagates recursively — each premise's sigma2 already
+            # reflects the max over its own derivation chain
+            derived_sigma2 = max([rule.sigma2] + [e.sigma2 for e in premise_entries])
 
             new_entry = BeliefEntry(
                 triple=conclusion,
@@ -368,23 +373,6 @@ class Kernel:
                 self._wm(new_entry.wm_repr())
                 self._trace(f"  ↳ {new_entry.trace_repr()}  via {repr(rule)}")
         return derived
-
-    # -----------------------------------------------------------------------
-    # Derivation chain tracking
-    # -----------------------------------------------------------------------
-
-    def _derivation_chain(self, entry: BeliefEntry) -> set[Triple]:
-        visited: set[Triple] = set()
-        def walk(e: BeliefEntry):
-            if e.triple in visited:
-                return
-            visited.add(e.triple)
-            for prem_triple in e.premise_triples:
-                prem_entry = self.lookup(prem_triple)
-                if prem_entry:
-                    walk(prem_entry)
-        walk(entry)
-        return visited
 
     # -----------------------------------------------------------------------
     # Goal satisfaction
@@ -403,13 +391,12 @@ class Kernel:
                 if entry.construct_type == ConstructType.NEGATED_FACT:
                     subs = match_all_premises([pattern], [entry.triple])
                     if subs:
-                        chain = self._derivation_chain(entry)
                         return GoalResult(
                             satisfied=True,
                             matching_entry=entry,
                             binding=subs[0],
-                            joint_probability=self._chain_joint_probability(chain),
-                            geometric_mean_p=self._chain_geometric_mean(chain),
+                            joint_probability=entry.p,
+                            max_sigma=entry.sigma2,
                         )
             return GoalResult(satisfied=False)
 
@@ -429,13 +416,12 @@ class Kernel:
         if best_entry is None:
             return GoalResult(satisfied=False)
 
-        chain = self._derivation_chain(best_entry)
         return GoalResult(
             satisfied=True,
             matching_entry=best_entry,
             binding=best_sub,
-            joint_probability=self._chain_joint_probability(chain),
-            geometric_mean_p=self._chain_geometric_mean(chain),
+            joint_probability=best_entry.p,
+            max_sigma=best_entry.sigma2,
         )
 
     # -----------------------------------------------------------------------
@@ -455,11 +441,42 @@ class Kernel:
             p *= e.p
         return p
 
-    def _chain_geometric_mean(self, chain: set[Triple]) -> float:
-        scored = [e.p for e in self._chain_entries(chain) if e.p > 0]
+    def _chain_max_sigma(self, chain: set[Triple]) -> float:
+        scored = [e.sigma2 for e in self._chain_entries(chain)]
         if not scored:
             return 0.0
-        return math.exp(sum(math.log(p) for p in scored) / len(scored))
+        return max(scored)
+
+    def register_session(self, session_id: str, parent_id: str) -> None:
+        """Register a new session as a child of parent_id."""
+        if parent_id not in self.session_children:
+            self.session_children[parent_id] = []
+        self.session_children[parent_id].append(session_id)
+        if session_id not in self.session_children:
+            self.session_children[session_id] = []
+
+    def _descendant_session_ids(self, session_id: str) -> set[str]:
+        """DFS to collect session_id and all descendant session ids."""
+        ids = {session_id}
+        for child in self.session_children.get(session_id, []):
+            ids |= self._descendant_session_ids(child)
+        return ids
+
+    def session_stats(self, session_id: str) -> tuple[float, float, int]:
+        """
+        Returns (joint_p, max_sigma, n_steps) for scored FACT entries in
+        this session and all its descendants. Used as value function inputs.
+        """
+        ids = self._descendant_session_ids(session_id)
+        scored = [e for e in self.belief_state
+                  if e.session_id in ids
+                  and e.construct_type == ConstructType.FACT]
+        if not scored:
+            return 1.0, 0.0, 0
+        joint_p = math.prod(e.p for e in scored)
+        max_sigma = max(e.sigma2 for e in scored)
+        n_steps = len(scored)
+        return joint_p, max_sigma, n_steps
 
     # -----------------------------------------------------------------------
     # Arithmetic helpers
