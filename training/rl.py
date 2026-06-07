@@ -82,6 +82,9 @@ class SessionExperience:
     max_budget: int            # total budget this session was given
     log_probs: list[float]     # log prob of each proposed step
     values: list[float]        # value estimates at each step
+    cost_log_probs: list[float] = field(default_factory=list)
+    cost_rewards: list[float] = field(default_factory=list)
+    gen_log_probs: list[float] = field(default_factory=list)
 
     reward: float = 0.0
     advantages: list[float] = field(default_factory=list)
@@ -107,8 +110,9 @@ def compute_reward(
     # Normalize remaining budget to [0, 1]
     remaining_frac = remaining_budget / max(max_budget, 1)
 
-    # Avoid division by zero for max_sigma
-    sigma_term = 1.0 / max(max_sigma, 1e-6)
+    # Avoid division by zero and blowup — cap sigma_term at 1/min_sigma
+    MIN_SIGMA = 0.01  # cap: 1/0.01 = 100 max contribution
+    sigma_term = 1.0 / max(max_sigma, MIN_SIGMA)
 
     return (config.alpha * joint_p +
             config.beta * sigma_term +
@@ -315,10 +319,10 @@ class RolloutCollector:
         remaining = max_budget - result.llm_calls_used
 
         # Check if session ended with LEAVE — zero reward, no penalty
+        # best_kernel is a plain dict snapshot; check wm list for LEAVE fact
         did_leave = (result.best_kernel is not None and
-                     result.best_kernel.lookup(
-                         Triple(Const(session_id), Const("did"), Const("leave"))
-                     ) is not None)
+                     any(f"LEAVE({session_id}, did, leave)" in line
+                         for line in result.best_kernel.get("wm", [])))
 
         if did_leave:
             reward = 0.0
@@ -348,7 +352,9 @@ class RolloutCollector:
             max_budget=max_budget,
             log_probs=log_probs,
             values=values,
-            cost_targets=cost_targets,
+            cost_log_probs=cost_log_probs or [],
+            cost_rewards=cost_rewards or [],
+            gen_log_probs=gen_log_probs or [],
             reward=reward,
             advantages=advantages,
             returns=returns,

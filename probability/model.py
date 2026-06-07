@@ -75,4 +75,5 @@ class APIValueModel:
         n_steps: int,
         remaining_budget: float = 0.0,
     ) -> float:
-        return joint_p * (1.0 / max(max_sigma, 1e-6))
+        MIN_SIGMA = 0.01  # cap to avoid blowup
+        return joint_p * (1.0 / max(max_sigma, MIN_SIGMA))

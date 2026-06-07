@@ -10,9 +10,11 @@ import argparse
 import logging
 import os
 
+import torch
 import config
 from models import PNSRTrunk, PolicyHead, ValueHead, CostHead, ProbabilityModel, GeneratorModel
 from training.rl import RLTrainer, PPOTrainer, RolloutCollector
+from training.sft import SFTConfig, PolicySFTTrainer, ProbabilitySFTTrainer, SigmaFineTuner
 from inference import InferenceEngine
 
 logging.basicConfig(level=logging.INFO)
@@ -53,10 +55,32 @@ def build_api_models(api_model: str = "o4-mini"):
 
 
 # ---------------------------------------------------------------------------
+# Checkpoint loading
+# ---------------------------------------------------------------------------
+
+def load_checkpoint(trunk, value_head, cost_head, probability_model, generator, checkpoint_dir: str):
+    """Load all model components from checkpoint directory."""
+    logger.info(f"Loading checkpoint from {checkpoint_dir}")
+    trunk.model.load_state_dict(
+        torch.load(os.path.join(checkpoint_dir, "trunk.pt"), map_location="cpu"))
+    value_head.mlp.load_state_dict(
+        torch.load(os.path.join(checkpoint_dir, "value_head.pt"), map_location="cpu"))
+    cost_head.head.load_state_dict(
+        torch.load(os.path.join(checkpoint_dir, "cost_head.pt"), map_location="cpu"))
+    probability_model.p_head.load_state_dict(
+        torch.load(os.path.join(checkpoint_dir, "prob_p_head.pt"), map_location="cpu"))
+    probability_model.sigma_head.load_state_dict(
+        torch.load(os.path.join(checkpoint_dir, "prob_sigma_head.pt"), map_location="cpu"))
+    generator.model.load_state_dict(
+        torch.load(os.path.join(checkpoint_dir, "generator.pt"), map_location="cpu"))
+    logger.info("Checkpoint loaded.")
+
+
+# ---------------------------------------------------------------------------
 # Training
 # ---------------------------------------------------------------------------
 
-def train(questions_file: str, n_steps: int):
+def train(questions_file: str, n_steps: int, checkpoint_dir: str = None):
     logger.info("Building models...")
     trunk, policy_head, value_head, cost_head, probability_model, generator = build_models()
 
@@ -90,9 +114,10 @@ def train(questions_file: str, n_steps: int):
         questions = [line.strip() for line in f if line.strip()]
 
     logger.info(f"Starting training: {n_steps} steps, {len(questions)} questions")
+    if checkpoint_dir:
+        load_checkpoint(trunk, value_head, cost_head, probability_model, generator, checkpoint_dir)
     trainer.train(questions, n_steps)
 
-    import torch
     os.makedirs(config.CHECKPOINT_DIR, exist_ok=True)
     logger.info(f"Saving checkpoint to {config.CHECKPOINT_DIR}")
     torch.save(trunk.model.state_dict(), os.path.join(config.CHECKPOINT_DIR, "trunk.pt"))
@@ -102,6 +127,63 @@ def train(questions_file: str, n_steps: int):
     torch.save(probability_model.sigma_head.state_dict(), os.path.join(config.CHECKPOINT_DIR, "prob_sigma_head.pt"))
     torch.save(generator.model.state_dict(), os.path.join(config.CHECKPOINT_DIR, "generator.pt"))
     logger.info("Checkpoint saved.")
+
+
+# ---------------------------------------------------------------------------
+# SFT training
+# ---------------------------------------------------------------------------
+
+def sft_policy(data_path: str, checkpoint_dir: str = None):
+    logger.info("Building models for policy SFT...")
+    trunk, _, _, _, _, _ = build_models()
+    if checkpoint_dir:
+        trunk.model.load_state_dict(
+            torch.load(os.path.join(checkpoint_dir, "trunk.pt"), map_location="cpu"))
+    trainer = PolicySFTTrainer(
+        model=trunk.model,
+        tokenizer=trunk.tokenizer,
+        config=SFTConfig(checkpoint_dir=config.CHECKPOINT_DIR),
+        device=config.DEVICE,
+    )
+    trainer.train(data_path)
+
+
+def sft_prob(data_path: str, checkpoint_dir: str = None):
+    logger.info("Building models for probability SFT...")
+    prob_model = ProbabilityModel(config.MODEL)
+    if checkpoint_dir:
+        prob_model.model.load_state_dict(
+            torch.load(os.path.join(checkpoint_dir, "prob_model_final.pt"), map_location="cpu"))
+    trainer = ProbabilitySFTTrainer(
+        model=prob_model.model,
+        p_head=prob_model.p_head,
+        sigma_head=prob_model.sigma_head,
+        tokenizer=prob_model.tokenizer,
+        config=SFTConfig(checkpoint_dir=config.CHECKPOINT_DIR),
+        device=config.DEVICE,
+    )
+    trainer.train(data_path)
+
+
+def sft_sigma(data_path: str, checkpoint_dir: str = None):
+    logger.info("Building probability model for sigma fine-tuning...")
+    prob_model = ProbabilityModel(config.MODEL)
+    if checkpoint_dir:
+        prob_model.model.load_state_dict(
+            torch.load(os.path.join(checkpoint_dir, "prob_model_final.pt"), map_location="cpu"))
+        prob_model.p_head.load_state_dict(
+            torch.load(os.path.join(checkpoint_dir, "prob_p_head_final.pt"), map_location="cpu"))
+        prob_model.sigma_head.load_state_dict(
+            torch.load(os.path.join(checkpoint_dir, "prob_sigma_head_final.pt"), map_location="cpu"))
+    trainer = SigmaFineTuner(
+        model=prob_model.model,
+        p_head=prob_model.p_head,
+        sigma_head=prob_model.sigma_head,
+        tokenizer=prob_model.tokenizer,
+        config=SFTConfig(checkpoint_dir=config.CHECKPOINT_DIR),
+        device=config.DEVICE,
+    )
+    trainer.train(data_path)
 
 
 # ---------------------------------------------------------------------------
@@ -153,6 +235,19 @@ def main():
     train_parser = subparsers.add_parser("train")
     train_parser.add_argument("--questions", required=True)
     train_parser.add_argument("--steps", type=int, default=1000)
+    train_parser.add_argument("--checkpoint", default=None, help="Load checkpoint before training")
+
+    sft_policy_parser = subparsers.add_parser("sft-policy")
+    sft_policy_parser.add_argument("--data", required=True)
+    sft_policy_parser.add_argument("--checkpoint", default=None)
+
+    sft_prob_parser = subparsers.add_parser("sft-prob")
+    sft_prob_parser.add_argument("--data", required=True)
+    sft_prob_parser.add_argument("--checkpoint", default=None)
+
+    sft_sigma_parser = subparsers.add_parser("sft-sigma")
+    sft_sigma_parser.add_argument("--data", required=True)
+    sft_sigma_parser.add_argument("--checkpoint", default=None)
 
     infer_parser = subparsers.add_parser("infer")
     infer_parser.add_argument("--question", required=True)
@@ -162,9 +257,15 @@ def main():
     args = parser.parse_args()
 
     if args.command == "train":
-        train(args.questions, args.steps)
+        train(args.questions, args.steps, args.checkpoint)
     elif args.command == "infer":
         infer(args.question, use_api=args.api, api_model=args.api_model)
+    elif args.command == "sft-policy":
+        sft_policy(args.data, args.checkpoint)
+    elif args.command == "sft-prob":
+        sft_prob(args.data, args.checkpoint)
+    elif args.command == "sft-sigma":
+        sft_sigma(args.data, args.checkpoint)
     else:
         parser.print_help()
 

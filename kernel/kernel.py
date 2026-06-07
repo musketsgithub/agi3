@@ -30,6 +30,16 @@ from .unification import (
     match_pattern_against_belief, unify_triples, Substitution,
 )
 
+# Provenance string for policy-proposed facts — used in session_stats filter
+POLICY_PROVENANCE = "policy"
+
+
+# ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+POLICY_PROVENANCE = "policy"  # derived_from value for policy-proposed facts
+
 
 # ---------------------------------------------------------------------------
 # Belief state entry
@@ -196,7 +206,7 @@ class Kernel:
         p: float,
         sigma2: float,
         construct_type: ConstructType = ConstructType.FACT,
-        provenance: str = "policy",
+        provenance: str = POLICY_PROVENANCE,
     ) -> Optional[BeliefEntry]:
         if not self._require_goal(f"FACT{triple}"):
             return None
@@ -272,6 +282,11 @@ class Kernel:
     def admit_create(self, create: Create) -> None:
         if not self._require_goal(repr(create)):
             return
+        if create.id in self.created_objects:
+            msg = f"REJECTED: CREATE({create.id}) already exists"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return
         self.created_objects.add(create.id)
         self._both(repr(create), repr(create))
 
@@ -297,7 +312,7 @@ class Kernel:
         triple = Triple(Const(self.session_id), Const("did"), Const("leave"))
         entry = BeliefEntry(
             triple=triple, p=1.0, sigma2=0.0,
-            construct_type=ConstructType.FACT,
+            construct_type=ConstructType.LEAVE,
             derived_from="LEAVE",
         )
         if self._add_to_belief_state(entry):
@@ -470,11 +485,16 @@ class Kernel:
         """
         Returns (joint_p, max_sigma, n_steps) for scored FACT entries in
         this session and all its descendants. Used as value function inputs.
+
+        Only includes policy-proposed facts (derived_from == "policy") —
+        derived facts already have their chain probability baked in via
+        rule multiplication, so including them would double-count.
         """
         ids = self._descendant_session_ids(session_id)
         scored = [e for e in self.belief_state
                   if e.session_id in ids
-                  and e.construct_type == ConstructType.FACT]
+                  and e.construct_type == ConstructType.FACT
+                  and e.derived_from == POLICY_PROVENANCE]
         if not scored:
             return 1.0, 0.0, 0
         joint_p = math.prod(e.p for e in scored)

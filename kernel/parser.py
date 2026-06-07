@@ -30,7 +30,12 @@ class ParseError(Exception):
 def parse_term(s: str) -> Term:
     s = s.strip()
     if s.startswith("?"):
-        return Var(s[1:])
+        name = s[1:]
+        if not name:
+            raise ParseError(f"Empty variable name in: {s!r}")
+        return Var(name)
+    if not s:
+        raise ParseError("Empty constant term")
     return Const(s)
 
 
@@ -148,7 +153,10 @@ def _parse_create(inner: str) -> Create:
 
 def _extract_inner(line: str) -> str:
     """Extract content inside the outermost parentheses."""
-    start = line.index("(") + 1
+    try:
+        start = line.index("(") + 1
+    except ValueError:
+        raise ParseError(f"No opening parenthesis found in: {line!r}")
     depth = 1
     i = start
     while i < len(line) and depth > 0:
@@ -223,9 +231,6 @@ def parse_line(line: str) -> Optional[ParsedStep]:
 
     elif upper == "COMMIT":
         return ("COMMIT", None)
-
-    elif upper == "SCORE":
-        return ("SCORE", None)
 
     else:
         raise ParseError(f"Unknown construct: {line!r}")

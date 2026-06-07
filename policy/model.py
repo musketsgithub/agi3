@@ -6,6 +6,7 @@ No token probabilities available — uses uniform prior 1/k.
 No cost estimate — None for all candidates.
 """
 from __future__ import annotations
+import re
 from typing import Optional
 from openai import OpenAI
 
@@ -33,13 +34,14 @@ class PolicyModel:
         COMMIT detected by string presence and stripped from line.
         Matches models.PolicyHead.propose signature.
         """
-        token_p = 1.0 / k
+        token_p = 1.0 / max(k, 1)
         candidates = []
 
         for _ in range(k):
             line = self._call(state)
-            commit_flag = "COMMIT" in line
-            clean_line = line.replace("COMMIT", "").strip()
+            # COMMIT must appear as a trailing standalone token, not inside constructs
+            commit_flag = bool(re.search(r'\bCOMMIT\b\s*$', line))
+            clean_line = re.sub(r'\bCOMMIT\b\s*$', '', line).strip()
             candidates.append((clean_line, token_p, commit_flag, None))
 
         return candidates

@@ -16,6 +16,10 @@ class Var:
     """Logical variable — ?X, ?Y, ?Z"""
     name: str
 
+    def __post_init__(self):
+        if not self.name:
+            raise ValueError("Var name cannot be empty")
+
     def __repr__(self):
         return f"?{self.name}"
 
@@ -24,6 +28,10 @@ class Var:
 class Const:
     """Constant term — an atom like 'metformin' or 'stage_3_ckd'"""
     value: str
+
+    def __post_init__(self):
+        if not self.value:
+            raise ValueError("Const value cannot be empty")
 
     def __repr__(self):
         return self.value
@@ -70,6 +78,7 @@ class ConstructType(Enum):
     SUBGOAL      = "SUBGOAL"
     CREATE       = "CREATE"
     GENERATE     = "GENERATE"
+    LEAVE        = "LEAVE"
 
 
 @dataclass
@@ -156,7 +165,6 @@ class Subgoal:
     id: str
     type: SubgoalType
     target: str
-    result_success: Optional[float] = None  # None until executed
     content_triple: Optional[Triple] = None
 
     def __repr__(self):

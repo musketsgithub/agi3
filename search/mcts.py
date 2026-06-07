@@ -89,7 +89,7 @@ class ScoreCache:
 
 @dataclass
 class MCTSNode:
-    kernel_snapshot: Kernel
+    kernel_snapshot: dict  # plain dict copy of kernel.__dict__
     p_prior: float = 0.5
     q_value: float = 0.0
     n_visits: int = 0
@@ -117,7 +117,7 @@ class MCTSNode:
 class MCTSResult:
     success: bool
     goal_result: Optional[GoalResult]
-    best_kernel: Optional[Kernel]
+    best_kernel: Optional[dict]  # plain dict copy of kernel.__dict__
     best_joint_p: float = 0.0
     best_max_sigma: float = 1.0
     total_steps: int = 0
@@ -167,7 +167,7 @@ class MCTS:
         self.on_generate = on_generate
         self.cache = ScoreCache()
 
-        self.root = MCTSNode(kernel_snapshot=copy.deepcopy(kernel))
+        self.root = MCTSNode(kernel_snapshot=copy.deepcopy(kernel.__dict__))
         self.best_result: Optional[MCTSResult] = None
         self.best_node: Optional[MCTSNode] = None
         self.current_node: MCTSNode = self.root
@@ -188,8 +188,14 @@ class MCTS:
             if self.best_node is not None and self.best_node.pending_subgoals:
                 post_subgoal_node = self._run_subgoals(self.best_node)
 
-            # Stop if budget exhausted
+            # Stop if budget exhausted, goal found, or LEAVE requested
             if self.llm_calls_used >= self.max_llm_calls:
+                break
+            if self.leave_requested:
+                break
+            if self.best_result is not None and not (
+                self.best_node and self.best_node.pending_subgoals
+            ):
                 break
 
             # Resume from post-subgoal node if subgoals ran, else from current
@@ -200,15 +206,27 @@ class MCTS:
         elapsed = time.time() - start
 
         if self.best_result is None:
+            import logging
+            if self.kernel.goal is None:
+                logging.warning(
+                    "MCTS failed: no GOAL was proposed before budget exhausted. "
+                    "This is a training failure — policy must always propose GOAL first."
+                )
+            else:
+                logging.warning(
+                    "MCTS failed: budget exhausted without satisfying goal."
+                )
             return MCTSResult(
                 success=False,
                 goal_result=None,
                 best_kernel=None,
                 total_steps=self.total_steps,
                 time_elapsed=elapsed,
+                llm_calls_used=self.llm_calls_used,
             )
 
-        self._restore_from_snapshot(self.best_result.best_kernel)
+        if self.best_result.best_kernel is not None:
+            self._restore_from_snapshot(self.best_result.best_kernel)
         self.best_result.total_steps = self.total_steps
         self.best_result.time_elapsed = elapsed
         self.best_result.llm_calls_used = self.llm_calls_used
@@ -225,6 +243,8 @@ class MCTS:
             self.current_node = node
             self.total_steps += 1
             if self.commit_requested or self.leave_requested:
+                break
+            if node.is_terminal:
                 break
 
     def _select(self, node: MCTSNode, path: Optional[list[MCTSNode]] = None) -> tuple[MCTSNode, list[MCTSNode]]:
@@ -269,6 +289,8 @@ class MCTS:
 
         wm_h = _wm_hash(self.kernel.wm)
         best_value = 0.0
+        # Snapshot parent state — all candidates must fork from same parent
+        parent_snapshot = copy.deepcopy(self.kernel.__dict__)
 
         for raw, token_p, commit_flag, cost_est in unique:
             try:
@@ -283,8 +305,10 @@ class MCTS:
             p_epistemic, sigma = self._score(tag, obj, state, wm_h)
             p_prior = token_p  # UCB prior — how good a move is this
 
-            # Build child kernel
-            child_kernel = copy.deepcopy(self.kernel)
+            # Build child kernel — always fork from parent, not previous child
+            self._restore_from_snapshot(parent_snapshot)
+            child_kernel = Kernel.__new__(Kernel)
+            child_kernel.__dict__ = copy.deepcopy(parent_snapshot)
             child_kernel.session_id = self.session_id
 
             child_subgoals = list(node.pending_subgoals)
@@ -295,9 +319,8 @@ class MCTS:
 
             self._admit(child_kernel, tag, obj, p_epistemic, sigma, state)
 
-            # LEAVE — admit to kernel (metacognitive signal) and stop child session
+            # LEAVE — signal set after _admit handles kernel admission
             if tag == "LEAVE":
-                child_kernel.admit_leave()
                 self.leave_requested = True
 
             # Check if this step satisfies the goal AND has COMMIT flag
@@ -308,7 +331,7 @@ class MCTS:
                     self.commit_requested = True
 
             child = MCTSNode(
-                kernel_snapshot=child_kernel,
+                kernel_snapshot=copy.deepcopy(child_kernel.__dict__),
                 p_prior=p_prior,
                 pending_subgoals=child_subgoals,
                 subgoal_cost_estimates=child_costs,
@@ -358,7 +381,7 @@ class MCTS:
             return None
 
         post_subgoal_node = MCTSNode(
-            kernel_snapshot=copy.deepcopy(self.kernel),
+            kernel_snapshot=copy.deepcopy(self.kernel.__dict__),
             p_prior=1.0,
         )
         node.children.append(post_subgoal_node)
@@ -367,7 +390,7 @@ class MCTS:
     def _score(self, tag: str, obj, state: ReasoningState, wm_h: str) -> tuple[float, float]:
         """Score with probability model. Structural steps get P=1.0, sigma=0.0."""
         if tag in ("GOAL", "GOAL_NEGATED", "GIVEN", "CREATE",
-                   "SUBGOAL", "GENERATE", "PRIMITIVE"):
+                   "SUBGOAL", "GENERATE", "PRIMITIVE", "LEAVE", "COMMIT", "SCOPE"):
             return 1.0, 0.0
 
         key = repr(obj)
@@ -417,8 +440,9 @@ class MCTS:
     def _restore(self, node: MCTSNode):
         self._restore_from_snapshot(node.kernel_snapshot)
 
-    def _restore_from_snapshot(self, snapshot: Kernel):
-        self.kernel.__dict__ = copy.deepcopy(snapshot).__dict__
+    def _restore_from_snapshot(self, snapshot: dict):
+        # snapshot is already a clean copy — just assign new deepcopy for isolation
+        self.kernel.__dict__ = {k: copy.deepcopy(v) for k, v in snapshot.items()}
 
     def _build_state(self) -> ReasoningState:
         return ReasoningState.from_kernel(self.kernel, self.session_id, self.question)
@@ -435,7 +459,7 @@ class MCTS:
             self.best_result = MCTSResult(
                 success=True,
                 goal_result=node.goal_result,
-                best_kernel=copy.deepcopy(node.kernel_snapshot),
+                best_kernel=node.kernel_snapshot,  # already a plain dict copy
                 best_joint_p=jp,
                 best_max_sigma=ms,
             )

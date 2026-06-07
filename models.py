@@ -151,11 +151,12 @@ class PNSRTrunk:
 def compute_token_probability(generated_ids: torch.Tensor, scores: tuple) -> float:
     """
     Compute probability of generated sequence as product of per-token probs.
-    scores: tuple of (vocab_size,) tensors, one per generated token.
+    scores: tuple of (batch_size, vocab_size) tensors, one per generated token.
     """
     log_prob = 0.0
     for token_id, score in zip(generated_ids, scores):
-        log_prob += torch.log_softmax(score, dim=-1)[token_id].item()
+        # score is (batch_size, vocab_size) — take first batch element
+        log_prob += torch.log_softmax(score[0], dim=-1)[token_id].item()
     return math.exp(log_prob)
 
 
@@ -301,8 +302,7 @@ class ProbabilityModel(nn.Module):
         state: "ReasoningState",
         candidate,
     ) -> tuple[float, float]:
-        text = FULL_PROBABILITY_PROMPT + "
-" + state.format_wm() + self.tokenizer.sep_token + repr(candidate)
+        text = FULL_PROBABILITY_PROMPT + "\n" + state.format_wm() + self.tokenizer.sep_token + repr(candidate)
         inputs = self.tokenizer(text, return_tensors='pt').to(self.model.device)
         with torch.no_grad():
             hidden = self.model(**inputs, output_hidden_states=True).hidden_states[-1]
