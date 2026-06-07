@@ -38,7 +38,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=4)
-        for _, token_p, _, _ in candidates:
+        for _, token_p, _, _, _, _ in candidates::
             assert abs(token_p - 0.25) < 1e-9
 
     def test_propose_k_one_token_p_is_one(self):
@@ -60,7 +60,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=2)
-        for _, _, _, cost in candidates:
+        for _, _, _, cost, _, _ in candidates:
             assert cost is None
 
     def test_commit_flag_detected(self):
@@ -68,7 +68,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        line, _, commit_flag, _ = candidates[0]
+        line, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is True
         assert "COMMIT" not in line
 
@@ -78,7 +78,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        line, _, commit_flag, _ = candidates[0]
+        line, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is False
         assert "COMMIT_val" in line
 
@@ -87,7 +87,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        _, _, commit_flag, _ = candidates[0]
+        _, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is False
 
     def test_line_stripped(self):
