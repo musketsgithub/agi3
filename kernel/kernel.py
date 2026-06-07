@@ -43,7 +43,6 @@ class BeliefEntry:
     construct_type: ConstructType
     session_id: str = "root"
     derived_from: Optional[str] = None
-    premise_triples: list[Triple] = field(default_factory=list)
 
     def wm_repr(self) -> str:
         """Clean formal language line — no probabilities."""
@@ -101,6 +100,7 @@ class Kernel:
         self.rejected: list[str] = []
         self.generated_artifacts: dict[str, str] = {}
         self.session_children: dict[str, list[str]] = {session_id: []}
+        self.session_goals: dict[str, str] = {}  # session_id -> repr(goal)
 
     def _wm(self, line: str):
         self.wm.append(line)
@@ -150,8 +150,13 @@ class Kernel:
             self._trace(msg)
             return False
         self.goal = goal
-        # Goal not written to WM — surfaced separately in ReasoningState.format_goal()
-        self._trace(repr(goal))
+        self.session_goals[self.session_id] = repr(goal)
+        # Root session: GOAL(...), child sessions: SCOPE(id, GOAL(...))
+        if self.session_id == "root":
+            wm_line = repr(goal)
+        else:
+            wm_line = f"SCOPE({self.session_id}, {repr(goal)})"
+        self._both(wm_line, repr(goal))
         return True
 
     def _require_goal(self, step_repr: str) -> bool:
@@ -211,13 +216,8 @@ class Kernel:
         rule.p = max(0.0, min(1.0, rule.p))
         rule.sigma2 = max(0.0, min(1.0, rule.sigma2))
         self.rules.append(rule)
-        # Rules go to WM (policy needs to see them) and trace
         self._both(repr(rule), repr(rule))
-        derived = []
-        for entry in list(self.belief_state):
-            if self._fact_relevant_to_rule(entry.triple, rule):
-                derived.extend(self._fire_rule(rule))
-        return derived
+        return self._fire_rule(rule)
 
     def admit_primitive(self, primitive: Primitive) -> Optional[BeliefEntry]:
         """
@@ -365,7 +365,6 @@ class Kernel:
                 sigma2=derived_sigma2,
                 construct_type=ConstructType.FACT,
                 derived_from=f"rule: {rule}",
-                premise_triples=[e.triple for e in premise_entries],
             )
             if self._add_to_belief_state(new_entry):
                 derived.append(new_entry)
@@ -423,29 +422,6 @@ class Kernel:
             joint_probability=best_entry.p,
             max_sigma=best_entry.sigma2,
         )
-
-    # -----------------------------------------------------------------------
-    # Path quality
-    # -----------------------------------------------------------------------
-
-    def _chain_entries(self, chain: set[Triple]) -> list[BeliefEntry]:
-        return [
-            e for e in self.belief_state
-            if e.triple in chain
-            and e.construct_type in (ConstructType.FACT, ConstructType.NEGATED_FACT)
-        ]
-
-    def _chain_joint_probability(self, chain: set[Triple]) -> float:
-        p = 1.0
-        for e in self._chain_entries(chain):
-            p *= e.p
-        return p
-
-    def _chain_max_sigma(self, chain: set[Triple]) -> float:
-        scored = [e.sigma2 for e in self._chain_entries(chain)]
-        if not scored:
-            return 0.0
-        return max(scored)
 
     def register_session(self, session_id: str, parent_id: str) -> None:
         """Register a new session as a child of parent_id."""

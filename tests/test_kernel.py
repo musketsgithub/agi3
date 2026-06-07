@@ -3,7 +3,6 @@ Tests for the symbolic kernel.
 Run with: python -m pytest tests/test_kernel.py -v
 """
 import sys
-sys.path.insert(0, "/home/claude/pnsr")
 
 import pytest
 from kernel import (

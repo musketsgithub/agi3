@@ -214,5 +214,15 @@ def parse_line(line: str) -> Optional[ParsedStep]:
     elif upper.startswith("GENERATE("):
         return ("GENERATE", Generate(_extract_inner(line).strip()))
 
+    elif upper.startswith("SCOPE("):
+        # SCOPE(id, GOAL(...)) — child session goal, informational only
+        return ("SCOPE", _extract_inner(line))
+
+    elif upper == "COMMIT":
+        return ("COMMIT", None)
+
+    elif upper == "SCORE":
+        return ("SCORE", None)
+
     else:
         raise ParseError(f"Unknown construct: {line!r}")

@@ -3,7 +3,6 @@ Tests for ReasoningState.format_wm() — verifies WM output matches policy
 syntax exactly and round-trips through the parser.
 """
 import sys
-sys.path.insert(0, "/home/claude/pnsr")
 
 import pytest
 from kernel import Kernel, Goal, Triple, Const, Rule, ConstructType, parse_line
@@ -49,11 +48,11 @@ class TestFormatWMMatchesPolicyOutput:
         assert "FACT(B, is, true)" in wm
         assert "P=" not in wm
 
-    def test_goal_excluded(self):
+    def test_goal_included_as_goal_line(self):
         k = Kernel()
         k.admit_goal(Goal(Triple(Const("verdict"), Const("is"), Const("correct"))))
         wm = build_state(k).format_wm()
-        assert "GOAL" not in wm
+        assert "GOAL(verdict, is, correct)" in wm
 
     def test_subgoal_appears_in_wm(self):
         k = Kernel()
@@ -74,7 +73,7 @@ class TestFormatWMMatchesPolicyOutput:
         k = Kernel()
         k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
         k.admit_create(Create("essay"))
-        k.admit_generate(Generate("essay"), lambda id, wm: "Some generated content.")
+        k.admit_generate(Generate("essay"), lambda id, state: "Some generated content.")
         wm = build_state(k).format_wm()
         assert "GENERATE(essay)" not in wm
         # Derived content fact IS visible
@@ -88,10 +87,11 @@ class TestFormatWMMatchesPolicyOutput:
         wm = build_state(k).format_wm()
         assert "is_a" not in wm
 
-    def test_empty_wm(self):
+    def test_wm_contains_goal(self):
         k = Kernel()
         k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
-        assert build_state(k).format_wm() == "(empty)"
+        wm = build_state(k).format_wm()
+        assert "GOAL(v, is, c)" in wm
 
     def test_no_steps_so_far_attribute(self):
         """steps_so_far and belief_entries have been removed."""
@@ -115,7 +115,7 @@ class TestFormatWMRoundTrip:
             assert result is not None, f"parse_line returned None for: {line!r}"
             tag, obj = result
             assert tag in ("GIVEN", "FACT", "NEGATED_FACT", "RULE", "PRIMITIVE",
-                           "SUBGOAL", "CREATE", "GENERATE"), \
+                           "SUBGOAL", "CREATE", "GENERATE", "GOAL", "GOAL_NEGATED", "SCOPE"), \
                 f"Unexpected tag {tag!r} for: {line!r}"
 
     def test_fact_round_trips(self):

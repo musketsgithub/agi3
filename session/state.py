@@ -1,13 +1,20 @@
 """
 ReasoningState — shared context for policy, probability, and generator models.
 
-No import from kernel — takes kernel.wm and kernel.goal directly as primitives.
+WM includes:
+  GOAL(...)              - current session goal (root session)
+  SCOPE(id, GOAL(...))   - child session goals
+  All admitted facts, rules, subgoals, creates etc.
+
+Goals are written to WM at admission time by the kernel.
+format_goal() still available for prompts that want to surface goal separately.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional, Any
 
 from kernel.types import Goal
+
 
 @dataclass
 class ReasoningState:
@@ -26,10 +33,11 @@ class ReasoningState:
         )
 
     def format_wm(self) -> str:
-        lines = [l for l in self.wm_lines if not l.startswith("GENERATE(")]
-        return "\n".join(lines) if lines else "(empty)"
+        """Full WM — goals, scopes, facts, rules, subgoals, generates."""
+        return "\n".join(self.wm_lines) if self.wm_lines else "(empty)"
 
     def format_goal(self) -> str:
+        """Current session goal as a string, for prompts that need it separately."""
         if self.goal is None:
             return ""
         return repr(self.goal)
