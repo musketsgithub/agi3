@@ -8,3 +8,4 @@ archive/papers/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+prompts_for_project_state.txt

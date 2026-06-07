@@ -11,16 +11,7 @@ from typing import Optional
 from openai import OpenAI
 
 from session.state import ReasoningState
-from api_prompts import API_FULL_POLICY_PROMPT as FULL_POLICY_PROMPT
-
-
-COST_PROMPT = (
-    "If your next step is a SUBGOAL line, append your estimate of how many "
-    "reasoning steps that subgoal will require, like this:\n"
-    "SUBGOAL(s1, verify, smoking_causes_cancer) COST=15\n"
-    "Only append COST on SUBGOAL lines. Omit it on all other lines."
-)
-
+from api_prompts import API_FULL_POLICY_PROMPT as FULL_POLICY_PROMPT, API_COST_PROMPT as COST_PROMPT
 
 def _extract_cost(line: str) -> tuple[str, Optional[float]]:
     """Extract COST=N from end of line. Returns (clean_line, cost_est)."""
@@ -99,13 +90,12 @@ class PolicyModel:
             f"Question: {state.question}\n\n"
             f"Working memory:\n{state.format_wm()}\n\n"
             f"You just proposed: {subgoal_line}\n\n"
-            f"{COST_PROMPT}\n\n"
             f"Respond with only the SUBGOAL line with COST appended:"
         )
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
-                {"role": "system", "content": FULL_POLICY_PROMPT},
+                {"role": "system", "content": API_COST_PROMPT},
                 {"role": "user",   "content": user_content},
             ],
             temperature=0,

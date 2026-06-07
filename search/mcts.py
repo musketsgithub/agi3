@@ -315,7 +315,6 @@ class MCTS:
             p_epistemic, sigma = self._score(tag, obj, state, wm_h)
             p_prior = token_p
 
-            self._restore_from_snapshot(parent_snapshot)
             child_kernel = Kernel.__new__(Kernel)
             child_kernel.__dict__ = copy.deepcopy(parent_snapshot)
             child_kernel.session_id = self.session_id

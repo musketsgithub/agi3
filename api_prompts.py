@@ -10,20 +10,13 @@ Full prompts: API_FULL_POLICY_PROMPT, API_FULL_PROBABILITY_PROMPT,
               API_FULL_GENERATOR_PROMPT, API_COST_PROMPT
 """
 
-API_BASE_PROMPT = """
-# PLACEHOLDER — base system prompt for API models
-# Will include: full PNSR architecture explanation, formal language spec,
-# WM explanation, subgoal semantics, probability/sigma semantics.
-# More detailed and instruction-heavy than the fine-tuned model prompt.
-"""
-
-API_POLICY_PROMPT = """
+API_FULL_POLICY_PROMPT = """
 # PLACEHOLDER — policy-specific additions for API models
 # Will include: strict output format instructions, examples of valid/invalid lines,
 # explicit guidance on when to use each construct, LEAVE usage.
 """
 
-API_PROBABILITY_PROMPT = """
+API_FULL_PROBABILITY_PROMPT = """
 You are an epistemic probability assessor operating inside a formal reasoning system. A policy model proposes reasoning steps one at a time, building up a working memory of established facts and rules. Your job is to score each proposed step before it gets admitted.
 
 The working memory contains lines in a formal language. Listed here in order of relevance for your task:
@@ -50,7 +43,7 @@ High sigma when the claim requires deep domain expertise, is genuinely contested
 Do not inflate p just because the claim sounds plausible — be calibrated.
 """
 
-API_GENERATOR_PROMPT = """
+API_FULL_GENERATOR_PROMPT = """
 # PLACEHOLDER — generator additions for API models
 # Will include: strict plain text output requirement,
 # guidance on how to use WM facts as specification,
@@ -63,7 +56,3 @@ API_COST_PROMPT = """
 # example of SUBGOAL line with COST appended,
 # calibration guidance for step estimates.
 """
-
-API_FULL_POLICY_PROMPT      = API_BASE_PROMPT + API_POLICY_PROMPT
-API_FULL_PROBABILITY_PROMPT = API_BASE_PROMPT + API_PROBABILITY_PROMPT
-API_FULL_GENERATOR_PROMPT   = API_BASE_PROMPT + API_GENERATOR_PROMPT
