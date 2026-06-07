@@ -68,16 +68,14 @@ class TestFormatWMMatchesPolicyOutput:
         wm = build_state(k).format_wm()
         assert "CREATE(verdict)" in wm
 
-    def test_generate_excluded_from_wm(self):
-        """GENERATE call is filtered from WM — models see only the derived content fact."""
+    def test_generate_in_wm(self):
+        """GENERATE lines appear in WM for metacognitive visibility."""
         k = Kernel()
         k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
         k.admit_create(Create("essay"))
         k.admit_generate(Generate("essay"), lambda id, state: "Some generated content.")
         wm = build_state(k).format_wm()
-        assert "GENERATE(essay)" not in wm
-        # Derived content fact IS visible
-        assert "essay_content" in wm
+        assert "GENERATE(essay)" in wm
 
     def test_no_is_a_from_create(self):
         """CREATE no longer adds is_a fact — should not appear in WM."""
