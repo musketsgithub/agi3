@@ -174,6 +174,7 @@ class MCTS:
         self.total_steps = 0
         self.llm_calls_used = 0       # forward passes consumed
         self.commit_requested = False
+        self.leave_requested = False
 
     def run(self) -> MCTSResult:
         start = time.time()
@@ -194,6 +195,7 @@ class MCTS:
             # Resume from post-subgoal node if subgoals ran, else from current
             resume_from = post_subgoal_node if post_subgoal_node is not None else self.current_node
             self.commit_requested = False
+        self.leave_requested = False
 
         elapsed = time.time() - start
 
@@ -222,7 +224,7 @@ class MCTS:
             self._backpropagate(path, value)
             self.current_node = node
             self.total_steps += 1
-            if self.commit_requested:
+            if self.commit_requested or self.leave_requested:
                 break
 
     def _select(self, node: MCTSNode, path: Optional[list[MCTSNode]] = None) -> tuple[MCTSNode, list[MCTSNode]]:
@@ -292,6 +294,11 @@ class MCTS:
                 child_costs.append(cost_est if cost_est is not None else self.k * 10)
 
             self._admit(child_kernel, tag, obj, p_epistemic, sigma, state)
+
+            # LEAVE — admit to kernel (metacognitive signal) and stop child session
+            if tag == "LEAVE":
+                child_kernel.admit_leave()
+                self.leave_requested = True
 
             # Check if this step satisfies the goal AND has COMMIT flag
             if commit_flag:
@@ -404,6 +411,8 @@ class MCTS:
                 self.on_generate(obj, kernel, state)
         elif tag == "SCOPE":
             pass  # informational only — already in WM, never re-admitted
+        elif tag == "LEAVE":
+            kernel.admit_leave()
 
     def _restore(self, node: MCTSNode):
         self._restore_from_snapshot(node.kernel_snapshot)

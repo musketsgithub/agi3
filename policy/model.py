@@ -24,6 +24,8 @@ FORMAL LANGUAGE:
   SUBGOAL(id, type, target) - spawn child session (type: verify/propose/do)
   CREATE(id, type, artifact_type) - instantiate object
   GENERATE(id)              - invoke generation LLM for object
+  LEAVE                     - signal: abandon this session early, admit to WM
+  COMMIT                    - signal: stop search, execute pending subgoals now
 
 STRICT RULES:
 1. Output EXACTLY ONE line. No explanation, no comments, no probability annotations.

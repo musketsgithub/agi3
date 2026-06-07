@@ -1,23 +1,27 @@
 """
 Model architectures for PNSR.
 
-All models share a base LLM trunk.
-Heads are attached for different purposes:
-  - Policy head: autoregressive next step generation
-  - Value head: scalar reward estimate, reads last hidden state
-  - Cost head: subgoal subtree cost estimate, reads last hidden state
+Three model groups:
+  1. Policy trunk — shared by PolicyHead, ValueHead, CostHead
+  2. ProbabilityModel — separate model, same base architecture
+  3. GeneratorModel — separate model, same base architecture
 
-Special vocabulary tokens:
-  [COMMIT] - policy emits this to signal early subgoal execution
+All use the same HuggingFace causal LM base.
+
+Special vocabulary:
+  [COMMIT] — added to tokenizer vocab, detected in generated token ids
 
 Budget injection:
-  remaining_budget injected as scalar into residual stream at middle layer.
-
-
+  remaining_budget scalar injected into residual stream at middle layer
+  via permanently-attached forward hook: hidden += remaining_budget * budget_projection
 """
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, TYPE_CHECKING
+import math
+import torch
+import torch.nn as nn
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 if TYPE_CHECKING:
     from session.state import ReasoningState
@@ -29,50 +33,128 @@ if TYPE_CHECKING:
 
 @dataclass
 class ModelConfig:
-    # Base LLM
-    base_model_name: str = "placeholder"
+    base_model_name: str = "meta-llama/Llama-3-8B-Instruct"
     d_model: int = 4096
     n_layers: int = 32
-    budget_injection_layer: int = 16   # ~50% depth
+    budget_injection_layer: int = 16
 
-    # Special tokens
     commit_token: str = "[COMMIT]"
+    max_new_tokens_policy: int = 64
+    max_new_tokens_generator: int = 2048
 
-    # MCTS
     k_candidates: int = 4
     c_ucb: float = 1.4
-
-    # Training
     sft_lr: float = 2e-5
     rl_lr: float = 1e-6
     reward_failure: float = -10.0
+    budget_multiplier: float = 2.0
 
 
 # ---------------------------------------------------------------------------
-# Base trunk
+# Budget injection hook
+# ---------------------------------------------------------------------------
+
+class BudgetInjectionHook:
+    """
+    Permanently-attached forward hook on layer L.
+    Before each forward pass, call set_budget(remaining_budget).
+    The hook adds remaining_budget * budget_projection to hidden states.
+    budget_projection is a learned parameter initialized to zeros — no-op at init.
+    """
+
+    def __init__(self, d_model: int):
+        self.budget_projection = nn.Parameter(torch.zeros(d_model))
+        self.remaining_budget: float = 0.0
+
+    def set_budget(self, remaining_budget: float):
+        self.remaining_budget = remaining_budget
+
+    def __call__(self, module, input, output):
+        hidden_states = output[0] if isinstance(output, tuple) else output
+        injection = self.remaining_budget * self.budget_projection
+        hidden_states = hidden_states + injection
+        if isinstance(output, tuple):
+            return (hidden_states,) + output[1:]
+        return hidden_states
+
+
+# ---------------------------------------------------------------------------
+# Policy trunk
 # ---------------------------------------------------------------------------
 
 class PNSRTrunk:
     """
-    Shared LLM trunk. All heads attach here.
-    Injects remaining_budget into residual stream at budget_injection_layer.
+    Shared HuggingFace causal LM trunk.
+    Budget injection hook permanently attached at middle layer.
+    [COMMIT] token added to vocabulary.
     """
 
     def __init__(self, config: ModelConfig):
         self.config = config
-        # placeholder: self.lm = load_base_model(config.base_model_name)
-        # placeholder: self.budget_projection = nn.Parameter(torch.zeros(config.d_model))
+        self.tokenizer = AutoTokenizer.from_pretrained(config.base_model_name)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            config.base_model_name,
+            torch_dtype=torch.bfloat16,
+        )
 
-    def forward(self, tokens, remaining_budget: Optional[float] = None):
+        # Add [COMMIT] to vocabulary
+        self.tokenizer.add_special_tokens(
+            {'additional_special_tokens': [config.commit_token]}
+        )
+        self.model.resize_token_embeddings(len(self.tokenizer))
+        self.commit_token_id = self.tokenizer.convert_tokens_to_ids(config.commit_token)
+
+        # Attach budget injection hook permanently
+        self.budget_hook = BudgetInjectionHook(config.d_model)
+        self.model.model.layers[config.budget_injection_layer].register_forward_hook(
+            self.budget_hook
+        )
+
+    def forward(self, text: str, remaining_budget: float = 0.0):
         """
-        Forward pass. Injects remaining_budget at middle layer if provided.
-        Returns hidden states for all token positions.
+        Tokenize text, set budget, run forward pass.
+        Returns last_hidden_state: (1, seq_len, d_model)
         """
-        # placeholder:
-        # hidden = self.lm(tokens, inject_at=self.config.budget_injection_layer,
-        #                  inject_vec=remaining_budget * self.budget_projection)
-        # return hidden
-        raise NotImplementedError
+        self.budget_hook.set_budget(remaining_budget)
+        inputs = self.tokenizer(text, return_tensors='pt').to(self.model.device)
+        with torch.no_grad():
+            outputs = self.model(**inputs, output_hidden_states=True)
+        return outputs.hidden_states[-1]
+
+    def generate(self, text: str, max_new_tokens: int, remaining_budget: float = 0.0):
+        """
+        Generate tokens autoregressively.
+        Returns (generated_ids, scores) where scores is list of per-step logits.
+        """
+        self.budget_hook.set_budget(remaining_budget)
+        inputs = self.tokenizer(text, return_tensors='pt').to(self.model.device)
+        with torch.no_grad():
+            output = self.model.generate(
+                **inputs,
+                max_new_tokens=max_new_tokens,
+                do_sample=True,
+                output_scores=True,
+                return_dict_in_generate=True,
+            )
+        # Only return newly generated tokens (not the prompt)
+        prompt_len = inputs['input_ids'].shape[1]
+        generated_ids = output.sequences[0][prompt_len:]
+        return generated_ids, output.scores
+
+
+# ---------------------------------------------------------------------------
+# Token probability
+# ---------------------------------------------------------------------------
+
+def compute_token_probability(generated_ids: torch.Tensor, scores: tuple) -> float:
+    """
+    Compute probability of generated sequence as product of per-token probs.
+    scores: tuple of (vocab_size,) tensors, one per generated token.
+    """
+    log_prob = 0.0
+    for token_id, score in zip(generated_ids, scores):
+        log_prob += torch.log_softmax(score, dim=-1)[token_id].item()
+    return math.exp(log_prob)
 
 
 # ---------------------------------------------------------------------------
@@ -81,57 +163,72 @@ class PNSRTrunk:
 
 class PolicyHead:
     """
-    Autoregressive next-step generation.
-    Outputs one line of formal language per call.
-    Also detects [COMMIT] token in output.
+    Samples k candidate next steps autoregressively.
+    Detects [COMMIT] in generated ids — strips it, sets commit_flag.
+    For SUBGOAL candidates, runs cost head on same hidden state.
+    Returns list of (line, token_probability, commit_flag, cost_estimate).
     """
 
-    def __init__(self, trunk: PNSRTrunk):
+    def __init__(self, trunk: PNSRTrunk, cost_head: "CostHead"):
         self.trunk = trunk
-        # placeholder: self.lm_head = nn.Linear(config.d_model, vocab_size)
+        self.cost_head = cost_head
 
     def propose(
         self,
         state: "ReasoningState",
-        remaining_budget: Optional[float] = None,
-        k: int = 4,
+        k: int,
+        remaining_budget: float = 0.0,
     ) -> list[tuple[str, float, bool, Optional[float]]]:
-        """
-        Sample k candidate next steps from current reasoning state.
-        Returns list of (line, token_probability, commit_flag, cost_estimate).
-        commit_flag: True if [COMMIT] token appeared in that candidate.
-        cost_estimate: predicted total steps from cost head, only set for SUBGOAL
-        candidates (same forward pass), None for all others.
-        """
-        # placeholder:
-        # tokens = tokenize(state.format_goal(), state.format_wm())
-        # hidden = self.trunk.forward(tokens, remaining_budget)
-        # candidates = sample_k(hidden, self.lm_head, k)
-        # return [(strip_commit(c.text), c.token_p, has_commit(c.text),
-        #          cost_head(hidden[-1]) if is_subgoal(c.text) else None)
-        #         for c in candidates]
-        raise NotImplementedError
+        text = state.format_goal() + "\n" + state.format_wm()
+        candidates = []
+
+        for _ in range(k):
+            generated_ids, scores = self.trunk.generate(
+                text,
+                max_new_tokens=self.trunk.config.max_new_tokens_policy,
+                remaining_budget=remaining_budget,
+            )
+
+            # Detect and strip [COMMIT]
+            commit_flag = self.trunk.commit_token_id in generated_ids
+            clean_ids = generated_ids[generated_ids != self.trunk.commit_token_id]
+            line = self.trunk.tokenizer.decode(clean_ids, skip_special_tokens=True).strip()
+
+            # Token probability as product of per-token probs
+            token_p = compute_token_probability(generated_ids, scores)
+
+            # Cost estimate: run cost head if SUBGOAL, reusing hidden state
+            cost_est = None
+            if line.strip().upper().startswith("SUBGOAL"):
+                full_text = text + "\n" + line
+                hidden = self.trunk.forward(full_text, remaining_budget)
+                cost_est = self.cost_head.predict_cost_from_hidden(hidden[:, -1, :])
+
+            candidates.append((line, token_p, commit_flag, cost_est))
+
+        return candidates
 
 
 # ---------------------------------------------------------------------------
 # Value head
 # ---------------------------------------------------------------------------
 
-class ValueHead:
+class ValueHead(nn.Module):
     """
-    Estimates expected future reward from current partial state.
-    Reads hidden state at last token position.
-    Receives numeric features: joint_p, max_sigma, n_steps.
+    Scalar value estimate in [0, 1].
+    Reads last hidden state, concatenates [joint_p, max_sigma, n_steps].
+    remaining_budget already injected into trunk residual stream.
     """
 
     def __init__(self, trunk: PNSRTrunk, config: ModelConfig):
+        super().__init__()
         self.trunk = trunk
-        self.config = config
-        # placeholder: self.mlp = nn.Sequential(
-        #     nn.Linear(config.d_model + 3, 256),
-        #     nn.GELU(),
-        #     nn.Linear(256, 1),
-        # )
+        self.mlp = nn.Sequential(
+            nn.Linear(config.d_model + 3, 256),
+            nn.GELU(),
+            nn.Linear(256, 1),
+            nn.Sigmoid(),
+        )
 
     def evaluate(
         self,
@@ -139,92 +236,77 @@ class ValueHead:
         joint_p: float,
         max_sigma: float,
         n_steps: int,
-        remaining_budget: Optional[float] = None,
+        remaining_budget: float = 0.0,
     ) -> float:
-        """
-        Returns scalar value estimate in [0, 1].
-        numeric_features = [joint_p, max_sigma, n_steps] concatenated onto
-        last hidden state.
-        remaining_budget injected into trunk residual stream, not passed here.
-        """
-        # placeholder:
-        # tokens = tokenize(state.format_goal(), state.format_wm())
-        # hidden = self.trunk.forward(tokens, remaining_budget)
-        # value_hidden = hidden[-1]
-        # features = torch.tensor([joint_p, max_sigma, n_steps])
-        # return self.mlp(torch.cat([value_hidden, features])).squeeze()
-        raise NotImplementedError
+        text = state.format_goal() + "\n" + state.format_wm()
+        hidden = self.trunk.forward(text, remaining_budget)
+        last = hidden[:, -1, :]
+        features = torch.tensor(
+            [[joint_p, max_sigma, float(n_steps)]],
+            dtype=last.dtype, device=last.device
+        )
+        x = torch.cat([last, features], dim=-1)
+        return self.mlp(x).item()
 
 
 # ---------------------------------------------------------------------------
 # Cost head
 # ---------------------------------------------------------------------------
 
-class CostHead:
+class CostHead(nn.Module):
     """
-    Predicts total compute cost (steps) of a subgoal subtree.
-    Reads hidden state at last token position, called after SUBGOAL lines.
-    SFT pretrained on (subgoal, actual_total_steps) pairs.
-    RL refines on actual realized costs.
+    Predicts total compute steps of a subgoal subtree.
+    Called after SUBGOAL line is generated — reuses hidden state from policy.
+    SFT pretrained on (context, actual_total_steps), RL refines.
     """
 
-    def __init__(self, trunk: PNSRTrunk, config: ModelConfig):
-        self.trunk = trunk
-        self.config = config
-        # placeholder: self.head = nn.Linear(config.d_model, 1)
+    def __init__(self, config: ModelConfig):
+        super().__init__()
+        self.head = nn.Linear(config.d_model, 1)
 
-    def predict_cost(
-        self,
-        state: "ReasoningState",
-        remaining_budget: Optional[float] = None,
-    ) -> float:
+    def predict_cost_from_hidden(self, last_hidden: torch.Tensor) -> float:
         """
-        Returns predicted total steps for the subgoal subtree.
-        Called immediately after a SUBGOAL line is generated.
+        Takes last hidden state (already computed by policy trunk).
+        No extra forward pass.
         """
-        # placeholder:
-        # tokens = tokenize(state.format_goal(), state.format_wm())
-        # hidden = self.trunk.forward(tokens, remaining_budget)
-        # cost_hidden = hidden[-1]
-        # return self.head(cost_hidden).squeeze()
-        raise NotImplementedError
+        return torch.relu(self.head(last_hidden)).item()
 
 
 # ---------------------------------------------------------------------------
 # Probability model
 # ---------------------------------------------------------------------------
 
-class ProbabilityModel:
+class ProbabilityModel(nn.Module):
     """
-    Separate model (same base architecture as trunk) that scores
-    candidate FACTs and RULEs with calibrated P and sigma.
-    Trained on crowdsourced binary judgments.
-    Fast inference critical — called at every MCTS step.
-    Two-head output: P (Brier loss) and sigma (uncertainty of P).
+    Separate causal LM scoring FACTs and RULEs.
+    Input: format_wm() + sep_token + repr(candidate)
+    Reads last hidden state through p_head and sigma_head.
+    Trained with Brier loss on crowdsourced binary judgments.
     """
 
     def __init__(self, config: ModelConfig):
-        self.config = config
-        # placeholder: self.trunk = load_base_model(config.base_model_name)
-        # placeholder: self.p_head = nn.Linear(config.d_model, 1)
-        # placeholder: self.sigma_head = nn.Linear(config.d_model, 1)
+        super().__init__()
+        self.tokenizer = AutoTokenizer.from_pretrained(config.base_model_name)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            config.base_model_name,
+            torch_dtype=torch.bfloat16,
+        )
+        self.p_head = nn.Linear(config.d_model, 1)
+        self.sigma_head = nn.Linear(config.d_model, 1)
 
     def score(
         self,
         state: "ReasoningState",
-        candidate,   # Triple or Rule
+        candidate,
     ) -> tuple[float, float]:
-        """
-        Returns (p, sigma) for a candidate claim given WM context.
-        Tokenizes: [WM...] [CANDIDATE] and reads last hidden state.
-        """
-        # placeholder:
-        # tokens = tokenize(state.format_wm(), repr(candidate))
-        # hidden = self.trunk(tokens)
-        # p = torch.sigmoid(self.p_head(hidden[-1]))
-        # sigma = torch.sigmoid(self.sigma_head(hidden[-1]))
-        # return p.item(), sigma.item()
-        raise NotImplementedError
+        text = state.format_wm() + self.tokenizer.sep_token + repr(candidate)
+        inputs = self.tokenizer(text, return_tensors='pt').to(self.model.device)
+        with torch.no_grad():
+            hidden = self.model(**inputs, output_hidden_states=True).hidden_states[-1]
+        last = hidden[:, -1, :]
+        p = torch.sigmoid(self.p_head(last)).item()
+        sigma = torch.sigmoid(self.sigma_head(last)).item()
+        return p, sigma
 
 
 # ---------------------------------------------------------------------------
@@ -233,21 +315,36 @@ class ProbabilityModel:
 
 class GeneratorModel:
     """
-    Separate model for artifact generation (essays, plans, code etc).
-    Called by kernel when GENERATE(id) is admitted.
-    Receives full WM as context, produces raw text.
-    No probability outputs — pure generation.
+    Separate causal LM for artifact generation.
+    No probability heads — pure autoregressive generation.
+    Receives full WM as context via make_generator_fn.
     """
 
     def __init__(self, config: ModelConfig):
         self.config = config
-        # placeholder: self.lm = load_base_model(config.base_model_name)
+        self.tokenizer = AutoTokenizer.from_pretrained(config.base_model_name)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            config.base_model_name,
+            torch_dtype=torch.bfloat16,
+        )
 
-    def generate(self, tokens) -> str:
-        """
-        Generate artifact content from WM context tokens.
-        Returns raw text string.
-        """
-        # placeholder:
-        # return self.lm.generate(tokens, max_new_tokens=2048)
-        raise NotImplementedError
+    def make_generator_fn(self, goal_line: str):
+        """Returns generator_fn(id, state) compatible with kernel.admit_generate."""
+        def generator_fn(artifact_id: str, state: "ReasoningState") -> str:
+            text = (
+                f"Artifact to generate: {artifact_id}\n\n"
+                f"Goal: {goal_line}\n\n"
+                f"Working memory:\n{state.format_wm()}\n\n"
+                f"Generate the artifact:"
+            )
+            inputs = self.tokenizer(text, return_tensors='pt').to(self.model.device)
+            with torch.no_grad():
+                output = self.model.generate(
+                    **inputs,
+                    max_new_tokens=self.config.max_new_tokens_generator,
+                    do_sample=True,
+                )
+            prompt_len = inputs['input_ids'].shape[1]
+            generated = output[0][prompt_len:]
+            return self.tokenizer.decode(generated, skip_special_tokens=True).strip()
+        return generator_fn

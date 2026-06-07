@@ -671,5 +671,40 @@ class TestSessionStats:
         assert ids_root == {"root", "s1", "s1_1", "s1_2", "s2"}
 
 
+class TestLeave:
+
+    def test_leave_adds_fact_to_wm(self):
+        k = Kernel(session_id="s1")
+        k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
+        k.admit_leave()
+        entry = k.lookup(Triple(Const("s1"), Const("did"), Const("leave")))
+        assert entry is not None
+        assert entry.p == 1.0
+
+    def test_leave_appears_in_wm_log(self):
+        k = Kernel(session_id="s1")
+        k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
+        k.admit_leave()
+        assert any("s1" in line and "leave" in line for line in k.wm)
+
+    def test_leave_requires_goal(self):
+        k = Kernel(session_id="s1")
+        k.admit_leave()
+        assert k.lookup(Triple(Const("s1"), Const("did"), Const("leave"))) is None
+        assert any("no goal" in r.lower() for r in k.rejected)
+
+    def test_leave_disallowed_in_root(self):
+        k = Kernel(session_id="root")
+        k.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
+        k.admit_leave()
+        assert k.lookup(Triple(Const("root"), Const("did"), Const("leave"))) is None
+        assert any("root" in r.lower() for r in k.rejected)
+
+    def test_parse_leave(self):
+        from kernel.parser import parse_line
+        result = parse_line("LEAVE")
+        assert result == ("LEAVE", None)
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

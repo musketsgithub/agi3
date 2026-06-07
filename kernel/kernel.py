@@ -276,6 +276,29 @@ class Kernel:
         self.subgoals[subgoal.id] = subgoal
         self._both(repr(subgoal), repr(subgoal))
 
+    def admit_leave(self) -> Optional[BeliefEntry]:
+        """
+        LEAVE — policy signals early exit from this session.
+        Adds FACT(session_id, did, leave) to belief state so parent can see it.
+        Not permitted in root session — no parent to return budget to.
+        """
+        if self.session_id == "root":
+            msg = "REJECTED: cannot LEAVE root session"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return None
+        if not self._require_goal("LEAVE"):
+            return None
+        triple = Triple(Const(self.session_id), Const("did"), Const("leave"))
+        entry = BeliefEntry(
+            triple=triple, p=1.0, sigma2=0.0,
+            construct_type=ConstructType.FACT,
+            derived_from="LEAVE",
+        )
+        if self._add_to_belief_state(entry):
+            self._both(entry.wm_repr(), entry.trace_repr())
+        return self.lookup(triple)
+
     def admit_generate(self, generate: Generate, generator_fn,
                        session_id: str = "session", question: str = "") -> Optional[BeliefEntry]:
         """

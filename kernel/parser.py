@@ -218,6 +218,9 @@ def parse_line(line: str) -> Optional[ParsedStep]:
         # SCOPE(id, GOAL(...)) — child session goal, informational only
         return ("SCOPE", _extract_inner(line))
 
+    elif upper == "LEAVE":
+        return ("LEAVE", None)
+
     elif upper == "COMMIT":
         return ("COMMIT", None)
 
