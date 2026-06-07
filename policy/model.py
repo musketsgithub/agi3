@@ -57,7 +57,7 @@ class PolicyModel:
                 cost_response = self._call_cost(state, clean_line)
                 _, cost_est = _extract_cost(cost_response)
 
-            candidates.append((clean_line, token_p, commit_flag, cost_est))
+            candidates.append((clean_line, token_p, commit_flag, cost_est, "", []))
 
         return candidates
 

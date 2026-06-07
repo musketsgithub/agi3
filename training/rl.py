@@ -75,6 +75,8 @@ class SessionExperience:
     Everything collected from one completed session (root or subgoal).
     old_log_probs is a frozen copy taken at collection time — used as
     the denominator in the PPO importance ratio so ratio != 1 after updates.
+    input_texts and generated_ids allow PPOTrainer to re-run the policy
+    forward pass to get differentiable log probs for training.
     """
     session_id: str
     question: str
@@ -86,6 +88,8 @@ class SessionExperience:
     log_probs: list[float]
     old_log_probs: list[float]      # frozen at collection time
     values: list[float]
+    input_texts: list[str] = field(default_factory=list)       # prompt at each step
+    generated_ids: list[list[int]] = field(default_factory=list)  # token ids at each step
     cost_log_probs: list[float] = field(default_factory=list)
     cost_rewards: list[float] = field(default_factory=list)
     gen_log_probs: list[float] = field(default_factory=list)
@@ -226,6 +230,8 @@ class RolloutCollector:
                 values     = [s.value          for s in child_mcts.trajectory]
                 cost_lp    = [s.cost_log_prob  for s in child_mcts.trajectory
                               if s.cost_log_prob != 0.0]
+                input_texts   = [s.input_text    for s in child_mcts.trajectory]
+                generated_ids = [s.generated_ids for s in child_mcts.trajectory]
                 # One cost reward per subgoal step: child outcome as signal
                 child_outcome = (result.best_joint_p * (1 - result.best_max_sigma)
                                  if result.success else 0.0)
@@ -238,6 +244,8 @@ class RolloutCollector:
                     max_budget=max_llm_calls,
                     log_probs=log_probs,
                     values=values,
+                    input_texts=input_texts,
+                    generated_ids=generated_ids,
                     cost_log_probs=cost_lp,
                     cost_rewards=cost_rewards_list,
                     gen_log_probs=gen_log_probs_by_session.get(child_id, []),
@@ -266,6 +274,8 @@ class RolloutCollector:
         root_values    = [s.value         for s in root_mcts.trajectory]
         root_cost_lp   = [s.cost_log_prob for s in root_mcts.trajectory
                           if s.cost_log_prob != 0.0]
+        root_input_texts   = [s.input_text    for s in root_mcts.trajectory]
+        root_generated_ids = [s.generated_ids for s in root_mcts.trajectory]
         root_outcome   = (root_result.best_joint_p * (1 - root_result.best_max_sigma)
                           if root_result.success else 0.0)
         root_cost_rewards = [root_outcome] * len(root_cost_lp)
@@ -277,6 +287,8 @@ class RolloutCollector:
             max_budget=self.rl_config.max_llm_calls,
             log_probs=root_log_probs,
             values=root_values,
+            input_texts=root_input_texts,
+            generated_ids=root_generated_ids,
             cost_log_probs=root_cost_lp,
             cost_rewards=root_cost_rewards,
             gen_log_probs=gen_log_probs_by_session.get("root", []),
@@ -292,6 +304,8 @@ class RolloutCollector:
         max_budget: int,
         log_probs: list[float],
         values: list[float],
+        input_texts: list[str] = None,
+        generated_ids: list[list[int]] = None,
         cost_log_probs: list[float] = None,
         cost_rewards: list[float] = None,
         gen_log_probs: list[float] = None,
@@ -333,6 +347,8 @@ class RolloutCollector:
             log_probs=log_probs,
             old_log_probs=list(log_probs),  # frozen copy
             values=values,
+            input_texts=input_texts or [],
+            generated_ids=generated_ids or [],
             cost_log_probs=cost_log_probs or [],
             cost_rewards=cost_rewards or [],
             gen_log_probs=gen_log_probs or [],
@@ -388,19 +404,76 @@ class PPOTrainer:
         self.generator_baseline = 0.0
         self.baseline_alpha = 0.05
 
+    def _compute_log_probs(self, input_texts: list[str], generated_ids_list: list[list[int]]) -> torch.Tensor:
+        """
+        Re-run policy forward pass on stored (input_text, generated_ids) pairs
+        to get differentiable log probs for PPO training.
+
+        For each step: concatenate input_text tokens with generated_ids,
+        run a single forward pass, read log probs of the generated portion only.
+        Returns a 1D tensor of per-step log probs with grad_fn.
+        """
+        step_log_probs = []
+        for input_text, gen_ids in zip(input_texts, generated_ids_list):
+            if not gen_ids:
+                continue
+
+            gen_ids_tensor = torch.tensor(gen_ids, device=self.trunk.model.device)
+
+            # Tokenize input text
+            input_enc = self.trunk.tokenizer(
+                input_text, return_tensors='pt', truncation=True, max_length=512
+            ).to(self.trunk.model.device)
+
+            # Full sequence: input tokens + generated tokens
+            full_ids = torch.cat([input_enc['input_ids'][0], gen_ids_tensor]).unsqueeze(0)
+
+            # Forward pass — get logits for all positions
+            outputs = self.trunk.model(input_ids=full_ids)
+            logits = outputs.logits  # (1, seq_len, vocab_size)
+
+            # Logits at position i predict token at position i+1
+            # Generated tokens start at position input_len
+            input_len = input_enc['input_ids'].shape[1]
+            gen_logits = logits[0, input_len - 1: input_len - 1 + len(gen_ids)]
+
+            # Log prob of each generated token
+            log_probs_per_token = torch.nn.functional.log_softmax(gen_logits, dim=-1)
+            token_log_probs = log_probs_per_token[
+                torch.arange(len(gen_ids), device=self.trunk.model.device),
+                gen_ids_tensor,
+            ]
+            # Sum log probs over generated sequence = log prob of full sequence
+            step_log_probs.append(token_log_probs.sum())
+
+        if not step_log_probs:
+            return torch.zeros(0, requires_grad=True)
+        return torch.stack(step_log_probs)
+
     def update(self, experiences: list[SessionExperience]):
         for _ in range(self.config.ppo_epochs):
-            total_loss = torch.tensor(0.0)
+            total_loss = torch.zeros(1, requires_grad=True).squeeze()
 
             for exp in experiences:
                 if not exp.log_probs:
                     continue
 
-                log_probs     = torch.tensor(exp.log_probs,     dtype=torch.float32)
-                old_log_probs = torch.tensor(exp.old_log_probs, dtype=torch.float32)
-                advantages    = torch.tensor(exp.advantages,    dtype=torch.float32)
-                returns       = torch.tensor(exp.returns,       dtype=torch.float32)
-                values        = torch.tensor(exp.values,        dtype=torch.float32)
+                # Re-run forward pass if we have stored input texts — gives
+                # differentiable log probs connected to model parameters.
+                # Falls back to stored scalars (no grad) if texts not available
+                # (e.g. API models, scripted mocks in tests).
+                if exp.input_texts and exp.generated_ids:
+                    log_probs = self._compute_log_probs(exp.input_texts, exp.generated_ids)
+                    if len(log_probs) == 0:
+                        continue
+                else:
+                    device = next(self.trunk.model.parameters()).device
+                    log_probs = torch.tensor(exp.log_probs, dtype=torch.float32).to(device)
+
+                old_log_probs = torch.tensor(exp.old_log_probs, dtype=torch.float32).to(log_probs.device)
+                advantages    = torch.tensor(exp.advantages,    dtype=torch.float32).to(log_probs.device)
+                returns       = torch.tensor(exp.returns,       dtype=torch.float32).to(log_probs.device)
+                values        = torch.tensor(exp.values,        dtype=torch.float32).to(log_probs.device)
 
                 # Align lengths — values may be shorter than log_probs if
                 # some expansions produced no children

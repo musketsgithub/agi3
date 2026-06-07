@@ -180,7 +180,13 @@ class PolicyHead:
         state: "ReasoningState",
         k: int,
         remaining_budget: float = 0.0,
-    ) -> list[tuple[str, float, bool, Optional[float]]]:
+    ) -> list[tuple[str, float, bool, Optional[float], str, list[int]]]:
+        """
+        Returns list of (line, token_p, commit_flag, cost_est, input_text, generated_ids).
+        input_text and generated_ids are stored for PPO re-evaluation — the policy
+        re-runs a forward pass on (input_text + decoded(generated_ids)) to get
+        differentiable log probs during training.
+        """
         text = FULL_POLICY_PROMPT + "\n" + state.format_goal() + "\n" + state.format_wm()
         candidates = []
 
@@ -206,7 +212,8 @@ class PolicyHead:
                 hidden = self.trunk.forward(full_text, remaining_budget)
                 cost_est = self.cost_head.predict_cost_from_hidden(hidden[:, -1, :])
 
-            candidates.append((line, token_p, commit_flag, cost_est))
+            candidates.append((line, token_p, commit_flag, cost_est,
+                                text, generated_ids.tolist()))
 
         return candidates
 
