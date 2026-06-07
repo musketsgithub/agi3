@@ -57,3 +57,22 @@ class ProbabilityModel:
         p     = max(0.0, min(1.0, float(data.get("p", 0.5))))
         sigma = max(0.0, min(1.0, float(data.get("sigma", 0.5))))
         return p, sigma
+
+
+class APIValueModel:
+    """
+    Drop-in value model for API/experiment mode.
+    No neural network — uses already-computed session stats.
+    Returns joint_p * (1 / max_sigma) as value estimate.
+    Compatible with ValueHead.evaluate signature.
+    """
+
+    def evaluate(
+        self,
+        state,
+        joint_p: float,
+        max_sigma: float,
+        n_steps: int,
+        remaining_budget: float = 0.0,
+    ) -> float:
+        return joint_p * (1.0 / max(max_sigma, 1e-6))

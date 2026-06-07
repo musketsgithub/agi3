@@ -23,6 +23,8 @@ import torch
 import torch.nn as nn
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from prompts import FULL_POLICY_PROMPT, FULL_PROBABILITY_PROMPT, FULL_GENERATOR_PROMPT
+
 if TYPE_CHECKING:
     from session.state import ReasoningState
 
@@ -179,7 +181,7 @@ class PolicyHead:
         k: int,
         remaining_budget: float = 0.0,
     ) -> list[tuple[str, float, bool, Optional[float]]]:
-        text = state.format_goal() + "\n" + state.format_wm()
+        text = FULL_POLICY_PROMPT + "\n" + state.format_goal() + "\n" + state.format_wm()
         candidates = []
 
         for _ in range(k):
@@ -299,7 +301,8 @@ class ProbabilityModel(nn.Module):
         state: "ReasoningState",
         candidate,
     ) -> tuple[float, float]:
-        text = state.format_wm() + self.tokenizer.sep_token + repr(candidate)
+        text = FULL_PROBABILITY_PROMPT + "
+" + state.format_wm() + self.tokenizer.sep_token + repr(candidate)
         inputs = self.tokenizer(text, return_tensors='pt').to(self.model.device)
         with torch.no_grad():
             hidden = self.model(**inputs, output_hidden_states=True).hidden_states[-1]
