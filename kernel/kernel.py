@@ -160,7 +160,12 @@ class Kernel:
         return True
 
     def _require_goal(self, step_repr: str) -> bool:
-        if self.goal is None:
+        """
+        Require goal before admitting most steps.
+        CREATE is exempt — allowed before goal so policy can create
+        an artifact and then reference it in the goal line.
+        """
+        if self.goal is None and not step_repr.startswith("CREATE("):
             msg = f"REJECTED (no goal set): {step_repr}"
             self.rejected.append(msg)
             self._trace(msg)

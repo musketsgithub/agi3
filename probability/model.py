@@ -1,7 +1,7 @@
 """
-Probability Model — scores any candidate step (FACT or RULE) with P and sigma.
-Single score() method handles both — giving a probability to a rule vs a fact
-is the same operation.
+API Probability Model — drop-in replacement for models.ProbabilityModel.
+Same signature: score(state, candidate) -> (p, sigma).
+Uses OpenAI API instead of local model weights.
 """
 from __future__ import annotations
 import json
@@ -9,28 +9,9 @@ import re
 from typing import Optional, Union
 from openai import OpenAI
 
-from kernel.types import Triple, Rule, ConstructType
+from kernel.types import Triple, Rule
 from session.state import ReasoningState
-
-
-SYSTEM_PROMPT = """You are an epistemic probability assessor for a neuro-symbolic reasoning system.
-
-Given a candidate claim (a FACT triple or a RULE) and the current working memory,
-output a calibrated probability P and uncertainty sigma.
-
-  p: probability in [0, 1] that the claim is true
-     (1.0 = certain true, 0.0 = certain false, 0.5 = maximum uncertainty)
-  sigma: uncertainty in [0, 1] about your p estimate
-     (0.0 = confident in p, 1.0 = no idea what p should be)
-
-Guidelines:
-- Score EPISTEMIC probability — what a well-informed expert would believe
-- High sigma: claim is too compound, novel, or context-dependent to score reliably
-- Use the working memory as context — many claims only make sense against it
-- Do NOT be overconfident just because something sounds plausible
-
-Reason step by step, then output ONLY this JSON on the final line:
-{"p": <float>, "sigma": <float>, "reasoning": "<one sentence>"}"""
+from api_prompts import API_FULL_PROBABILITY_PROMPT as FULL_PROBABILITY_PROMPT
 
 
 class ProbabilityModel:
@@ -41,33 +22,24 @@ class ProbabilityModel:
 
     def score(
         self,
-        candidate: Union[Triple, Rule],
-        construct_type: ConstructType,
         state: ReasoningState,
+        candidate: Union[Triple, Rule],
     ) -> tuple[float, float]:
         """
         Score a candidate FACT triple or RULE.
-        Returns (p, sigma).
+        Returns (p, sigma). Matches models.ProbabilityModel.score signature.
         """
-        if isinstance(candidate, Rule):
-            candidate_str = repr(candidate)
-        else:
-            candidate_str = (
-                f"{construct_type.value}({candidate.subject}, "
-                f"{candidate.predicate}, {candidate.obj})"
-            )
-
         user_content = (
             f"Question: {state.question}\n\n"
             f"Working memory:\n{state.format_wm()}\n\n"
-            f"Candidate to score:\n  {candidate_str}\n\n"
+            f"Candidate to score:\n  {repr(candidate)}\n\n"
             f"Assess the epistemic probability of this claim being true."
         )
 
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": FULL_PROBABILITY_PROMPT},
                 {"role": "user",   "content": user_content},
             ],
             temperature=1,
