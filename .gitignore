@@ -1,0 +1,10 @@
+data/
+
+archive/traces_checkpoint.json
+archive/arxiv-metadata-oai-snapshot.json
+archive/test_traces.json
+archive/papers/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

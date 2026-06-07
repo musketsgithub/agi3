@@ -1,0 +1,509 @@
+"""
+Symbolic Kernel — the ground truth executor.
+
+Two logs:
+  wm    — clean formal language lines, no probabilities. What models see.
+  trace — full audit log with probabilities, derivations, rejections.
+
+Key invariants:
+- Every fact must be ground before admission
+- Contradicting facts (same triple, different P) are rejected — first write wins
+- Goals are session-scoped: each session has exactly one goal
+- A goal must exist before any other step is admitted
+- PRIMITIVE subject is programmatically constructed as arg1_op_arg2
+- Forward chaining uses a worklist algorithm
+- Joint probability tracks only the derivation chain leading to goal satisfaction
+"""
+from __future__ import annotations
+import math
+from typing import Optional
+from dataclasses import dataclass, field
+
+from .types import (
+    Triple, Const, Var, Term,
+    Fact, Rule, Primitive, PrimitiveOp,
+    Subgoal, SubgoalType, Create, Given, Generate, Goal,
+    ConstructType,
+)
+from .unification import (
+    match_all_premises, apply_sub_triple,
+    match_pattern_against_belief, unify_triples, Substitution,
+)
+
+
+# ---------------------------------------------------------------------------
+# Belief state entry
+# ---------------------------------------------------------------------------
+
+@dataclass
+class BeliefEntry:
+    triple: Triple
+    p: float
+    sigma2: float
+    construct_type: ConstructType
+    derived_from: Optional[str] = None
+    premise_triples: list[Triple] = field(default_factory=list)
+
+    def wm_repr(self) -> str:
+        """Clean formal language line — no probabilities."""
+        return (f"{self.construct_type.value}({self.triple.subject}, "
+                f"{self.triple.predicate}, {self.triple.obj})")
+
+    def trace_repr(self) -> str:
+        """Full audit line with probability."""
+        return (f"{self.construct_type.value}({self.triple.subject}, "
+                f"{self.triple.predicate}, {self.triple.obj})"
+                f"  P={self.p:.3f}  σ={self.sigma2:.3f}")
+
+    def __repr__(self):
+        return self.trace_repr()
+
+
+# ---------------------------------------------------------------------------
+# Goal satisfaction result
+# ---------------------------------------------------------------------------
+
+@dataclass
+class GoalResult:
+    satisfied: bool
+    matching_entry: Optional[BeliefEntry] = None
+    binding: Optional[Substitution] = None
+    joint_probability: float = 0.0
+    geometric_mean_p: float = 0.0
+
+    def __repr__(self):
+        if not self.satisfied:
+            return "GoalResult(unsatisfied)"
+        return (f"GoalResult(satisfied, P={self.matching_entry.p:.3f}, "
+                f"joint={self.joint_probability:.4f}, "
+                f"geo_mean={self.geometric_mean_p:.4f})")
+
+
+# ---------------------------------------------------------------------------
+# Kernel
+# ---------------------------------------------------------------------------
+
+class Kernel:
+    """
+    The symbolic kernel. Global belief state is shared across all subgoal sessions.
+    """
+
+    def __init__(self):
+        self.belief_state: list[BeliefEntry] = []
+        self.rules: list[Rule] = []
+        self.created_objects: set[str] = set()
+        self.subgoals: dict[str, Subgoal] = {}
+        self.goal: Optional[Goal] = None
+        self.wm: list[str] = []        # clean lines — what models see
+        self.trace: list[str] = []     # full audit log with probabilities
+        self.rejected: list[str] = []
+        self.generated_artifacts: dict[str, str] = {}
+
+    def _wm(self, line: str):
+        self.wm.append(line)
+
+    def _trace(self, line: str):
+        self.trace.append(line)
+
+    def _both(self, wm_line: str, trace_line: str):
+        self.wm.append(wm_line)
+        self.trace.append(trace_line)
+
+    # -----------------------------------------------------------------------
+    # Belief state access
+    # -----------------------------------------------------------------------
+
+    def get_ground_triples(self) -> list[Triple]:
+        return [e.triple for e in self.belief_state]
+
+    def lookup(self, triple: Triple) -> Optional[BeliefEntry]:
+        for entry in self.belief_state:
+            if entry.triple == triple:
+                return entry
+        return None
+
+    def _add_to_belief_state(self, entry: BeliefEntry) -> bool:
+        existing = self.lookup(entry.triple)
+        if existing is not None:
+            if abs(existing.p - entry.p) > 1e-9 or abs(existing.sigma2 - entry.sigma2) > 1e-9:
+                msg = (f"REJECTED contradiction: {entry.triple} "
+                       f"existing P={existing.p:.3f} vs new P={entry.p:.3f}")
+                self.rejected.append(msg)
+                self._trace(msg)
+            return False
+        self.belief_state.append(entry)
+        return True
+
+    # -----------------------------------------------------------------------
+    # Goal management
+    # -----------------------------------------------------------------------
+
+    def admit_goal(self, goal: Goal) -> bool:
+        if self.goal is not None:
+            msg = f"REJECTED: goal already set, cannot overwrite with {goal}"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return False
+        self.goal = goal
+        # Goal not written to WM — surfaced separately in ReasoningState.format_goal()
+        self._trace(repr(goal))
+        return True
+
+    def _require_goal(self, step_repr: str) -> bool:
+        if self.goal is None:
+            msg = f"REJECTED (no goal set): {step_repr}"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return False
+        return True
+
+    # -----------------------------------------------------------------------
+    # Admitting steps
+    # -----------------------------------------------------------------------
+
+    def admit_given(self, triple: Triple) -> Optional[BeliefEntry]:
+        given = Given(triple)
+        if not self._require_goal(repr(given)):
+            return None
+        entry = BeliefEntry(
+            triple=triple, p=1.0, sigma2=0.0,
+            construct_type=ConstructType.GIVEN,
+            derived_from="user query",
+        )
+        if self._add_to_belief_state(entry):
+            self._both(repr(given), repr(given))
+            self._forward_chain_from(entry)
+        return self.lookup(triple)
+
+    def admit_fact(
+        self,
+        triple: Triple,
+        p: float,
+        sigma2: float,
+        construct_type: ConstructType = ConstructType.FACT,
+        provenance: str = "policy",
+    ) -> Optional[BeliefEntry]:
+        if not self._require_goal(f"FACT{triple}"):
+            return None
+        if not triple.is_ground():
+            raise ValueError(f"FACT must be ground, got {triple}")
+        p = max(0.0, min(1.0, p))
+        sigma2 = max(0.0, min(1.0, sigma2))
+        entry = BeliefEntry(
+            triple=triple, p=p, sigma2=sigma2,
+            construct_type=construct_type,
+            derived_from=provenance,
+        )
+        if self._add_to_belief_state(entry):
+            self._both(entry.wm_repr(), entry.trace_repr())
+            self._forward_chain_from(entry)
+            return entry
+        return self.lookup(triple)
+
+    def admit_rule(self, rule: Rule) -> list[BeliefEntry]:
+        if not self._require_goal(repr(rule)):
+            return []
+        rule.p = max(0.0, min(1.0, rule.p))
+        rule.sigma2 = max(0.0, min(1.0, rule.sigma2))
+        self.rules.append(rule)
+        # Rules go to WM (policy needs to see them) and trace
+        self._both(repr(rule), repr(rule))
+        derived = []
+        for entry in list(self.belief_state):
+            if self._fact_relevant_to_rule(entry.triple, rule):
+                derived.extend(self._fire_rule(rule))
+        return derived
+
+    def admit_primitive(self, primitive: Primitive) -> Optional[BeliefEntry]:
+        """
+        Evaluate arithmetic. Subject is arg1_op_arg2.
+        PRIMITIVE line goes to WM; derived FACT goes to both WM and trace.
+        """
+        if not self._require_goal(repr(primitive)):
+            return None
+        arg1_val = self._resolve_numeric(primitive.arg1)
+        if arg1_val is None:
+            msg = f"REJECTED PRIMITIVE: cannot resolve {primitive.arg1} to numeric"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return None
+        arg2_val = self._resolve_numeric(primitive.arg2)
+        if arg2_val is None:
+            msg = f"REJECTED PRIMITIVE: cannot resolve {primitive.arg2} to numeric"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return None
+        try:
+            result_val = self._eval_op(primitive.op, arg1_val, arg2_val)
+        except ZeroDivisionError:
+            msg = "REJECTED PRIMITIVE: division by zero"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return None
+
+        subject = f"{primitive.arg1}_{primitive.op.value.lower()}_{primitive.arg2}"
+        triple = Triple(
+            Const(subject),
+            Const("approximately_equals"),
+            Const(str(result_val)),
+        )
+        entry = BeliefEntry(
+            triple=triple, p=1.0, sigma2=0.0,
+            construct_type=ConstructType.FACT,
+            derived_from=repr(primitive),
+        )
+        # PRIMITIVE operation goes to WM; derived FACT added below
+        self._both(repr(primitive), repr(primitive))
+        if self._add_to_belief_state(entry):
+            self._both(entry.wm_repr(), entry.trace_repr())
+            self._forward_chain_from(entry)
+        return self.lookup(triple)
+
+    def admit_create(self, create: Create) -> None:
+        if not self._require_goal(repr(create)):
+            return
+        self.created_objects.add(create.id)
+        self._both(repr(create), repr(create))
+
+    def admit_subgoal(self, subgoal: Subgoal) -> None:
+        if not self._require_goal(repr(subgoal)):
+            return
+        self.subgoals[subgoal.id] = subgoal
+        self._both(repr(subgoal), repr(subgoal))
+
+    def admit_generate(self, generate: Generate, generator_fn,
+                       session_id: str = "session", question: str = "") -> Optional[BeliefEntry]:
+        """
+        GENERATE — kernel builds a ReasoningState snapshot and passes it to
+        generator_fn, which uses format_wm() for consistent WM formatting.
+        generator_fn signature: (id: str, state: ReasoningState) -> str
+        """
+        if not self._require_goal(repr(generate)):
+            return None
+        self._both(repr(generate), repr(generate))
+        from session.state import ReasoningState
+        state = ReasoningState.from_kernel(self, session_id, question)
+        content = generator_fn(generate.id, state)
+        self.generated_artifacts[generate.id] = content
+        # Derive content fact
+        subject = f"{generate.id}_content"
+        triple = Triple(Const(subject), Const("is"), Const(content))
+        entry = BeliefEntry(
+            triple=triple, p=1.0, sigma2=0.0,
+            construct_type=ConstructType.FACT,
+            derived_from=f"GENERATE({generate.id})",
+        )
+        if self._add_to_belief_state(entry):
+            self._both(entry.wm_repr(), entry.trace_repr())
+            self._forward_chain_from(entry)
+        return self.lookup(triple)
+
+    # -----------------------------------------------------------------------
+    # Worklist forward chaining
+    # -----------------------------------------------------------------------
+
+    def _fact_relevant_to_rule(self, triple: Triple, rule: Rule) -> bool:
+        for prem in rule.premises:
+            if unify_triples(prem, triple) is not None:
+                return True
+        return False
+
+    def _forward_chain_from(self, seed: BeliefEntry) -> list[BeliefEntry]:
+        worklist: list[BeliefEntry] = [seed]
+        all_derived: list[BeliefEntry] = []
+        while worklist:
+            current = worklist.pop()
+            for rule in self.rules:
+                if not self._fact_relevant_to_rule(current.triple, rule):
+                    continue
+                for new_entry in self._fire_rule(rule):
+                    all_derived.append(new_entry)
+                    worklist.append(new_entry)
+        return all_derived
+
+    def _fire_rule(self, rule: Rule) -> list[BeliefEntry]:
+        ground_triples = self.get_ground_triples()
+        substitutions = match_all_premises(rule.premises, ground_triples)
+        if not substitutions:
+            return []
+
+        derived = []
+        for sub in substitutions:
+            neg_satisfied = any(
+                self.lookup(apply_sub_triple(neg, sub)) is not None
+                for neg in rule.negated_premises
+            )
+            if neg_satisfied:
+                continue
+
+            conclusion = apply_sub_triple(rule.conclusion, sub)
+            if not conclusion.is_ground():
+                continue
+
+            premise_entries = [
+                self.lookup(apply_sub_triple(prem, sub))
+                for prem in rule.premises
+            ]
+            premise_entries = [e for e in premise_entries if e]
+
+            derived_p = rule.p
+            for e in premise_entries:
+                derived_p *= e.p
+
+            derived_sigma2 = rule.sigma2
+            for e in premise_entries:
+                derived_sigma2 = max(derived_sigma2, e.sigma2)
+
+            new_entry = BeliefEntry(
+                triple=conclusion,
+                p=derived_p,
+                sigma2=derived_sigma2,
+                construct_type=ConstructType.FACT,
+                derived_from=f"rule: {rule}",
+                premise_triples=[e.triple for e in premise_entries],
+            )
+            if self._add_to_belief_state(new_entry):
+                derived.append(new_entry)
+                # WM: clean derived fact; trace: with probability + provenance
+                self._wm(new_entry.wm_repr())
+                self._trace(f"  ↳ {new_entry.trace_repr()}  via {repr(rule)}")
+        return derived
+
+    # -----------------------------------------------------------------------
+    # Derivation chain tracking
+    # -----------------------------------------------------------------------
+
+    def _derivation_chain(self, entry: BeliefEntry) -> set[Triple]:
+        visited: set[Triple] = set()
+        def walk(e: BeliefEntry):
+            if e.triple in visited:
+                return
+            visited.add(e.triple)
+            for prem_triple in e.premise_triples:
+                prem_entry = self.lookup(prem_triple)
+                if prem_entry:
+                    walk(prem_entry)
+        walk(entry)
+        return visited
+
+    # -----------------------------------------------------------------------
+    # Goal satisfaction
+    # -----------------------------------------------------------------------
+
+    def check_goal(self) -> GoalResult:
+        if self.goal is None:
+            return GoalResult(satisfied=False)
+
+        goal = self.goal
+        pattern = goal.triple
+        ground_triples = self.get_ground_triples()
+
+        if goal.negated:
+            for entry in self.belief_state:
+                if entry.construct_type == ConstructType.NEGATED_FACT:
+                    subs = match_all_premises([pattern], [entry.triple])
+                    if subs:
+                        chain = self._derivation_chain(entry)
+                        return GoalResult(
+                            satisfied=True,
+                            matching_entry=entry,
+                            binding=subs[0],
+                            joint_probability=self._chain_joint_probability(chain),
+                            geometric_mean_p=self._chain_geometric_mean(chain),
+                        )
+            return GoalResult(satisfied=False)
+
+        matches = match_pattern_against_belief(pattern, ground_triples)
+        if not matches:
+            return GoalResult(satisfied=False)
+
+        best_entry = None
+        best_sub = None
+        for sub in matches:
+            ground_pattern = apply_sub_triple(pattern, sub)
+            entry = self.lookup(ground_pattern)
+            if entry and (best_entry is None or entry.p > best_entry.p):
+                best_entry = entry
+                best_sub = sub
+
+        if best_entry is None:
+            return GoalResult(satisfied=False)
+
+        chain = self._derivation_chain(best_entry)
+        return GoalResult(
+            satisfied=True,
+            matching_entry=best_entry,
+            binding=best_sub,
+            joint_probability=self._chain_joint_probability(chain),
+            geometric_mean_p=self._chain_geometric_mean(chain),
+        )
+
+    # -----------------------------------------------------------------------
+    # Path quality
+    # -----------------------------------------------------------------------
+
+    def _chain_entries(self, chain: set[Triple]) -> list[BeliefEntry]:
+        return [
+            e for e in self.belief_state
+            if e.triple in chain
+            and e.construct_type in (ConstructType.FACT, ConstructType.NEGATED_FACT)
+        ]
+
+    def _chain_joint_probability(self, chain: set[Triple]) -> float:
+        p = 1.0
+        for e in self._chain_entries(chain):
+            p *= e.p
+        return p
+
+    def _chain_geometric_mean(self, chain: set[Triple]) -> float:
+        scored = [e.p for e in self._chain_entries(chain) if e.p > 0]
+        if not scored:
+            return 0.0
+        return math.exp(sum(math.log(p) for p in scored) / len(scored))
+
+    # -----------------------------------------------------------------------
+    # Arithmetic helpers
+    # -----------------------------------------------------------------------
+
+    def _resolve_numeric(self, term: Term) -> Optional[float]:
+        if isinstance(term, Var):
+            return None
+        try:
+            return float(term.value)
+        except ValueError:
+            return None
+
+    def _eval_op(self, op: PrimitiveOp, a: float, b: float) -> float:
+        match op:
+            case PrimitiveOp.ADD:      return a + b
+            case PrimitiveOp.SUBTRACT: return a - b
+            case PrimitiveOp.MULTIPLY: return a * b
+            case PrimitiveOp.DIVIDE:
+                if b == 0: raise ZeroDivisionError
+                return a / b
+            case PrimitiveOp.MOD:      return a % b
+            case PrimitiveOp.EQ:       return float(a == b)
+            case PrimitiveOp.LT:       return float(a < b)
+            case PrimitiveOp.GT:       return float(a > b)
+            case PrimitiveOp.LTE:      return float(a <= b)
+            case PrimitiveOp.GTE:      return float(a >= b)
+
+    # -----------------------------------------------------------------------
+    # Debug
+    # -----------------------------------------------------------------------
+
+    def print_wm(self):
+        print("\n=== WORKING MEMORY ===")
+        for line in self.wm:
+            print(f"  {line}")
+        print("======================\n")
+
+    def print_trace(self):
+        print("\n=== TRACE ===")
+        for line in self.trace:
+            print(f"  {line}")
+        if self.rejected:
+            print("  --- REJECTED ---")
+            for r in self.rejected:
+                print(f"  {r}")
+        print("=============\n")
