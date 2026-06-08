@@ -1,0 +1,200 @@
+=== PNSR Trace Log: iter_01 ===
+
+
+============================================================
+QUESTION: Is the earth round?
+Budget: 20
+============================================================
+  [GOAL] GOAL(earth, is, round) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [FACT] (earth, is, round) | p=0.990 sigma=0.010
+  iter: calls=3/20 terminal=False leaf=False value=99.000 wm_len=2
+  iter: calls=3/20 terminal=True leaf=True value=0.990 wm_len=2
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=3/20 | 5.1s
+  Answer: 'earth(is, round) P=0.990'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: Does water boil at 100 degrees celsius?
+Budget: 20
+============================================================
+  [GOAL] GOAL(water, boils_at, 100_degrees_celsius) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [FACT] (water, boils_at, 100_degrees_celsius) | p=0.990 sigma=0.010
+  iter: calls=3/20 terminal=False leaf=False value=99.000 wm_len=2
+  iter: calls=3/20 terminal=True leaf=True value=0.990 wm_len=2
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=3/20 | 4.6s
+  Answer: 'water(boils_at, 100_degrees_celsius) P=0.990'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: Does smoking cause lung cancer?
+Budget: 20
+============================================================
+  [GOAL] GOAL(smoking, causes, lung_cancer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=3
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=3/20 terminal=False leaf=False value=100.000 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=4/20 terminal=False leaf=False value=100.000 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/20 terminal=False leaf=False value=100.000 wm_len=6
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=6/20 terminal=False leaf=False value=100.000 wm_len=7
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=100.000 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=8/20 terminal=False leaf=False value=100.000 wm_len=9
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=9/20 terminal=False leaf=False value=100.000 wm_len=10
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=10/20 terminal=False leaf=False value=100.000 wm_len=11
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=100.000 wm_len=12
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=12/20 terminal=False leaf=False value=100.000 wm_len=13
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=13/20 terminal=False leaf=False value=100.000 wm_len=14
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=14/20 terminal=False leaf=False value=100.000 wm_len=15
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=15/20 terminal=False leaf=False value=100.000 wm_len=16
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=16/20 terminal=False leaf=False value=100.000 wm_len=17
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=17/20 terminal=False leaf=False value=100.000 wm_len=18
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=18/20 terminal=False leaf=False value=100.000 wm_len=19
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=19/20 terminal=False leaf=False value=100.000 wm_len=20
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=20/20 terminal=False leaf=False value=100.000 wm_len=21
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=20/20 | 90.2s
+  Answer: 'Smoking is a major cause of lung cancer. Numerous studies have demonstrated that tobacco smoke contains carcinogenic sub'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+QUESTION: Does exercise improve cardiovascular health?
+Budget: 20
+============================================================
+  [GOAL] GOAL(exercise, improves, cardiovascular_health) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [FACT] (exercise, improves, cardiovascular_health) | p=0.950 sigma=0.050
+  iter: calls=3/20 terminal=False leaf=False value=19.000 wm_len=2
+  iter: calls=3/20 terminal=True leaf=True value=0.950 wm_len=2
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.950 σ=0.050 | calls=3/20 | 4.2s
+  Answer: 'exercise(improves, cardiovascular_health) P=0.950'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?
+Budget: 20
+============================================================
+  [GOAL] GOAL(answer, is, severely_impared) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GIVEN] (patient, has, egfr_25) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (severely_impared, is, eGFR_less_than_30) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (patient, has, egfr_less_than_30) | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=98.010 wm_len=4
+  [RULE] RULE(FACT(patient, has, egfr_less_than_30) -> FACT(answer, is, severel | p=0.990 sigma=0.010
+  iter: calls=8/20 terminal=False leaf=False value=98.010 wm_len=6
+  iter: calls=8/20 terminal=True leaf=True value=0.980 wm_len=6
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.980 σ=0.010 | calls=8/20 | 14.4s
+  Answer: 'answer(is, severely_impared) P=0.980'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: If a patient is allergic to penicillin, is amoxicillin safe to prescribe?
+Budget: 20
+============================================================
+  [GOAL] GOAL(answer, is, safe_to_prescribe_amoxicillin) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [FACT] (amoxicillin, is, penicillin_class) | p=0.990 sigma=0.010
+  iter: calls=3/20 terminal=False leaf=False value=99.000 wm_len=2
+  [GIVEN] (patient, is_allergic_to, penicillin) | p=1.000 sigma=0.000
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (amoxicillin, is, unsafe_for_patient) | p=0.950 sigma=0.050
+  iter: calls=6/20 terminal=False leaf=False value=18.810 wm_len=4
+  [RULE] RULE(FACT(patient, is_allergic_to, penicillin) AND FACT(amoxicillin, i | p=0.950 sigma=0.050
+  iter: calls=8/20 terminal=False leaf=False value=18.810 wm_len=6
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=9/20 terminal=False leaf=False value=18.810 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=10/20 terminal=False leaf=False value=18.810 wm_len=9
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=18.810 wm_len=10
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=12/20 terminal=False leaf=False value=18.810 wm_len=11
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=13/20 terminal=False leaf=False value=18.810 wm_len=12
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=14/20 terminal=False leaf=False value=18.810 wm_len=13
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=15/20 terminal=False leaf=False value=18.810 wm_len=14
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=16/20 terminal=False leaf=False value=18.810 wm_len=15
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=17/20 terminal=False leaf=False value=18.810 wm_len=16
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=18/20 terminal=False leaf=False value=18.810 wm_len=17
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=19/20 terminal=False leaf=False value=18.810 wm_len=18
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=20/20 terminal=False leaf=False value=18.810 wm_len=19
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=20/20 | 71.5s
+  Answer: 'Amoxicillin is contraindicated for this patient due to their penicillin allergy. Prescribing amoxicillin would pose a si'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+============================================================
+  [GOAL] GOAL(answer, is, complete) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [FACT] (world_war_1, has_causes, militarism) | p=0.950 sigma=0.050
+  iter: calls=3/20 terminal=False leaf=False value=19.000 wm_len=2
+  [FACT] (world_war_1, has_causes, alliances) | p=0.850 sigma=0.150
+  iter: calls=5/20 terminal=False leaf=False value=5.383 wm_len=3
+  [FACT] (world_war_1, has_causes, imperialism) | p=0.950 sigma=0.050
+  iter: calls=7/20 terminal=False leaf=False value=5.114 wm_len=4
+  [FACT] (world_war_1, has_causes, nationalism) | p=0.850 sigma=0.150
+  iter: calls=9/20 terminal=False leaf=False value=4.347 wm_len=5
+  [FACT] (world_war_1, causes_summary, militarism_alliances_imperialism_nationa | p=0.950 sigma=0.050
+  iter: calls=11/20 terminal=False leaf=False value=4.130 wm_len=6
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=12/20 terminal=False leaf=False value=4.130 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=13/20 terminal=False leaf=False value=4.130 wm_len=9
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=14/20 terminal=False leaf=False value=4.130 wm_len=10
+  [FACT] (answer, conclusion, complete) | p=0.950 sigma=0.050
+  iter: calls=16/20 terminal=False leaf=False value=3.923 wm_len=11
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=17/20 terminal=False leaf=False value=3.923 wm_len=12
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=18/20 terminal=False leaf=False value=3.923 wm_len=13
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=19/20 terminal=False leaf=False value=3.923 wm_len=14
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=20/20 terminal=False leaf=False value=3.923 wm_len=15
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=20/20 | 61.2s
+  Answer: 'World War I was primarily driven by four significant factors: militarism, alliances, imperialism, and nationalism. Milit'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS

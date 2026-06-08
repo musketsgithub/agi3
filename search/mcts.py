@@ -168,6 +168,7 @@ class MCTS:
         budget_multiplier: float = 2.0,
         child_mcts_factory: Optional[Callable] = None,
         on_generate: Optional[Callable] = None,
+        trace_logger=None,
     ):
         self.session_id = session_id
         self.question = question
@@ -181,6 +182,7 @@ class MCTS:
         self.budget_multiplier = budget_multiplier
         self.child_mcts_factory = child_mcts_factory
         self.on_generate = on_generate
+        self.trace_logger = trace_logger
         self.cache = ScoreCache()
 
         self.root = MCTSNode(kernel_snapshot=copy.deepcopy(kernel.__dict__))
@@ -266,13 +268,18 @@ class MCTS:
             self._restore(start_node)
             node, path = self._select(start_node)
             value = self._expand_and_evaluate(node)
-            print(f"  _run_search iter: calls={self.llm_calls_used}/{self.max_llm_calls} terminal={node.is_terminal} leaf={node.is_leaf()} value={value:.3f} wm={self.kernel.wm}")
+            if self.trace_logger:
+                self.trace_logger.log_iter(self.llm_calls_used, self.max_llm_calls, node.is_terminal, node.is_leaf(), value, self.kernel.wm)
+            else:
+                print(f"  _run_search iter: calls={self.llm_calls_used}/{self.max_llm_calls} terminal={node.is_terminal} leaf={node.is_leaf()} value={value:.3f} wm_len={len(self.kernel.wm)}")
             self._backpropagate(path, value)
             self.current_node = node
             self.total_steps += 1
             if self.commit_requested or self.leave_requested:
                 break
             if node.is_terminal:
+                if self.best_result is not None and self.best_result.best_joint_p >= 1.0:
+                    return
                 break
 
     def _select(self, node: MCTSNode, path: Optional[list[MCTSNode]] = None) -> tuple[MCTSNode, list[MCTSNode]]:
@@ -344,7 +351,10 @@ class MCTS:
                 child_subgoals.append(obj)
                 child_costs.append(cost_est if cost_est is not None else self.k * 10)
 
-            print(f"  [{tag}] {repr(obj)[:70]} | p={p_epistemic:.3f} sigma={sigma:.3f}")
+            if self.trace_logger:
+                self.trace_logger.log_step(tag, repr(obj), p_epistemic, sigma)
+            else:
+                print(f"  [{tag}] {repr(obj)[:70]} | p={p_epistemic:.3f} sigma={sigma:.3f}")
             self._admit(child_kernel, tag, obj, p_epistemic, sigma, state)
 
             if tag == "LEAVE":

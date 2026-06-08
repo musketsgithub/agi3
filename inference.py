@@ -109,9 +109,11 @@ class InferenceEngine:
         self.c = c
         self.budget_multiplier = budget_multiplier
 
-    def run(self, question: str) -> InferenceResult:
+    def run(self, question: str, trace_logger=None) -> InferenceResult:
         """Run MCTS on question and return extracted answer."""
         kernel = Kernel(session_id="root")
+        if trace_logger:
+            trace_logger.start_run(question, self.max_llm_calls)
 
         def on_generate(generate_obj, k, state):
             goal_line = state.format_goal()
@@ -143,6 +145,7 @@ class InferenceEngine:
             budget_multiplier=self.budget_multiplier,
             child_mcts_factory=factory,
             on_generate=on_generate,
+            trace_logger=trace_logger,
         )
 
         result: MCTSResult = mcts.run()
@@ -150,7 +153,7 @@ class InferenceEngine:
         # Extract answer from best kernel state
         answer, artifact_id = extract_answer(kernel, result.goal_result)
 
-        return InferenceResult(
+        inference_result = InferenceResult(
             question=question,
             answer=answer,
             success=result.success,
@@ -160,3 +163,6 @@ class InferenceEngine:
             artifact_id=artifact_id,
             goal_result=result.goal_result,
         )
+        if trace_logger:
+            trace_logger.finish_run(inference_result, kernel)
+        return inference_result
