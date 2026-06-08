@@ -24,29 +24,33 @@ API_MODEL    = "gpt-4o-mini"
 COT_LEVEL    = "medium"
 MAX_LLM_CALLS = 20
 K             = 1
-RUN_NAME      = "iter_03"
+RUN_NAME      = "iter_14"
 
 # ---------------------------------------------------------------------------
 # Question bank
 # ---------------------------------------------------------------------------
 
+# QUESTIONS = [
+#     # Tier 0 — structural discipline
+#     "Is the earth round?",
+#     "Does water boil at 100 degrees celsius?",
+
+#     # Tier 1 — simple causal
+#     "Does smoking cause lung cancer?",
+#     "Does exercise improve cardiovascular health?",
+
+#     # Tier 1 — numeric
+#     "A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?",
+
+#     # Tier 1 — multi-step
+#     "If a patient is allergic to penicillin, is amoxicillin safe to prescribe?",
+
+#     # Tier 2 — generation
+#     "Write a short essay on the causes of World War 1.",
+# ]
+
 QUESTIONS = [
-    # Tier 0 — structural discipline
-    "Is the earth round?",
-    "Does water boil at 100 degrees celsius?",
-
-    # Tier 1 — simple causal
-    "Does smoking cause lung cancer?",
-    "Does exercise improve cardiovascular health?",
-
-    # Tier 1 — numeric
     "A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?",
-
-    # Tier 1 — multi-step
-    "If a patient is allergic to penicillin, is amoxicillin safe to prescribe?",
-
-    # Tier 2 — generation
-    "Write a short essay on the causes of World War 1.",
 ]
 
 # ---------------------------------------------------------------------------
@@ -79,7 +83,7 @@ def main():
             print(f"→ success={result.success} P={result.joint_p:.3f} calls={result.llm_calls_used}")
             print(f"→ answer: {result.answer[:200]}")
 
-    logger.print_batch_summary()
+        logger.print_batch_summary()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,44 @@
+=== PNSR Trace Log: iter_21 ===
+
+
+============================================================
+QUESTION: A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, kidney_function_severely_impaired) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (patient, has, egfr_25) | p=1.000 sigma=0.000
+  iter: calls=3/20 terminal=False leaf=False value=100.000 wm_len=3
+  [PRIMITIVE] PRIMITIVE(LT, 25, 30) | p=1.000 sigma=0.000
+  iter: calls=4/20 terminal=False leaf=False value=100.000 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/20 terminal=False leaf=False value=100.000 wm_len=7
+  [RULE] RULE(FACT(25_lt_30, approximately_equals, 1.0) -> FACT(answer, conclus | p=0.990 sigma=0.010
+  iter: calls=7/20 terminal=False leaf=False value=100.000 wm_len=9
+  iter: calls=7/20 terminal=True leaf=True value=0.990 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=7/20 | 17.4s
+  Answer: "The patient's kidney function is severely impaired, characterized by an estimated glomerular filtration rate (eGFR) of 2"
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_iter_21.jsonl
+============================================================

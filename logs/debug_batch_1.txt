@@ -1,0 +1,38 @@
+=== PNSR Trace Log: batch_1 ===
+
+
+============================================================
+QUESTION: Is the earth round?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=  [GOAL] GOAL(answer, conclusion, earth_is_round) | p=  [GOAL] GOAL(answer, conclusion, amoxicillin_unsafe_for_patient_with_penicilli | p=1.  [FACT] (earth, is, approximate_sphere) | p=0.990 sigma=0.010
+  iter: calls=4/20 te  [FACT] (amoxicillin, is, derivative_of_penic  [GENERATE] GENER  [FACT] (world_war_1, has_cause,   iter: calls=5/20 terminal=False leaf=False va  iter: calls=5/20 t  [RULE] RULE(FACT(earth, is, approximate_spher  [RULE] RULE(FACT(water, boils_at, 100_degrees_celsius) -> FACT(answer, conclu | p  iter: calls=7/20 terminal=False leaf=Fa  [RULE] RULE(FACT(smokin  [RULE] RULE(FACT(exercise, reduces, blood_pressure) AND FACT(exer  [RULE] RULE(FACT(amoxicillin, is, derivative_of_penicillin) AND FACT(amoxicil | p=0.980 sigma=0.020  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=10
+  iter: calls=13/20 terminal=True leaf=True value=0.572 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.572 σ=0.150 | calls=13/20 | 59.8s
+  Answer: 'World War I, which erupted in 1914 and ended in 1918, was a conflict of unprecedented scale and destruction. The causes '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.572
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_1.jsonl
+============================================================

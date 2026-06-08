@@ -1,0 +1,58 @@
+=== PNSR Trace Log: batch_1 ===
+
+
+============================================================
+QUESTION: Is the earth round?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=  [GOAL] GOAL(answer, conclusion, earth_is_round) | p=  [GOAL] GOAL(answer, conclusion, amoxicillin_unsafe_for_patient_with_penicilli | p=1.  [FACT] (earth, is, approximate_sphere) | p=0.990 sigma=0.010
+  iter: calls=4/20 te  [FACT] (amoxicillin, is, derivative_of_penic  [GENERATE] GENER  [FACT] (world_war_1, has_cause,   iter: calls=5/20 terminal=False leaf=False va  iter: calls=5/20 t  [RULE] RULE(FACT(earth, is, approximate_spher  [RULE] RULE(FACT(water, boils_at, 100_degrees_celsius) -> FACT(answer, conclu | p  iter: calls=7/20 terminal=False leaf=Fa  [RULE] RULE(FACT(smokin  [RULE] RULE(FACT(exercise, reduces, blood_pressure) AND FACT(exer  [RULE] RULE(FACT(amoxicillin, is, derivative_of_penicillin) AND FACT(amoxicil | p=0.980 sigma=0.020  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=10
+  iter: calls=13/20 terminal=True leaf=True value=0.572 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.572 σ=0.150 | calls=13/20 | 59.8s
+  Answer: 'World War I, which erupted in 1914 and ended in 1918, was a conflict of unprecedented scale and destruction. The causes '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.572
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.572
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_1.jsonl
+============================================================
+{"run_name": "batch_1", "question": "Write a short essay on the causes of World War 1.", "success": true, "joint_p": 0.5717503749999998, "max_sigma": 0.15, "llm_calls_used": 13, "artifact_id": "essay", "answer": "World War I, which erupted in 1914 and ended in 1918, was a conflict of unprecedented scale and destruction. The causes of this global war are complex and multifaceted, primarily revolving around the intricate web of nationalism, militarism, alliance systems, and imperial rivalry that prevailed in Europe at the time. Understanding these causes provides crucial insights into the political and social landscape that defined the early 20th century and ultimately led to one of history's deadliest wars.\n\nNationalism played a significant role in the lead-up to World War I. This fervent sense of pride in one’s nation often led to tensions and rivalries among the European powers. Particularly in regions like the Balkans, nationalist aspirations contributed to instability, as various ethnic groups sought independence or greater autonomy from empires like Austria-Hungary. This desire for self-determination often drove nations towards conflict as they pursued their nationalistic goals, inflating international tensions.\n\nMilitarism, the belief in building up strong armed forces to prepare for war, further exacerbated the situation. European powers engaged in an arms race, significantly increasing their military capabilities and expenditures. The glorification of military power and the belief that military solutions could resolve diplomatic disputes resulted in a culture that was not only prepared for war but anticipated it. This militaristic enthusiasm made the idea of war more palatable to the populations of these nations, contributing to the readiness and eagerness to engage in conflict.\n\nMoreover, the complex alliance systems formed prior to the war created an environment ripe for conflict. Countries entered into treaties and agreements that promised mutual defense in the event of an attack. The most significant of these were the Triple Alliance, consisting of Germany, Austria-Hungary, and Italy, versus the Triple Entente, which included France, Russia, and Britain. This division meant that any localized conflict had the potential to escalate into a full-scale war, as allies were bound to support one another. When the assassination of Archduke Franz Ferdinand occurred in June 1914, it set off a cascade of events that quickly mobilized these alliances and plunged Europe into war.\n\nFinally, imperial rivalry was a driving force behind the tensions that led to World War I. The major European powers were competing for colonial dominance and resources across the globe. This competition often resulted in confrontations and conflicts over territories, further straining relations. Nations like Britain and France were vying to maintain their empires, while Germany aspired to expand its influence. This imperial competition not only sowed discord amongst the great powers but also intensified nationalistic fervors, fueling the desire for war.\n\nIn conclusion, the causes of World War I are deeply intertwined and reflect the complexities of early 20th-century geopolitics. Nationalism, militarism, alliance systems, and imperial rivalry all played pivotal roles in creating an environment where war became not just likely, but inevitable. The war would go on to reshape not only the political landscape of Europe but also the course of history, serving as a crucial lesson in the dangers of unchecked nationalism and militaristic rhetoric."}

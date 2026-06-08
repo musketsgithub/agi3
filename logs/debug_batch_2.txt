@@ -1,0 +1,50 @@
+=== PNSR Trace Log: batch_2 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+===========================================  [CREATE] CR  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, exercise_improves_cardiovascular_health) | p=1.000 sigma=0.000
+  iter: calls=2/20  [FACT] (earth, is, round) | p=0.990 sigma=0.010
+  [FACT] (exercise, lowers, blood_pressure) | p=0.850 sigma=0.150
+   [RULE] RULE(FACT(earth, is, round) -> FACT(answer, conclusion, earth_is_round | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=99.000 wm_len=  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150
+  iter: calls=8/20 te  iter: calls=7/20 terminal=False leaf=False   [FACT] (world_war_1  [RULE] RULE(FACT(exercise, lowers, blood_pressure)  [RULE] RULE(FACT(penicillin, is, allergenic_to_patient_with_allerg  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000   iter: calls=11/20 terminal=False leaf=False value=4.347 wm_len=8  iter: calls=12/20 terminal=False leaf=True value=0.000 wm_len=8
+  [RULE] RULE(FACT(essay_content, is, Title: The Causes of World War I...) -> F | p=0.980 sigma=0.020
+  iter: calls=14/20 terminal=False leaf=False value=3.889 wm_len=9
+  [RULE] RULE(FACT(essay_content, is, Title: The Causes of World War I...) -> F | p=0.950 sigma=0.050
+  iter: calls=16/20 terminal=False leaf=False value=3.889 wm_len=10
+  [RULE] RULE(FACT(essay_content, is, Title: The Causes of World War I...) -> F | p=0.980 sigma=0.020
+  iter: calls=18/20 terminal=False leaf=False value=3.889 wm_len=11
+  [RULE] RULE(FACT(essay_content, is, Title: The Causes of World War I...) -> F | p=0.980 sigma=0.020
+  iter: calls=20/20 terminal=False leaf=False value=3.889 wm_len=12
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=20/20 | 89.1s
+  Answer: 'Title: The Causes of World War I\n\nIntroduction\nWorld War I, one of the most devastating conflicts in human history, was '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     20.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_2.jsonl
+============================================================
+
+
+Traces saved: logs/traces_batch_2.jsonl
+============================================================

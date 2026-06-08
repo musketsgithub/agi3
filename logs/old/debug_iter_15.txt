@@ -1,0 +1,42 @@
+=== PNSR Trace Log: iter_15 ===
+
+
+============================================================
+QUESTION: A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?
+Budget: 20
+============================================================
+  [GOAL] GOAL(answer, conclusion, kidney_function_severely_impaired) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GIVEN] (patient, has, egfr_25) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [PRIMITIVE] PRIMITIVE(LT, 25, 30) | p=1.000 sigma=0.000
+  iter: calls=3/20 terminal=False leaf=False value=100.000 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=4/20 terminal=False leaf=False value=100.000 wm_len=6
+  [RULE] RULE(FACT(25_lt_30, approximately_equals, 1.0) -> FACT(answer, conclus | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=100.000 wm_len=8
+  iter: calls=6/20 terminal=True leaf=True value=0.990 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=6/20 | 17.6s
+  Answer: "The patient's eGFR of 25 indicates that their kidney function is severely impaired, reflecting a significant decline in "
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     6.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_iter_15.jsonl
+============================================================

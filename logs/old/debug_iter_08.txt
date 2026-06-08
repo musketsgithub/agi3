@@ -1,0 +1,171 @@
+=== PNSR Trace Log: iter_08 ===
+
+
+============================================================
+QUESTION: Is the earth round?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, earth_is_round) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (earth, has, spherical_shape) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [RULE] RULE(FACT(earth, has, spherical_shape) -> FACT(answer, conclusion, ear | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=99.000 wm_len=5
+  iter: calls=6/20 terminal=True leaf=True value=0.980 wm_len=5
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.980 σ=0.010 | calls=6/20 | 13.2s
+  Answer: 'answer(conclusion, earth_is_round) P=0.980'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: Does water boil at 100 degrees celsius?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, water_boils_at_100_degrees_celsius) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (water, boils_at, 100_degrees_celsius) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/20 terminal=False leaf=False value=99.000 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=6/20 terminal=False leaf=False value=99.000 wm_len=6
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=99.000 wm_len=7
+  [LEAVE] None | p=1.000 sigma=0.000
+  iter: calls=8/20 terminal=False leaf=False value=99.000 wm_len=7
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=8/20 | 30.6s
+  Answer: 'Water boils at 100 degrees Celsius. This temperature, which is equivalent to 212 degrees Fahrenheit, is the standard boi'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+QUESTION: Does smoking cause lung cancer?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, smoking_causes_lung_cancer) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (smoking, is, carcinogenic_to_lungs) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [RULE] RULE(FACT(smoking, is, carcinogenic_to_lungs) -> FACT(answer, conclusi | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=99.000 wm_len=5
+  iter: calls=6/20 terminal=True leaf=True value=0.980 wm_len=5
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.980 σ=0.010 | calls=6/20 | 14.1s
+  Answer: 'answer(conclusion, smoking_causes_lung_cancer) P=0.980'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: Does exercise improve cardiovascular health?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, exercise_improves_cardiovascular_health) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (exercise, improves, heart_function) | p=0.970 sigma=0.030
+  iter: calls=4/20 terminal=False leaf=False value=32.333 wm_len=3
+  [FACT] (heart_function, is, essential_for_cardiovascular_health) | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=32.010 wm_len=4
+  [RULE] RULE(FACT(exercise, improves, heart_function) AND FACT(heart_function, | p=0.970 sigma=0.030
+  iter: calls=8/20 terminal=False leaf=False value=32.010 wm_len=6
+  iter: calls=8/20 terminal=True leaf=True value=0.931 wm_len=6
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.931 σ=0.030 | calls=8/20 | 17.4s
+  Answer: 'answer(conclusion, exercise_improves_cardiovascular_health) P=0.931'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, kidney_function_severely_impared) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (patient, has, egfr_25) | p=1.000 sigma=0.000
+  iter: calls=3/20 terminal=False leaf=False value=100.000 wm_len=3
+  [PRIMITIVE] PRIMITIVE(LT, 25, 30) | p=1.000 sigma=0.000
+  iter: calls=4/20 terminal=False leaf=False value=100.000 wm_len=5
+  [RULE] RULE(FACT(patient, has, egfr_25) AND FACT(25_lt_30, approximately_equa | p=0.990 sigma=0.010
+  iter: calls=6/20 terminal=False leaf=False value=100.000 wm_len=7
+  iter: calls=6/20 terminal=True leaf=True value=0.990 wm_len=7
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=6/20 | 18.3s
+  Answer: 'answer(conclusion, kidney_function_severely_impared) P=0.990'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: If a patient is allergic to penicillin, is amoxicillin safe to prescribe?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, amoxicillin_unsafe_for_patient) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (patient, is_allergic_to, penicillin) | p=1.000 sigma=0.000
+  iter: calls=3/20 terminal=False leaf=False value=100.000 wm_len=3
+  [FACT] (amoxicillin, is, penicillin_class) | p=0.990 sigma=0.010
+  iter: calls=5/20 terminal=False leaf=False value=99.000 wm_len=4
+  [RULE] RULE(FACT(patient, is_allergic_to, penicillin) AND FACT(amoxicillin, i | p=0.950 sigma=0.050
+  iter: calls=7/20 terminal=False leaf=False value=99.000 wm_len=6
+  iter: calls=7/20 terminal=True leaf=True value=0.941 wm_len=6
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.941 σ=0.050 | calls=7/20 | 18.5s
+  Answer: 'answer(conclusion, amoxicillin_unsafe_for_patient) P=0.941'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+============================================================
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (world_war_1, has_cause, nationalism) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (world_war_1, has_cause, militarism) | p=0.950 sigma=0.050
+  iter: calls=6/20 terminal=False leaf=False value=18.050 wm_len=4
+  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150
+  iter: calls=8/20 terminal=False leaf=False value=5.114 wm_len=5
+  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=4.347 wm_len=6
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.950 sigma=0.050
+  iter: calls=12/20 terminal=False leaf=False value=4.347 wm_len=8
+  iter: calls=12/20 terminal=True leaf=True value=0.619 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.619 σ=0.150 | calls=12/20 | 38.0s
+  Answer: 'essay(is, written) P=0.619'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=FAIL valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (7 runs)
+============================================================
+  Success rate:  6/7 (86%)
+  Avg joint_p:   0.777
+  Avg calls:     7.6
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         ##.................. 14% ← FIX THIS
+  GENERATE_called        ##.................. 14% ← FIX THIS
+  valid_chain            #################... 86%
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_iter_08.jsonl
+============================================================

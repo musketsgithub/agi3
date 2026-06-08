@@ -1,0 +1,70 @@
+=== PNSR Trace Log: batch_3 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+========================================================  [CR  [CREATE] CREATE(essay)  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=  [GOAL] GOAL(answer, conclus  [GOAL] GOAL(answer, conclusion, amoxicillin_unsafe_for_patient_with_penicilli | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False   [FACT] (exercise, reduces, cardi  [FACT] (amoxicillin, is, structurally_related_to_penicillin) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=  [FACT] (exercise, improves, heart_function) | p=0.950 sigma=0.050
+  iter: calls=6/20  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150  [RULE] RULE(FACT(amoxicillin, is, structurally_related_to_penicil  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=3.889 wm_len=6
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=10
+  iter: calls=13/20 terminal=True leaf=True value=0.572 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.572 σ=0.150 | calls=13/20 | 68.8s
+  Answer: 'The Causes of World War I\n\nWorld War I, which lasted from 1914 to 1918, was a significant and devastating conflict that '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+=====  [RULE] RULE(FACT(essay_content, is, The Causes of World War I...) -> FACT(ess | p=0.950 sigma=0.050
+  iter: calls=21/20 terminal=False leaf=False value=4.347 wm_len=11
+WARNING:root:MCTS failed: budget exhausted without satisfying goal.
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=21/20 | 98.2s
+  Answer: 'The Causes of World War I\n\nWorld War I, often referred to as the Great War, marked a significant turning point in histor'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_3.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_3.jsonl
+============================================================
+{"run_name": "batch_3", "question": "Write a short essay on the causes of World War 1.", "success": false, "joint_p": 0.0, "max_sigma": 1.0, "llm_calls_used": 21, "artifact_id": "essay", "answer": "The Causes of World War I\n\nWorld War I, often referred to as the Great War, marked a significant turning point in history, reshaping borders, governments, and societies across the globe. Understanding the roots of this catastrophic conflict requires examining the complex interplay of several key factors, namely nationalism, militarism, the alliance system, and imperial rivalry. Each of these elements contributed to an environment ripe for war, ultimately culminating in a devastating conflict that claimed millions of lives.\n\nNationalism served as a potent force leading up to the war, particularly in Europe. Countries were often driven by an intense pride in their national identity, which fostered aggressive competition and a desire to assert dominance over others. Ethnic groups sought self-determination, often clashing with ruling empires, such as the Austro-Hungarian Empire. This fervent nationalism not only fueled tensions but also contributed to a sense of inevitability as nations began to prepare for conflict as a means to assert their national interests.\n\nMilitarism also played a crucial role in the lead-up to World War I. The late 19th and early 20th centuries saw a significant arms race among the great powers, as countries built up their military capabilities in anticipation of potential conflict. This glorification of military power created an atmosphere where war was regarded as an acceptable and even desirable means of resolving disputes. The increasing military readiness not only heightened tensions but also meant that once conflict began, nations found it easier and more likely to resort to war rather than diplomatic solutions.\n\nThe alliance system that emerged in the years preceding the war further complicated the political landscape in Europe. Major powers formed complex webs of alliances, which were initially intended for protection and security. However, these alliances also created situations where a conflict involving one nation could quickly escalate into a wider war. For instance, the assassination of Archduke Franz Ferdinand of Austria-Hungary set off a chain reaction due to these alliances, drawing multiple countries into the conflict, exacerbating what could have been a localized issue into a full-scale world war.\n\nLastly, imperial rivalry fostered tensions both within and between nations. As European powers competed for colonies and control over resources, frictions arose not only over territory but also over economic supremacy. The race for imperial expansion led to conflicts such as the Moroccan Crises, which pitted European countries against each other and heightened rivalries. This competition created an atmosphere of distrust and hostility, making the notion of war more palatable to national leaders.\n\nIn conclusion, the confluence of nationalism, militarism, the alliance systems, and imperial rivalry provides a complex picture of the political landscape that precipitated World War I. Each factor interplayed with the others, creating a volatile environment where war became unavoidable. As we examine the causes of the Great War, we gain a deeper understanding of the precarious nature of international relations and the tragic consequences that can arise when nations prioritize competition and conflict over cooperation and dialogue."}

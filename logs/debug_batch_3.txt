@@ -1,0 +1,49 @@
+=== PNSR Trace Log: batch_3 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+========================================================  [CR  [CREATE] CREATE(essay)  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=  [GOAL] GOAL(answer, conclus  [GOAL] GOAL(answer, conclusion, amoxicillin_unsafe_for_patient_with_penicilli | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False   [FACT] (exercise, reduces, cardi  [FACT] (amoxicillin, is, structurally_related_to_penicillin) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=  [FACT] (exercise, improves, heart_function) | p=0.950 sigma=0.050
+  iter: calls=6/20  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150  [RULE] RULE(FACT(amoxicillin, is, structurally_related_to_penicil  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=3.889 wm_len=6
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=10
+  iter: calls=13/20 terminal=True leaf=True value=0.572 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.572 σ=0.150 | calls=13/20 | 68.8s
+  Answer: 'The Causes of World War I\n\nWorld War I, which lasted from 1914 to 1918, was a significant and devastating conflict that '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+=====  [RULE] RULE(FACT(essay_content, is, The Causes of World War I...) -> FACT(ess | p=0.950 sigma=0.050
+  iter: calls=21/20 terminal=False leaf=False value=4.347 wm_len=11
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=21/20 | 98.2s
+  Answer: 'The Causes of World War I\n\nWorld War I, often referred to as the Great War, marked a significant turning point in histor'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_3.jsonl
+============================================================
