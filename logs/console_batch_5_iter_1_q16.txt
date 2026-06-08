@@ -1,0 +1,74 @@
+=== PNSR Trace Log: batch_5_iter_1_q16 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+============================================================
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (world_war_1, has_cause, nationalism) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (world_war_1, has_cause, militarism) | p=0.850 sigma=0.150
+  iter: calls=6/20 terminal=False leaf=False value=5.383 wm_len=4
+  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150
+  iter: calls=8/20 terminal=False leaf=False value=4.576 wm_len=5
+  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=3.889 wm_len=6
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(essay_content, is, World War I, also known as the Great War, | p=0.950 sigma=0.050
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=9
+  [RULE] RULE(FACT(essay_content, is, World War I, also known as the Great War, | p=0.980 sigma=0.020
+  iter: calls=15/20 terminal=False leaf=False value=3.889 wm_len=10
+  [RULE] RULE(FACT(essay_content, is, World War I, also known as the Great War, | p=0.950 sigma=0.050
+  iter: calls=17/20 terminal=False leaf=False value=3.889 wm_len=11
+  [LEAVE] None | p=1.000 sigma=0.000
+  iter: calls=18/20 terminal=False leaf=False value=3.889 wm_len=11
+WARNING:root:MCTS failed: budget exhausted without satisfying goal.
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=18/20 | 58.9s
+  Answer: 'World War I, also known as the Great War, was a monumental conflict that engulfed many nations between 1914 and 1918. Un'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     18.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q16.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     18.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q16.jsonl
+============================================================
+{"run_name": "batch_5_iter_1_q16", "question": "Write a short essay on the causes of World War 1.", "success": false, "joint_p": 0.0, "max_sigma": 1.0, "llm_calls_used": 18, "artifact_id": "essay", "answer": "World War I, also known as the Great War, was a monumental conflict that engulfed many nations between 1914 and 1918. Understanding this conflict requires a deep analysis of its underlying causes, which can be primarily attributed to four critical factors: nationalism, militarism, the alliance system, and imperial rivalry. Each of these elements contributed to the tensions that ultimately erupted into war, reshaping the course of history and international relations.\n\nNationalism, the first of these causes, refers to the intense pride and solidarity that people felt towards their nations. This sentiment often fostered an environment of competition and animosity between different nations and ethnic groups. In the lead-up to World War I, nationalism was particularly pronounced in the Balkans, where various Slavic groups sought independence from empires such as Austria-Hungary and the Ottoman Empire. This desire for self-determination led to increased tensions and conflicts, notably the assassination of Archduke Franz Ferdinand of Austria in 1914, which acted as a catalyst for the war.\n\nThe second cause, militarism, denotes the arms race and the belief that nations should maintain strong military forces to promote national interests. Many countries, particularly in Europe, were significantly expanding their militaries and stockpiling weapons during the early 20th century. This buildup of military strength not only made conflict more possible but also made nations feel more confident in their ability to engage in war. The glorification of military power created a sense of inevitability regarding conflict, as nations prepared for potential warfare rather than seeking diplomatic resolutions.\n\nThe alliance system formed another crucial component of the causative framework leading to the war. European powers had entered into a complex web of treaties and alliances that were intended to provide security but eventually resulted in a situation where a conflict involving one nation could easily escalate into a larger war. The Triple Alliance (Germany, Austria-Hungary, and Italy) and the Triple Entente (France, Russia, and the United Kingdom) created an environment of divided loyalties, which proved detrimental when tensions arose. When Austria-Hungary declared war on Serbia, the alliance obligations quickly drew multiple countries into the conflict, transforming a regional dispute into a global war.\n\nLastly, imperial rivalry contributed significantly to the outbreak of war, as the major powers competed fiercely for colonies and global dominance. The acquisition of territories and resources led to conflicts and heightened rivalries, particularly in Africa and Asia. This competition fostered resentment and distrust among nations, creating a fertile ground for conflict. The struggle for imperial supremacy not only strained relations between the great powers but also instilled a sense of urgency and competitive desperation that would ultimately culminate in warfare.\n\nIn conclusion, the causes of World War I were multifaceted and interconnected, involving nationalism, militarism, the alliance system, and imperial rivalry. Each factor played a significant role in escalating tensions and creating a volatile political landscape that made war not just possible but seemingly inevitable. Understanding these causes provides crucial insights into the complexities of the war and serves as a reminder of the need for international cooperation and diplomacy in preventing future conflicts."}

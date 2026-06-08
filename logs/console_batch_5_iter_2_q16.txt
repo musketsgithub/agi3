@@ -1,0 +1,76 @@
+=== PNSR Trace Log: batch_5_iter_2_q16 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+============================================================
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (world_war_1, has_cause, nationalism) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (world_war_1, has_cause, militarism) | p=0.850 sigma=0.150
+  iter: calls=6/20 terminal=False leaf=False value=5.383 wm_len=4
+  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150
+  iter: calls=8/20 terminal=False leaf=False value=4.576 wm_len=5
+  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=3.889 wm_len=6
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(essay_content, is, The Causes of World War I ...) -> FACT(es | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=9
+  [RULE] RULE(FACT(essay_content, is, The Causes of World War I ...) -> FACT(es | p=0.950 sigma=0.050
+  iter: calls=15/20 terminal=False leaf=False value=3.889 wm_len=10
+  [RULE] RULE(FACT(essay_content, is, The Causes of World War I ...) -> FACT(es | p=0.950 sigma=0.050
+  iter: calls=17/20 terminal=False leaf=False value=3.889 wm_len=11
+  [RULE] RULE(FACT(essay_content, is, The Causes of World War I ...) -> FACT(es | p=0.950 sigma=0.050
+  iter: calls=19/20 terminal=False leaf=False value=3.889 wm_len=12
+  [RULE] RULE(FACT(essay_content, is, The Causes of World War I ...) -> FACT(es | p=0.980 sigma=0.020
+  iter: calls=21/20 terminal=False leaf=False value=3.889 wm_len=13
+WARNING:root:MCTS failed: budget exhausted without satisfying goal.
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=21/20 | 59.1s
+  Answer: 'The Causes of World War I\n\nWorld War I, often referred to as the Great War, was a complex conflict that resulted from a '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q16.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q16.jsonl
+============================================================
+{"run_name": "batch_5_iter_2_q16", "question": "Write a short essay on the causes of World War 1.", "success": false, "joint_p": 0.0, "max_sigma": 1.0, "llm_calls_used": 21, "artifact_id": "essay", "answer": "The Causes of World War I\n\nWorld War I, often referred to as the Great War, was a complex conflict that resulted from a confluence of various underlying factors. Among the most significant causes are nationalism, militarism, the alliance system, and imperial rivalry. Each of these elements played a crucial role in creating a volatile environment in early 20th-century Europe, ultimately culminating in one of the deadliest conflicts in history.\n\nNationalism, a strong sense of pride and loyalty to one’s nation, was perhaps the most potent cause of the war. In the decades leading up to 1914, many nations, particularly in Europe, experienced a surge in nationalistic fervor. This sentiment fueled conflicts and rivalries, especially in the Balkans, where Slavic nationalism sought independence from Austro-Hungarian rule. The assassination of Archduke Franz Ferdinand of Austria-Hungary by a nationalist from Serbia exemplified how such tensions could lead to catastrophic consequences, pushing major powers into war.\n\nMilitarism also contributed significantly to the outbreak of World War I. The late 19th and early 20th centuries saw an arms race among Europe's great powers. Nations expanded their military capabilities, reflecting a belief that war was an acceptable means of resolving disputes. The glorification of military power led to an environment where diplomacy was often overshadowed by threats of force. Countries like Germany and Britain invested heavily in their navies and armies, creating a climate ripe for conflict as each sought to assert dominance.\n\nThe alliance system further exacerbated the tensions that led to war. By 1914, Europe was divided among two main alliances: the Allies and the Central Powers. This entanglement of treaties meant that any conflict involving one nation could quickly involve others. For example, when Austria-Hungary declared war on Serbia, Russia mobilized to defend Serbia, triggering a chain reaction that ultimately drew in many nations. The complex web of alliances created an all-or-nothing scenario where nations felt compelled to honor their commitments, even if it meant going to war.\n\nFinally, imperial rivalry cannot be overlooked as a contributing factor. The competition for overseas colonies and resources heightened tensions among European powers. Nations like Britain, France, and Germany vied for dominance, leading to confrontations in Africa and Asia. This desire for expansion and economic gain fueled animosities, which only intensified the existing rivalries and paved the way for a larger-scale conflict.\n\nIn conclusion, the causes of World War I were multifaceted and interconnected. Nationalism instigated significant conflicts within and among nations, while militarism prepared states for war. The alliance system meant that these tensions could escalate quickly, and imperial ambitions further stoked the flames of rivalry. Understanding these causes is crucial to grasping how a complex tapestry of factors can lead to a global catastrophe."}

@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_2_q15 ===
+
+
+============================================================
+QUESTION: Does coffee cause heart disease?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, coffee_causes_heart_disease) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (coffee, is, not_causative_for_heart_disease) | p=0.850 sigma=0.500
+  iter: calls=4/20 terminal=False leaf=False value=1.700 wm_len=3
+  [FACT] (coffee, has, protective_effect_on_heart_health) | p=0.250 sigma=0.500
+  iter: calls=6/20 terminal=False leaf=False value=0.425 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=0.425 wm_len=6
+  [RULE] RULE(FACT(coffee, is, not_causative_for_heart_disease) AND FACT(coffee | p=0.010 sigma=0.010
+  iter: calls=9/20 terminal=False leaf=False value=0.425 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.002 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.002 σ=0.500 | calls=9/20 | 23.8s
+  Answer: 'In conclusion, coffee does not cause heart disease. Contrary to some common misconceptions, research indicates that coff'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.002
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q15.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.002
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q15.jsonl
+============================================================
+{"run_name": "batch_5_iter_2_q15", "question": "Does coffee cause heart disease?", "success": true, "joint_p": 0.002125, "max_sigma": 0.5, "llm_calls_used": 9, "artifact_id": "answer", "answer": "In conclusion, coffee does not cause heart disease. Contrary to some common misconceptions, research indicates that coffee consumption is not associated with an increased risk of developing heart disease. In fact, numerous studies suggest that coffee may have a protective effect on heart health, potentially lowering the risk of conditions such as heart failure and cardiovascular disease. Therefore, coffee can be enjoyed without the fear of contributing to heart disease."}

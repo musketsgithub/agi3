@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_2_q14 ===
+
+
+============================================================
+QUESTION: Is low-dose aspirin recommended for primary prevention of cardiovascular disease?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, low_dose_aspirin_not_recommended_for_primary_ | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (low_dose_aspirin, does_not_reduce, cardiovascular_events_in_primary_p | p=0.550 sigma=0.400
+  iter: calls=4/20 terminal=False leaf=False value=1.375 wm_len=3
+  [FACT] (aspirin_guidelines, recommend_against, low_dose_aspirin_primary_preve | p=0.980 sigma=0.020
+  iter: calls=6/20 terminal=False leaf=False value=1.348 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=1.348 wm_len=6
+  [RULE] RULE(FACT(low_dose_aspirin, does_not_reduce, cardiovascular_events_in_ | p=0.980 sigma=0.020
+  iter: calls=9/20 terminal=False leaf=False value=1.348 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.528 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.528 σ=0.400 | calls=9/20 | 24.3s
+  Answer: 'Low-dose aspirin is not recommended for primary prevention of cardiovascular events. Evidence indicates that it does not'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.528
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q14.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.528
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q14.jsonl
+============================================================
+{"run_name": "batch_5_iter_2_q14", "question": "Is low-dose aspirin recommended for primary prevention of cardiovascular disease?", "success": true, "joint_p": 0.52822, "max_sigma": 0.4, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Low-dose aspirin is not recommended for primary prevention of cardiovascular events. Evidence indicates that it does not yield significant benefits in reducing the incidence of such events in individuals at risk but who have no prior history of cardiovascular disease. Furthermore, existing guidelines actively recommend against the use of low-dose aspirin for primary prevention due to the potential for adverse effects and a lack of demonstrated benefit. Therefore, individuals considering low-dose aspirin for primary prevention should consult their healthcare professionals for personalized advice and alternative strategies."}

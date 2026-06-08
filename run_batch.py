@@ -3,102 +3,139 @@
 import os
 import re
 import sys
+import json
 import subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-if len(sys.argv) != 2:
+from questions import QUESTIONS
+
+if len(sys.argv) != 5:
     print("Usage:")
-    print("  python run_batch.py <count>")
+    print("  python run_batch.py <iterations> <model> <cot_level> <max_llm_calls>")
     sys.exit(1)
 
-count = int(sys.argv[1])
-
-existing = []
-
-for pth in Path("logs").glob("traces_iter_*.jsonl"):
-    try:
-        existing.append(
-            int(pth.stem.split("_")[-1])
-        )
-    except Exception:
-        pass
-
-start_iter = max(existing, default=0) + 1
+iterations = int(sys.argv[1])
+model = sys.argv[2]
+cot_level = sys.argv[3]
+max_llm_calls = int(sys.argv[4])
 
 if "OPENAI_API_KEY" not in os.environ:
     print("ERROR: OPENAI_API_KEY not set")
     sys.exit(1)
 
-WORKERS = count
+Path("logs").mkdir(exist_ok=True)
 
-base_run = Path("run_rl.py")
+existing = []
+for p in Path("logs").glob("batch_iter_*.jsonl"):
+    m = re.search(r"batch_iter_(\d+)", p.name)
+    if m:
+        existing.append(int(m.group(1)))
 
-if not base_run.exists():
-    print("ERROR: run_rl.py not found")
-    sys.exit(1)
+batch_id = max(existing, default=0) + 1
+combined_log = Path("logs") / f"batch_iter_{batch_id}.jsonl"
 
+jobs = []
+for iteration in range(1, iterations + 1):
+    for q_idx, question in enumerate(QUESTIONS):
+        run_name = f"batch_{batch_id}_iter_{iteration}_q{q_idx}"
+        jobs.append((iteration, q_idx, run_name, question))
 
-def run_one(iter_num: int):
-    run_name = f"iter_{iter_num}"
-    temp_file = Path(f"_run_rl_{run_name}.py")
+workers = min(20, len(jobs))
 
-    text = base_run.read_text(encoding="utf-8")
+print(f"Batch: {batch_id}")
+print(f"Questions: {len(QUESTIONS)}")
+print(f"Iterations: {iterations}")
+print(f"Total jobs: {len(jobs)}")
+print(f"Workers: {workers}")
+print(f"Combined log: {combined_log}")
 
-    text = re.sub(
-        r'RUN_NAME\s*=\s*"[^"]+"',
-        f'RUN_NAME      = "{run_name}"',
-        text,
-        count=1,
-    )
+def run_one(job):
+    iteration, q_idx, run_name, question = job
+    console_log = Path("logs") / f"console_{run_name}.txt"
 
-    temp_file.write_text(text, encoding="utf-8")
+    cmd = [
+        sys.executable,
+        "-u",
+        "run_rl.py",
+        "--question",
+        question,
+        "--run-name",
+        run_name,
+        "--model",
+        model,
+        "--cot-level",
+        cot_level,
+        "--max-llm-calls",
+        str(max_llm_calls),
+    ]
 
-    print(f"\n{'=' * 80}")
-    print(f"STARTING {run_name}")
-    print(f"{'=' * 80}")
+    with open(console_log, "w", encoding="utf-8") as f:
+        proc = subprocess.run(
+            cmd,
+            env=os.environ.copy(),
+            stdout=f,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
 
-    try:
-        Path("logs").mkdir(exist_ok=True)
-        log_file = Path("logs") / f"console_{run_name}.txt"
+    if proc.returncode != 0:
+        return {
+            "iteration": iteration,
+            "question_index": q_idx,
+            "run_name": run_name,
+            "question": question,
+            "success": False,
+            "error": f"subprocess failed with code {proc.returncode}",
+            "console_log": str(console_log),
+        }
 
-        with open(log_file, "w", encoding="utf-8") as f:
-            result = subprocess.run(
-                [sys.executable, "-u", str(temp_file)],
-                env=os.environ.copy(),
-                stdout=f,
-                stderr=subprocess.STDOUT,
-            )
+    trace_path = Path("logs") / f"traces_{run_name}.jsonl"
+    if trace_path.exists():
+        lines = [ln for ln in trace_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        data = json.loads(lines[-1]) if lines else {}
+    else:
+        data = {}
 
-        if result.returncode != 0:
-            raise RuntimeError(
-                f"{run_name} failed with exit code {result.returncode}. See {log_file}"
-            )
+    data["iteration"] = iteration
+    data["question_index"] = q_idx
+    data["run_name"] = run_name
+    data["question"] = question
 
-        print(f"\n✓ COMPLETED {run_name}")
-
-    finally:
+    # Delete per-job trace/debug files after merging into final batch log.
+    for tmp in [
+        Path("logs") / f"traces_{run_name}.jsonl",
+        Path("logs") / f"debug_{run_name}.txt",
+    ]:
         try:
-            temp_file.unlink()
+            tmp.unlink()
         except FileNotFoundError:
             pass
 
-    return run_name
+    return data
 
 
-iters = list(range(start_iter, start_iter + count))
+results = []
 
-print(f"\nLaunching {count} runs with {WORKERS} workers...")
-print(f"Iterations: iter_{start_iter} → iter_{start_iter + count - 1}")
-
-with ThreadPoolExecutor(max_workers=WORKERS) as executor:
-    futures = [executor.submit(run_one, i) for i in iters]
+with ThreadPoolExecutor(max_workers=workers) as executor:
+    futures = [executor.submit(run_one, job) for job in jobs]
 
     for future in as_completed(futures):
-        try:
-            future.result()
-        except Exception as e:
-            print(f"\nERROR: {e}")
-            sys.exit(1)
+        result = future.result()
+        results.append(result)
 
-print("\nALL RUNS COMPLETE")
+        status = "PASS" if result.get("success") else "FAIL"
+        print(f"{status} {result.get('run_name')} q{result.get('question_index')}")
+
+results.sort(key=lambda x: (x.get("iteration", 0), x.get("question_index", 0)))
+
+with open(combined_log, "w", encoding="utf-8") as out:
+    for r in results:
+        out.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+passed = sum(1 for r in results if r.get("success"))
+total = len(results)
+
+print()
+print(f"Done: {passed}/{total} passed")
+print(f"Wrote: {combined_log}")

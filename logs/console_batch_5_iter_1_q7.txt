@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_1_q7 ===
+
+
+============================================================
+QUESTION: Does exercise improve cardiovascular health?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, exercise_improves_cardiovascular_health) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (exercise, reduces, risk_of_cardiovascular_disease) | p=0.970 sigma=0.030
+  iter: calls=4/20 terminal=False leaf=False value=32.333 wm_len=3
+  [FACT] (exercise, improves, heart_function) | p=0.850 sigma=0.150
+  iter: calls=6/20 terminal=False leaf=False value=5.497 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=5.497 wm_len=6
+  [RULE] RULE(FACT(exercise, reduces, risk_of_cardiovascular_disease) AND FACT( | p=0.970 sigma=0.030
+  iter: calls=9/20 terminal=False leaf=False value=5.497 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.800 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.800 σ=0.150 | calls=9/20 | 21.8s
+  Answer: 'Regular exercise unequivocally improves cardiovascular health. Engaging in physical activity significantly reduces the r'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.800
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q7.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.800
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q7.jsonl
+============================================================
+{"run_name": "batch_5_iter_1_q7", "question": "Does exercise improve cardiovascular health?", "success": true, "joint_p": 0.799765, "max_sigma": 0.15, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Regular exercise unequivocally improves cardiovascular health. Engaging in physical activity significantly reduces the risk of cardiovascular disease by strengthening the heart and improving blood circulation. This not only helps in maintaining a healthy weight but also lowers blood pressure and improves cholesterol levels, further reducing disease risk.\n\nFurthermore, exercise plays a vital role in enhancing heart function. When we engage in aerobic activities, our heart muscles become more efficient at pumping blood throughout the body. This leads to a decreased resting heart rate and improved overall functionality of the cardiovascular system. Therefore, incorporating regular exercise into one's routine is essential for promoting cardiovascular health and preventing diseases related to the heart."}

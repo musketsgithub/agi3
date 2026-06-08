@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_3_q19 ===
+
+
+============================================================
+QUESTION: Write a short persuasive paragraph arguing for renewable energy.
+Budget: 20
+============================================================
+  [CREATE] CREATE(paragraph) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(paragraph, conclusion, renewable_energy_is_essential_for_sustaina | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (renewable_energy, reduces, carbon_emissions) | p=0.980 sigma=0.020
+  iter: calls=4/20 terminal=False leaf=False value=49.000 wm_len=3
+  [FACT] (renewable_energy, promotes, energy_independence) | p=0.850 sigma=0.150
+  iter: calls=6/20 terminal=False leaf=False value=5.553 wm_len=4
+  [GENERATE] GENERATE(paragraph) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=5.553 wm_len=6
+  [RULE] RULE(FACT(paragraph_content, is, In conclusion, renewable energy is es | p=0.950 sigma=0.050
+  iter: calls=9/20 terminal=False leaf=False value=5.553 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.950 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.950 σ=0.050 | calls=9/20 | 25.1s
+  Answer: 'In conclusion, renewable energy is essential for a sustainable future. By significantly reducing carbon emissions, it he'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.950
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q19.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.950
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q19.jsonl
+============================================================
+{"run_name": "batch_5_iter_3_q19", "question": "Write a short persuasive paragraph arguing for renewable energy.", "success": true, "joint_p": 0.95, "max_sigma": 0.05, "llm_calls_used": 9, "artifact_id": "paragraph", "answer": "In conclusion, renewable energy is essential for a sustainable future. By significantly reducing carbon emissions, it helps combat climate change and its adverse effects on our planet. Additionally, renewable energy sources promote energy independence, reducing reliance on fossil fuels and enhancing energy security. Embracing renewable energy not only addresses environmental concerns but also supports economic resilience, ultimately paving the way for a sustainable and thriving society."}

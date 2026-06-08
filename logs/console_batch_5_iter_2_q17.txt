@@ -1,0 +1,76 @@
+=== PNSR Trace Log: batch_5_iter_2_q17 ===
+
+
+============================================================
+QUESTION: Write a short explanation of how vaccines work for a general audience.
+Budget: 20
+============================================================
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (vaccines, stimulate, immune_response) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (vaccines, contain, antigens) | p=0.980 sigma=0.020
+  iter: calls=6/20 terminal=False leaf=False value=48.510 wm_len=4
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=48.510 wm_len=6
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.950 sigma=0.050
+  iter: calls=9/20 terminal=False leaf=False value=48.510 wm_len=7
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.980 sigma=0.020
+  iter: calls=11/20 terminal=False leaf=False value=48.510 wm_len=8
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=48.510 wm_len=9
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.980 sigma=0.020
+  iter: calls=15/20 terminal=False leaf=False value=48.510 wm_len=10
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.980 sigma=0.020
+  iter: calls=17/20 terminal=False leaf=False value=48.510 wm_len=11
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.980 sigma=0.020
+  iter: calls=19/20 terminal=False leaf=False value=48.510 wm_len=12
+  [RULE] RULE(FACT(essay_content, is, Vaccines: An Essential Tool for Public He | p=0.980 sigma=0.020
+  iter: calls=21/20 terminal=False leaf=False value=48.510 wm_len=13
+WARNING:root:MCTS failed: budget exhausted without satisfying goal.
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=21/20 | 51.4s
+  Answer: 'Vaccines: An Essential Tool for Public Health\n\nVaccines are one of the most significant advancements in modern medicine,'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q17.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_2_q17.jsonl
+============================================================
+{"run_name": "batch_5_iter_2_q17", "question": "Write a short explanation of how vaccines work for a general audience.", "success": false, "joint_p": 0.0, "max_sigma": 1.0, "llm_calls_used": 21, "artifact_id": "essay", "answer": "Vaccines: An Essential Tool for Public Health\n\nVaccines are one of the most significant advancements in modern medicine, providing a powerful means to prevent infectious diseases. By stimulating the immune response, vaccines prepare the body to fight off specific pathogens without causing the illness itself. This preemptive strategy not only protects the individual who receives the vaccine but also contributes to the broader public health goal of herd immunity. When a large portion of the population is vaccinated, it significantly reduces the overall prevalence of the disease, thereby providing protection to vulnerable individuals who cannot be vaccinated due to medical reasons.\n\nAt the heart of vaccines lie antigens, which are specific molecules derived from pathogens. These antigens may come from weakened or inactivated forms of the virus or bacterium, or they may consist of a piece of the pathogen, such as a protein. When introduced into the body via a vaccine, these antigens stimulate the immune system to recognize and remember them, creating a memory response. This enables the immune system to mount a swift and effective response in the case of future encounters with the actual pathogen. As a result, vaccines serve not only as a shield against disease but also as a means for the body to learn and adapt to new threats. \n\nThe development and distribution of vaccines have led to the eradication or significant decline of many previously common diseases, such as smallpox and polio. Furthermore, the ongoing research and innovation in vaccine technology, including mRNA vaccines used in the fight against COVID-19, highlight the potential for vaccines to address emerging health challenges. Ensuring equitable access to vaccines worldwide remains a critical issue, as disparities in vaccine distribution can lead to outbreaks and the resurgence of preventable diseases. \n\nIn conclusion, vaccines represent a cornerstone of preventive healthcare. Their ability to stimulate the immune system through antigens contributes to both individual and public health, making vaccinations a crucial element in fighting infectious diseases. As global health efforts continue to evolve, the importance of vaccination programs cannot be understated, reinforcing the need for ongoing education, accessibility, and advocacy in the promotion of immunization."}

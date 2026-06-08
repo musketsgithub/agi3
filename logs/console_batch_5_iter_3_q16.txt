@@ -1,0 +1,68 @@
+=== PNSR Trace Log: batch_5_iter_3_q16 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+============================================================
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (world_war_1, has_cause, nationalism) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (world_war_1, has_cause, militarism) | p=0.850 sigma=0.150
+  iter: calls=6/20 terminal=False leaf=False value=5.383 wm_len=4
+  [FACT] (world_war_1, has_cause, alliance_system) | p=0.850 sigma=0.150
+  iter: calls=8/20 terminal=False leaf=False value=4.576 wm_len=5
+  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=3.889 wm_len=6
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=3.889 wm_len=8
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=3.889 wm_len=10
+  iter: calls=13/20 terminal=True leaf=True value=0.572 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.572 σ=0.150 | calls=13/20 | 47.6s
+  Answer: 'Title: The Causes of World War I\n\nIntroduction: \nWorld War I, often referred to as the Great War, was one of the deadlie'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.572
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q16.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.572
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q16.jsonl
+============================================================
+{"run_name": "batch_5_iter_3_q16", "question": "Write a short essay on the causes of World War 1.", "success": true, "joint_p": 0.5717503749999998, "max_sigma": 0.15, "llm_calls_used": 13, "artifact_id": "essay", "answer": "Title: The Causes of World War I\n\nIntroduction: \nWorld War I, often referred to as the Great War, was one of the deadliest conflicts in history, marking a significant shift in global politics and society. The war erupted in 1914, and its causes were deeply rooted in a complex web of political, social, and economic factors that had developed over the decades preceding the conflict. Four primary factors can be identified as the key contributors to the onset of this catastrophic war: nationalism, militarism, the alliance system, and imperial rivalry.\n\nBody Paragraph 1: Nationalism\nNationalism is a central cause of World War I, as the fervent pride and loyalty to one’s nation fueled tensions across Europe. Many nations were eager to assert their dominance and strength, leading to conflicts over borders and territories. Nations like Germany and France were particularly fervent in their nationalistic aspirations, with groups within these countries driven to seek independence or claim lands they believed they rightfully owned. This heightened sense of nationalism not only increased competition among nations but also made diplomatic resolutions increasingly difficult, setting the stage for conflict.\n\nBody Paragraph 2: Militarism\nMilitarism, the belief in building up strong armed forces to prepare for war, was another critical factor leading to World War I. Countries across Europe were engaged in an arms race, striving to outdo each other in military strength. This focus on military power created an atmosphere of suspicion and fear, as nations viewed each other through the lens of potential conflict. The glorification of military strength contributed to a culture where war was seen not only as a necessary means of resolving disputes but as an inevitable outcome of international relations.\n\nBody Paragraph 3: The Alliance System\nThe complex system of alliances that developed in the years leading up to the war further exacerbated tensions. Major powers entered into agreements to support each other in the event of conflict, which meant that a localized dispute could easily spiral into a full-scale war involving multiple countries. The Triple Alliance of Germany, Austria-Hungary, and Italy stood in stark opposition to the Triple Entente of France, Russia, and Britain. When conflict broke out, these alliances transformed a singular conflict into a war that engulfed much of the world.\n\nBody Paragraph 4: Imperial Rivalry\nFinally, imperial rivalry played a significant role in culminated tensions. As European powers competed for colonies and resources across Africa and Asia, the desire for imperial expansion heightened conflicts between nations. This competition frequently led to skirmishes and confrontations, fostering antagonism that would spill over into a broader conflict. The race for global dominance became intertwined with national pride, propelling countries further toward war.\n\nConclusion:\nIn summary, the causes of World War I are interwoven and complex, grounded in the sociopolitical landscapes of early 20th-century Europe. Nationalism, militarism, the alliance system, and imperial rivalry combined to create a volatile environment ripe for conflict. Understanding these causes is crucial not only for grasping the intricacies of this particular war but also for learning lessons that may help prevent future conflicts. Through the lens of history, we can better appreciate how interlinked ambitions and actions can lead to catastrophic outcomes on a global scale."}

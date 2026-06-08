@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_1_q11 ===
+
+
+============================================================
+QUESTION: If a patient is allergic to penicillin, is amoxicillin safe to prescribe?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, amoxicillin_unsafe_for_patient_with_penicilli | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (amoxicillin, is, derivative_of_penicillin) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (amoxicillin, can_cause, allergic_reaction_in_patient_with_penicillin_ | p=0.850 sigma=0.150
+  iter: calls=6/20 terminal=False leaf=False value=5.610 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=5.610 wm_len=6
+  [RULE] RULE(FACT(amoxicillin, is, derivative_of_penicillin) AND FACT(amoxicil | p=0.980 sigma=0.020
+  iter: calls=9/20 terminal=False leaf=False value=5.610 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.825 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.825 σ=0.150 | calls=9/20 | 21.7s
+  Answer: 'Amoxicillin is unsafe for patients with a penicillin allergy. As a derivative of penicillin, it shares structural simila'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.825
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q11.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.825
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q11.jsonl
+============================================================
+{"run_name": "batch_5_iter_1_q11", "question": "If a patient is allergic to penicillin, is amoxicillin safe to prescribe?", "success": true, "joint_p": 0.8246699999999999, "max_sigma": 0.15, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Amoxicillin is unsafe for patients with a penicillin allergy. As a derivative of penicillin, it shares structural similarities that can trigger allergic reactions in susceptible individuals. Therefore, prescribing amoxicillin to someone with a known penicillin allergy poses significant health risks, and alternative antibiotics should be considered to ensure patient safety."}

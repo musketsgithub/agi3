@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_3_q6 ===
+
+
+============================================================
+QUESTION: Does alcohol impair driving?
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, alcohol_impairs_driving) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (alcohol, impairs, cognitive_function) | p=0.980 sigma=0.020
+  iter: calls=4/20 terminal=False leaf=False value=49.000 wm_len=3
+  [FACT] (alcohol, impairs, motor_skills) | p=0.950 sigma=0.050
+  iter: calls=6/20 terminal=False leaf=False value=18.620 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=18.620 wm_len=6
+  [RULE] RULE(FACT(alcohol, impairs, cognitive_function) AND FACT(alcohol, impa | p=0.980 sigma=0.020
+  iter: calls=9/20 terminal=False leaf=False value=18.620 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.912 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.912 σ=0.050 | calls=9/20 | 22.6s
+  Answer: 'Alcohol indeed impairs driving. This conclusion is drawn from established facts that alcohol negatively affects cognitiv'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.912
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q6.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.912
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q6.jsonl
+============================================================
+{"run_name": "batch_5_iter_3_q6", "question": "Does alcohol impair driving?", "success": true, "joint_p": 0.9123799999999999, "max_sigma": 0.05, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Alcohol indeed impairs driving. This conclusion is drawn from established facts that alcohol negatively affects cognitive function and motor skills, both of which are essential for operating a vehicle safely. Impaired cognitive function can lead to poor judgment, diminished reaction times, and an inability to process information effectively. Similarly, impaired motor skills compromise coordination and stability, making it difficult to control the vehicle. Therefore, the consumption of alcohol considerably increases the risks of accidents and unsafe driving conditions."}

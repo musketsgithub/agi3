@@ -1,0 +1,76 @@
+=== PNSR Trace Log: batch_5_iter_1_q17 ===
+
+
+============================================================
+QUESTION: Write a short explanation of how vaccines work for a general audience.
+Budget: 20
+============================================================
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (vaccines, are, biological_products_that_provide_immunity) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (vaccines, train, immune_system_to_recognize_pathogens) | p=0.980 sigma=0.020
+  iter: calls=6/20 terminal=False leaf=False value=48.510 wm_len=4
+  [FACT] (vaccines, contain, antigens_that_trigger_response) | p=0.980 sigma=0.020
+  iter: calls=8/20 terminal=False leaf=False value=47.540 wm_len=5
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=9/20 terminal=False leaf=False value=47.540 wm_len=7
+  [RULE] RULE(FACT(essay_content, is, Title: The Importance of Vaccines in Publ | p=0.950 sigma=0.050
+  iter: calls=11/20 terminal=False leaf=False value=47.540 wm_len=8
+  [RULE] RULE(FACT(essay_content, is, Title: The Importance of Vaccines in Publ | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=47.540 wm_len=9
+  [RULE] RULE(FACT(essay_content, is, Title: The Importance of Vaccines in Publ | p=0.980 sigma=0.020
+  iter: calls=15/20 terminal=False leaf=False value=47.540 wm_len=10
+  [RULE] RULE(FACT(essay_content, is, Title: The Importance of Vaccines in Publ | p=0.980 sigma=0.020
+  iter: calls=17/20 terminal=False leaf=False value=47.540 wm_len=11
+  [RULE] RULE(FACT(essay_content, is, Title: The Importance of Vaccines in Publ | p=0.980 sigma=0.020
+  iter: calls=19/20 terminal=False leaf=False value=47.540 wm_len=12
+  [RULE] RULE(FACT(essay_content, is, Title: The Importance of Vaccines in Publ | p=0.980 sigma=0.020
+  iter: calls=21/20 terminal=False leaf=False value=47.540 wm_len=13
+WARNING:root:MCTS failed: budget exhausted without satisfying goal.
+
+--- Run Summary ---
+  ✗ FAILURE | P=0.000 σ=1.000 | calls=21/20 | 49.3s
+  Answer: 'Title: The Importance of Vaccines in Public Health\n\nIntroduction\nVaccines are among the most significant advancements in'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=FAIL answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q17.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  0/1 (0%)
+  Avg joint_p:   0.000
+  Avg calls:     21.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  valid_chain            .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_1_q17.jsonl
+============================================================
+{"run_name": "batch_5_iter_1_q17", "question": "Write a short explanation of how vaccines work for a general audience.", "success": false, "joint_p": 0.0, "max_sigma": 1.0, "llm_calls_used": 21, "artifact_id": "essay", "answer": "Title: The Importance of Vaccines in Public Health\n\nIntroduction\nVaccines are among the most significant advancements in modern medicine. They play a crucial role in preventing infectious diseases and protecting public health. Vaccines are biological products that provide immunity to the body, allowing it to recognize and combat various pathogens. Understanding how vaccines work and their importance can significantly enhance public awareness of their value in society.\n\nBody Paragraph 1: Mechanism of Action\nVaccines function by training the immune system to recognize specific pathogens, such as viruses and bacteria. When administered, vaccines introduce antigens—substances that provoke an immune response—into the body. These antigens can be killed or weakened forms of the pathogen, or components like proteins or sugars derived from the pathogen. Once the immune system identifies these antigens, it develops a memory of them. This memory enables the immune system to respond more rapidly and effectively if it encounters the actual pathogen in the future, thus preventing illness.\n\nBody Paragraph 2: Types and Components of Vaccines\nVarious types of vaccines exist, including inactivated, live attenuated, subunit, and mRNA vaccines, each with unique mechanisms of action. Regardless of the type, the common element across vaccines is their ability to stimulate an immune response through the introduction of specific antigens. This response equips the immune system to prevent future infections, highlighting vaccines' role as a critical tool for controlling infectious diseases.\n\nConclusion\nIn conclusion, vaccines are essential for individual and public health, providing immunity by training the immune system to recognize and fight pathogens. The complexity and effectiveness of vaccines represent significant achievements in science, contributing to the control and eradication of some of the world's most dangerous diseases. Increased understanding and acceptance of vaccines can lead to a healthier society, ensuring greater protection against infectious diseases for future generations."}

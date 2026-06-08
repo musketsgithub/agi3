@@ -1,0 +1,64 @@
+=== PNSR Trace Log: batch_5_iter_3_q17 ===
+
+
+============================================================
+QUESTION: Write a short explanation of how vaccines work for a general audience.
+Budget: 20
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, explanation, vaccines_work_by_stimulating_immunity) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (vaccines, introduce, antigens) | p=0.990 sigma=0.010
+  iter: calls=4/20 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (vaccines, stimulate, immune_response) | p=0.980 sigma=0.020
+  iter: calls=6/20 terminal=False leaf=False value=48.510 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/20 terminal=False leaf=False value=48.510 wm_len=6
+  [RULE] RULE(FACT(vaccines, introduce, antigens) AND FACT(vaccines, stimulate, | p=0.980 sigma=0.020
+  iter: calls=9/20 terminal=False leaf=False value=48.510 wm_len=8
+  iter: calls=9/20 terminal=True leaf=True value=0.951 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.951 σ=0.020 | calls=9/20 | 23.1s
+  Answer: 'Vaccines work by stimulating the immune system, providing a defense mechanism against infectious diseases. When a vaccin'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.951
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q17.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.951
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_5_iter_3_q17.jsonl
+============================================================
+{"run_name": "batch_5_iter_3_q17", "question": "Write a short explanation of how vaccines work for a general audience.", "success": true, "joint_p": 0.950796, "max_sigma": 0.02, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Vaccines work by stimulating the immune system, providing a defense mechanism against infectious diseases. When a vaccine is administered, it introduces specific antigens—harmless components that resemble the pathogen causing the disease. These antigens can be proteins or strains of the germ that have been weakened or killed.\n\nThe presence of these antigens prompts the immune system to respond as if it were confronted with a real infection. This response generates an immune response, which includes the production of antibodies tailored to recognize and fight the pathogen in case of future exposure. Once the immune system has recognized and responded to the antigens in the vaccine, it retains memory cells that ensure a quick and effective response if the actual pathogen is encountered later on. Thus, vaccines are crucial for building immunity and protecting individuals and communities from infectious diseases."}
