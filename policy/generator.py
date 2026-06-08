@@ -80,7 +80,7 @@ class GeneratorModel:
                         }
                     }
                 },
-                temperature=1,
+                **({} if any(m in model for m in ("o1", "o3", "o4")) else {"temperature": 1}),
             )
             data = json.loads(response.choices[0].message.content)
             return data["artifact"].strip()

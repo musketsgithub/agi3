@@ -70,7 +70,7 @@ class ProbabilityModel:
                     }
                 }
             },
-            temperature=0,
+            **({} if any(m in self.model for m in ("o1", "o3", "o4")) else {"temperature": 0}),
         )
         data = json.loads(response.choices[0].message.content)
         p     = max(0.0, min(1.0, float(data["p"])))

@@ -1,0 +1,11 @@
+=== PNSR Trace Log: batch_7_iter_3_q0 ===
+
+
+============================================================
+QUESTION: If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, whales_are_warm_blooded) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2

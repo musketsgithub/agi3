@@ -1,45 +1,31 @@
-# QUESTIONS = [
-#     # Tier 0 — structural (keep 2 for regression)
-#     "Is the earth round?",
-#     "Does water boil at 100 degrees celsius?",
-
-#     # Tier 1 — factual QA
-#     "What is the capital of France?",
-#     "Who invented the telephone?",
-#     "What is the speed of light?",
-
-#     # Tier 1 — causal
-#     "Does smoking cause lung cancer?",
-#     "Does alcohol impair driving?",
-#     "Does exercise improve cardiovascular health?",
-
-#     # Tier 1 — numeric / PRIMITIVE
-#     "A patient has an eGFR of 25. Is their kidney function severely impaired (threshold: eGFR < 30)?",
-#     "A drug is dosed at 5mg/kg. The patient weighs 80kg. What is the total dose?",
-#     "A train travels at 60mph for 2.5 hours. How far does it travel?",
-
-#     # Tier 1 — multi-step clinical
-#     "If a patient is allergic to penicillin, is amoxicillin safe to prescribe?",
-#     "Is metformin contraindicated in patients with stage 3 CKD?",
-#     "A patient has type 2 diabetes and hypertension. Is an ACE inhibitor appropriate?",
-
-#     # Tier 1 — uncertainty / contested
-#     "Is low-dose aspirin recommended for primary prevention of cardiovascular disease?",
-#     "Does coffee cause heart disease?",
-
-#     # Tier 2 — generation / long-form
-#     "Write a short essay on the causes of World War 1.",
-#     "Write a short explanation of how vaccines work for a general audience.",
-#     "Write a brief treatment recommendation for a patient with type 2 diabetes and stage 3 CKD.",
-
-#     # Tier 2 — creative / persuasive
-#     "Write a short persuasive paragraph arguing for renewable energy.",
-# ]
-
 QUESTIONS = [
-    "Write a short essay on the causes of World War 1.",
-    "Write a short explanation of how vaccines work for a general audience.",
-    "Write a brief treatment recommendation for a patient with type 2 diabetes and stage 3 CKD.",
-    "Write a short persuasive paragraph arguing for renewable energy.",
-    "Write a short essay on the ethics of artificial intelligence.",
+    # Multi-step syllogistic chain
+    "If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.",
+
+    # Comparative ranking requiring multiple reasoning paths
+    "A patient has type 2 diabetes, hypertension, and stage 3 CKD. Rank these three medications by appropriateness: metformin, an ACE inhibitor, and an SGLT2 inhibitor. Explain your reasoning.",
+
+    # Multi-PRIMITIVE arithmetic chain
+    "A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?",
+
+    # Rate of change requiring two PRIMITIVEs and comparison
+    "A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?",
+
+    # Uncertain probabilistic claim requiring calibrated uncertainty
+    "What is the probability that a patient with a penicillin allergy will also react to a third-generation cephalosporin?",
+
+    # Register switching — same facts, different audience
+    "Explain the difference between Type 1 and Type 2 diabetes to a 10-year-old child.",
+
+    # Nested conditional reasoning
+    "A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?",
+
+    # Causal chain requiring 3+ rule depth
+    "Does obesity cause type 2 diabetes? Explain the mechanism.",
+
+    # Contested empirical claim with genuine uncertainty
+    "Does red meat consumption cause colorectal cancer?",
+
+    # Long-form technical explanation
+    "Write a technical explanation of how mRNA vaccines work for a medical student.",
 ]

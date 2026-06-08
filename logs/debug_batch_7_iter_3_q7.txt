@@ -1,0 +1,11 @@
+=== PNSR Trace Log: batch_7_iter_3_q7 ===
+
+
+============================================================
+QUESTION: Does obesity cause type 2 diabetes? Explain the mechanism.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, obesity_causes_type_2_diabetes) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2

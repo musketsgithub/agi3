@@ -1,0 +1,66 @@
+=== PNSR Trace Log: batch_6_iter_2_q1 ===
+
+
+============================================================
+QUESTION: Write a short explanation of how vaccines work for a general audience.
+Budget: 20
+============================================================
+  [CREATE] CREATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(explanation, is, clear_and_understandable_description_of_how_vacc | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (vaccines, work_by, stimulating_immune_response) | p=0.980 sigma=0.020
+  iter: calls=4/20 terminal=False leaf=False value=49.000 wm_len=3
+  [FACT] (vaccines, introduce, antigens) | p=0.950 sigma=0.050
+  iter: calls=6/20 terminal=False leaf=False value=18.620 wm_len=4
+  [FACT] (vaccines, help_body, remember_how_to_fight_virus) | p=0.950 sigma=0.050
+  iter: calls=8/20 terminal=False leaf=False value=17.689 wm_len=5
+  [GENERATE] GENERATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=9/20 terminal=False leaf=False value=17.689 wm_len=7
+  [RULE] RULE(FACT(vaccines, work_by, stimulating_immune_response) AND FACT(vac | p=0.950 sigma=0.050
+  iter: calls=11/20 terminal=False leaf=False value=17.689 wm_len=9
+  iter: calls=11/20 terminal=True leaf=True value=0.840 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.840 σ=0.050 | calls=11/20 | 58.4s
+  Answer: "Vaccines are a crucial tool in preventing infectious diseases. They work primarily by stimulating the body's immune resp"
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.840
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_2_q1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.840
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_2_q1.jsonl
+============================================================
+{"run_name": "batch_6_iter_2_q1", "question": "Write a short explanation of how vaccines work for a general audience.", "success": true, "joint_p": 0.8402274999999998, "max_sigma": 0.05, "llm_calls_used": 11, "artifact_id": "explanation", "answer": "Vaccines are a crucial tool in preventing infectious diseases. They work primarily by stimulating the body's immune response. When a vaccine is administered, it introduces antigens into the body. These antigens are typically made from weakened or inactive parts of a particular virus or bacteria, or from a blueprint for making antigens, such as mRNA. By doing this, vaccines train the immune system to recognize and combat the disease without causing the illness itself.\n\nOnce the vaccine has introduced these antigens, the immune system responds by producing antibodies. These antibodies are proteins that specifically target the introduced antigens, helping the body to develop a defense against the infection. This process not only prepares the immune system to respond more effectively if exposed to the actual virus in the future, but it also helps the body remember how to fight the virus through a memory stored in the immune cells. If the individual is later exposed to the virus, their immune system can quickly recognize it and mount a defense, significantly reducing the risk of severe illness."}

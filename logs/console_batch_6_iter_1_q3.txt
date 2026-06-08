@@ -1,0 +1,66 @@
+=== PNSR Trace Log: batch_6_iter_1_q3 ===
+
+
+============================================================
+QUESTION: Write a short persuasive paragraph arguing for renewable energy.
+Budget: 20
+============================================================
+  [CREATE] CREATE(paragraph) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(paragraph, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (renewable_energy, reduces, carbon_emissions) | p=0.980 sigma=0.020
+  iter: calls=4/20 terminal=False leaf=False value=49.000 wm_len=3
+  [FACT] (renewable_energy, creates, jobs_in_green_technology) | p=0.800 sigma=0.200
+  iter: calls=6/20 terminal=False leaf=False value=3.920 wm_len=4
+  [FACT] (paragraph, tone, persuasive) | p=0.850 sigma=0.150
+  iter: calls=8/20 terminal=False leaf=False value=3.332 wm_len=5
+  [GENERATE] GENERATE(paragraph) | p=1.000 sigma=0.000
+  iter: calls=9/20 terminal=False leaf=False value=3.332 wm_len=7
+  [RULE] RULE(FACT(renewable_energy, reduces, carbon_emissions) AND FACT(renewa | p=0.950 sigma=0.050
+  iter: calls=11/20 terminal=False leaf=False value=3.332 wm_len=9
+  iter: calls=11/20 terminal=True leaf=True value=0.745 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.745 σ=0.200 | calls=11/20 | 53.6s
+  Answer: 'Investing in renewable energy is not only essential for mitigating climate change, but it also paves the way for a prosp'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.745
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_1_q3.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.745
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_1_q3.jsonl
+============================================================
+{"run_name": "batch_6_iter_1_q3", "question": "Write a short persuasive paragraph arguing for renewable energy.", "success": true, "joint_p": 0.7448, "max_sigma": 0.2, "llm_calls_used": 11, "artifact_id": "paragraph", "answer": "Investing in renewable energy is not only essential for mitigating climate change, but it also paves the way for a prosperous future through job creation. By transitioning to renewable energy sources, we significantly reduce carbon emissions, making a tangible impact on our environment. Moreover, the renewable energy sector is a burgeoning field that generates countless job opportunities in green technology, enhancing the economy and providing sustainable employment for generations to come. It is imperative that we embrace renewable energy not just as a solution to environmental challenges, but as a means to foster economic growth and innovation."}

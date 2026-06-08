@@ -1,0 +1,11 @@
+=== PNSR Trace Log: batch_7_iter_1_q2 ===
+
+
+============================================================
+QUESTION: A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?
+Budget: 35
+============================================================
+  [GOAL] GOAL(answer, conclusion, risk_metrics_provided) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2

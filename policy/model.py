@@ -113,7 +113,7 @@ class PolicyModel:
                     }
                 }
             },
-            temperature=1,
+            **({} if any(m in self.model for m in ("o1", "o3", "o4")) else {"temperature": 1}),
         )
         data = json.loads(response.choices[0].message.content)
         return data["line"].strip()
@@ -148,7 +148,7 @@ class PolicyModel:
                     }
                 }
             },
-            temperature=0,
+            **({} if any(m in self.model for m in ("o1", "o3", "o4")) else {"temperature": 0}),
         )
         data = json.loads(response.choices[0].message.content)
         return f"{subgoal_line} COST={data['cost']}"

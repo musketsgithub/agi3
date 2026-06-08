@@ -1,0 +1,11 @@
+=== PNSR Trace Log: batch_7_iter_1_q4 ===
+
+
+============================================================
+QUESTION: What is the probability that a patient with a penicillin allergy will also react to a third-generation cephalosporin?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, probability, 0.01) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2

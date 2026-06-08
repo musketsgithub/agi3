@@ -1,0 +1,68 @@
+=== PNSR Trace Log: batch_6_iter_3_q1 ===
+
+
+============================================================
+QUESTION: Write a short explanation of how vaccines work for a general audience.
+Budget: 20
+============================================================
+  [GOAL] GOAL(explanation, is, written) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [CREATE] CREATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (vaccines, stimulate, immune_response) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (vaccines, contain, antigens_that_trigger_immune_response) | p=0.950 sigma=0.050
+  iter: calls=6/20 terminal=False leaf=False value=18.050 wm_len=4
+  [FACT] (vaccines, help_create, memory_cells_for_long_term_immunity) | p=0.950 sigma=0.050
+  iter: calls=8/20 terminal=False leaf=False value=17.147 wm_len=5
+  [FACT] (vaccines, prepare_immune_system, for_future_pathogen_encounters) | p=0.950 sigma=0.050
+  iter: calls=10/20 terminal=False leaf=False value=16.290 wm_len=6
+  [GENERATE] GENERATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=11/20 terminal=False leaf=False value=16.290 wm_len=8
+  [RULE] RULE(FACT(vaccines, stimulate, immune_response) AND FACT(vaccines, con | p=0.980 sigma=0.020
+  iter: calls=13/20 terminal=False leaf=False value=16.290 wm_len=10
+  iter: calls=13/20 terminal=True leaf=True value=0.798 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.798 σ=0.050 | calls=13/20 | 66.7s
+  Answer: 'Vaccines are a crucial component of public health as they stimulate the immune response of the body. They contain antige'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.798
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_3_q1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.798
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_3_q1.jsonl
+============================================================
+{"run_name": "batch_6_iter_3_q1", "question": "Write a short explanation of how vaccines work for a general audience.", "success": true, "joint_p": 0.7982161249999997, "max_sigma": 0.05, "llm_calls_used": 13, "artifact_id": "explanation", "answer": "Vaccines are a crucial component of public health as they stimulate the immune response of the body. They contain antigens that are specifically designed to trigger the immune system's reaction without causing disease. When a vaccine is administered, the immune system detects these antigens and begins to generate an immune response. This process includes the activation of various immune cells, which helps in recognizing and fighting off pathogens whenever they enter the body in the future.\n\nOne significant benefit of vaccines is their role in the creation of memory cells. These cells are essential because they persist in the body long after the initial exposure to the vaccine. Memory cells enable the immune system to respond more efficiently and effectively if the body encounters the same pathogen later on. As a result, vaccines prepare the immune system for future pathogen encounters, leading to long-lasting immunity against diseases, contributing to lower rates of infection and enhanced public health outcomes."}

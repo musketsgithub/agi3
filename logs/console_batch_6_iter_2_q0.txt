@@ -1,0 +1,70 @@
+=== PNSR Trace Log: batch_6_iter_2_q0 ===
+
+
+============================================================
+QUESTION: Write a short essay on the causes of World War 1.
+Budget: 20
+============================================================
+  [GOAL] GOAL(essay, is, written) | p=1.000 sigma=0.000
+  iter: calls=1/20 terminal=False leaf=False value=100.000 wm_len=1
+  [CREATE] CREATE(essay) | p=1.000 sigma=0.000
+  iter: calls=2/20 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (world_war_1, has_cause, nationalism) | p=0.950 sigma=0.050
+  iter: calls=4/20 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (world_war_1, has_cause, militarism) | p=0.950 sigma=0.050
+  iter: calls=6/20 terminal=False leaf=False value=18.050 wm_len=4
+  [FACT] (world_war_1, has_cause, alliance_system) | p=0.950 sigma=0.050
+  iter: calls=8/20 terminal=False leaf=False value=17.147 wm_len=5
+  [FACT] (world_war_1, has_cause, imperial_rivalry) | p=0.850 sigma=0.150
+  iter: calls=10/20 terminal=False leaf=False value=4.858 wm_len=6
+  [FACT] (essay, length, short_300_to_500_words) | p=0.800 sigma=0.200
+  iter: calls=12/20 terminal=False leaf=False value=2.915 wm_len=7
+  [GENERATE] GENERATE(essay) | p=1.000 sigma=0.000
+  iter: calls=13/20 terminal=False leaf=False value=2.915 wm_len=9
+  [RULE] RULE(FACT(world_war_1, has_cause, nationalism) AND FACT(world_war_1, h | p=0.950 sigma=0.050
+  iter: calls=15/20 terminal=False leaf=False value=2.915 wm_len=11
+  iter: calls=15/20 terminal=True leaf=True value=0.692 wm_len=11
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.692 σ=0.150 | calls=15/20 | 91.5s
+  Answer: 'Title: The Causes of World War I\n\nWorld War I, often referred to as the Great War, marks a significant turning point in '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.692
+  Avg calls:     15.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_2_q0.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.692
+  Avg calls:     15.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_6_iter_2_q0.jsonl
+============================================================
+{"run_name": "batch_6_iter_2_q0", "question": "Write a short essay on the causes of World War 1.", "success": true, "joint_p": 0.6923303124999999, "max_sigma": 0.15, "llm_calls_used": 15, "artifact_id": "essay", "answer": "Title: The Causes of World War I\n\nWorld War I, often referred to as the Great War, marks a significant turning point in global history due to its unprecedented scale and impact. The war was not caused by a singular event but rather a complex interplay of various factors. Four primary causes that played a pivotal role in leading to this catastrophic conflict were nationalism, militarism, the alliance system, and imperial rivalry. Understanding these elements is essential to grasp the historical significance of World War I.\n\nNationalism was a powerful force in the years leading up to the war, fostering intense pride and loyalty towards one's nation. In many European countries, this fervent nationalism fostered antagonism against others. Ethnic groups sought self-determination while larger empires struggled to maintain their influence, leading to tensions especially in the Balkans. This desire for national unity and dominance set the stage for conflict, as various nations rallied together to protect their interests and assert their power on the world stage.\n\nMilitarism, the belief in building up strong armed forces to prepare for war, was another critical factor. As nations increased their military capabilities and stockpiled weapons, it created an atmosphere of suspicion and fear. Countries like Germany expanded their military might, which alarmed neighboring countries such as France and Britain. The arms race exacerbated tensions, as nations felt the need to compete for military supremacy, often using this buildup as justification for aggressive foreign policies.\n\nMoreover, the alliance system that formed prior to the war entangled nations in a web of obligations and treaties that ultimately escalated regional conflicts into a global war. Major powers entered into alliances, such as the Triple Alliance (Germany, Austria-Hungary, and Italy) and the Triple Entente (France, Russia, and Britain), which meant that an attack on one nation could invoke responses from allied nations. This web of alliances meant that when conflict arose, it quickly drew multiple nations into the fray, transforming a localized skirmish into a worldwide war.\n\nLastly, imperial rivalry further fueled discord among nations. As European powers competed for colonies and resources across the globe, the desire for expansion led to confrontations. The competition primarily between Britain, France, and Germany for African and Asian territories created mistrust and resentment, adding another layer of conflict. These imperial ambitions contributed to the absurdity of the war, as nations went to battle not just over territory but to assert their dominance in the global hierarchy.\n\nIn conclusion, the outbreak of World War I was a result of various interconnected factors, primarily nationalism, militarism, the alliance system, and imperial rivalry. Each of these elements played a significant role in creating an environment ripe for conflict, showcasing how closely tied politics, military strategies, and national identities were in the early 20th century. Understanding these factors provides insight into how the war established a new order that would shape international relations for decades to come."}

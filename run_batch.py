@@ -34,6 +34,7 @@ for p in Path("logs").glob("batch_iter_*.jsonl"):
 
 batch_id = max(existing, default=0) + 1
 combined_log = Path("logs") / f"batch_iter_{batch_id}.jsonl"
+console_log = Path("logs") / f"console_batch_{batch_id}.txt"
 
 jobs = []
 for iteration in range(1, iterations + 1):
@@ -52,7 +53,6 @@ print(f"Combined log: {combined_log}")
 
 def run_one(job):
     iteration, q_idx, run_name, question = job
-    console_log = Path("logs") / f"console_{run_name}.txt"
 
     cmd = [
         sys.executable,
@@ -70,14 +70,17 @@ def run_one(job):
         str(max_llm_calls),
     ]
 
-    with open(console_log, "w", encoding="utf-8") as f:
-        proc = subprocess.run(
-            cmd,
-            env=os.environ.copy(),
-            stdout=f,
-            stderr=subprocess.STDOUT,
-            text=True,
-        )
+    proc = subprocess.run(
+        cmd,
+        env=os.environ.copy(),
+        capture_output=True,
+        text=True,
+    )
+
+    with open(console_log, "a", encoding="utf-8") as f:
+        f.write(f"\n=== {run_name} ===\n")
+        f.write(proc.stdout or "")
+        f.write(proc.stderr or "")
 
     if proc.returncode != 0:
         return {

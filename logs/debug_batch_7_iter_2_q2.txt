@@ -1,0 +1,21 @@
+=== PNSR Trace Log: batch_7_iter_2_q2 ===
+
+
+============================================================
+QUESTION: A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, values, absolute_risk_reduction_and_number_needed_to_trea | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (trial, baseline_risk, 0.10) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=3
+  [GIVEN] (trial, treatment_risk, 0.07) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=4
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 0.10, 0.07) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=6
+  [PRIMITIVE] PRIMITIVE(DIVIDE, 1, 0.03) | p=1.000 sigma=0.000
+  iter: calls=6/35 terminal=False leaf=False value=100.000 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=100.000 wm_len=10
