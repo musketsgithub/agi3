@@ -27,7 +27,7 @@ TESTS = [
     ("test_mcts",          "MCTS (local models)",  False),
     ("test_mcts_api",      "MCTS (API models)",    True),
     ("test_sft",           "SFT trainers",         False),
-    # ("test_inference_api", "Inference API",        True),
+    ("test_inference_api", "Inference API",        True),
 ]
 
 

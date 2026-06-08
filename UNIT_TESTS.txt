@@ -166,7 +166,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=4)
-        for _, token_p, _, _ in candidates:
+        for _, token_p, _, _, _, _ in candidates:
             assert abs(token_p - 0.25) < 1e-9
 
     def test_propose_k_one_token_p_is_one(self):
@@ -188,7 +188,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=2)
-        for _, _, _, cost in candidates:
+        for _, _, _, cost, _, _ in candidates:
             assert cost is None
 
     def test_commit_flag_detected(self):
@@ -196,7 +196,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        line, _, commit_flag, _ = candidates[0]
+        line, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is True
         assert "COMMIT" not in line
 
@@ -206,7 +206,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        line, _, commit_flag, _ = candidates[0]
+        line, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is False
         assert "COMMIT_val" in line
 
@@ -215,7 +215,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        _, _, commit_flag, _ = candidates[0]
+        _, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is False
 
     def test_line_stripped(self):
@@ -558,8 +558,8 @@ class MockPolicy(PolicySkeleton):
     def __init__(self):
         self.n = 0
         self.steps = [
-            ("GOAL(verdict, is, correct)", 0.5, False, None),
-            ("FACT(verdict, is, correct)", 0.9, False, None),
+            ("GOAL(verdict, is, correct)", 0.5, False, None, "", []),
+            ("FACT(verdict, is, correct)", 0.9, False, None, "", []),
         ]
     def propose(self, state, k, remaining_budget=None):
         r = self.steps[self.n % len(self.steps)]
@@ -567,7 +567,7 @@ class MockPolicy(PolicySkeleton):
         return [r]
 
 class MockValue(ValueSkeleton):
-    def evaluate(self, state, jp, ms, n, rb=None): return 0.5
+    def evaluate(self, state, jp, ms, n, remaining_budget=None): return 0.5
 
 class MockProb(ProbabilitySkeleton):
     def score(self, state, candidate): return 0.9, 0.1
@@ -610,7 +610,7 @@ class TestInferenceEngineIntegration:
         # Policy only proposes GOAL but never satisfies it
         class GoalOnlyPolicy(PolicySkeleton):
             def propose(self, state, k, remaining_budget=None):
-                return [("GOAL(verdict, is, correct)", 0.5, False, None)]
+                return [("GOAL(verdict, is, correct)", 0.5, False, None, "", [])]
 
         engine = InferenceEngine(
             policy=GoalOnlyPolicy(),
@@ -957,7 +957,7 @@ class TestCreate:
         kern = k()
         kern.admit_create(Create("verdict"))
         kern.admit_create(Create("verdict"))
-        assert any("already exists" in r for r in kern.rejected)
+        assert any("already exists" in r or "only one CREATE" in r for r in kern.rejected)
 
     def test_create_appears_in_wm(self):
         kern = k()
@@ -2287,6 +2287,7 @@ class TestSessionExperience:
             remaining_budget=50,
             max_budget=100,
             log_probs=[-0.5, -0.3],
+            old_log_probs=[-0.5, -0.3],
             values=[0.5, 0.7],
         )
         assert exp.reward == 0.0
@@ -2306,7 +2307,7 @@ class TestSessionExperience:
             max_sigma=1.0,
             remaining_budget=80,
             max_budget=100,
-            log_probs=[],
+            log_probs=[], old_log_probs=[],
             values=[],
             reward=0.0,
         )
@@ -2314,9 +2315,9 @@ class TestSessionExperience:
 
     def test_success_rate_calculation(self):
         experiences = [
-            SessionExperience("root", "q", True, 0.9, 0.1, 50, 100, [], [], reward=1.5),
-            SessionExperience("root", "q", False, 0.0, 1.0, 0, 100, [], [], reward=-10.0),
-            SessionExperience("s1", "q", True, 0.8, 0.2, 40, 50, [], [], reward=1.2),
+            SessionExperience("root", "q", True, 0.9, 0.1, 50, 100, [], [], [], reward=1.5),
+            SessionExperience("root", "q", False, 0.0, 1.0, 0, 100, [], [], [], reward=-10.0),
+            SessionExperience("s1", "q", True, 0.8, 0.2, 40, 50, [], [], [], reward=1.2),
         ]
         successes = [e for e in experiences if e.success]
         assert len(successes) == 2
@@ -3403,7 +3404,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=4)
-        for _, token_p, _, _ in candidates:
+        for _, token_p, _, _, _, _ in candidates:
             assert abs(token_p - 0.25) < 1e-9
 
     def test_propose_k_one_token_p_is_one(self):
@@ -3425,7 +3426,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=2)
-        for _, _, _, cost in candidates:
+        for _, _, _, cost, _, _ in candidates:
             assert cost is None
 
     def test_commit_flag_detected(self):
@@ -3433,7 +3434,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        line, _, commit_flag, _ = candidates[0]
+        line, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is True
         assert "COMMIT" not in line
 
@@ -3443,7 +3444,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        line, _, commit_flag, _ = candidates[0]
+        line, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is False
         assert "COMMIT_val" in line
 
@@ -3452,7 +3453,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=1)
-        _, _, commit_flag, _ = candidates[0]
+        _, _, commit_flag, _, _, _ = candidates[0]
         assert commit_flag is False
 
     def test_line_stripped(self):
@@ -3795,8 +3796,8 @@ class MockPolicy(PolicySkeleton):
     def __init__(self):
         self.n = 0
         self.steps = [
-            ("GOAL(verdict, is, correct)", 0.5, False, None),
-            ("FACT(verdict, is, correct)", 0.9, False, None),
+            ("GOAL(verdict, is, correct)", 0.5, False, None, "", []),
+            ("FACT(verdict, is, correct)", 0.9, False, None, "", []),
         ]
     def propose(self, state, k, remaining_budget=None):
         r = self.steps[self.n % len(self.steps)]
@@ -3804,7 +3805,7 @@ class MockPolicy(PolicySkeleton):
         return [r]
 
 class MockValue(ValueSkeleton):
-    def evaluate(self, state, jp, ms, n, rb=None): return 0.5
+    def evaluate(self, state, jp, ms, n, remaining_budget=None): return 0.5
 
 class MockProb(ProbabilitySkeleton):
     def score(self, state, candidate): return 0.9, 0.1
@@ -3847,7 +3848,7 @@ class TestInferenceEngineIntegration:
         # Policy only proposes GOAL but never satisfies it
         class GoalOnlyPolicy(PolicySkeleton):
             def propose(self, state, k, remaining_budget=None):
-                return [("GOAL(verdict, is, correct)", 0.5, False, None)]
+                return [("GOAL(verdict, is, correct)", 0.5, False, None, "", [])]
 
         engine = InferenceEngine(
             policy=GoalOnlyPolicy(),
@@ -4194,7 +4195,7 @@ class TestCreate:
         kern = k()
         kern.admit_create(Create("verdict"))
         kern.admit_create(Create("verdict"))
-        assert any("already exists" in r for r in kern.rejected)
+        assert any("already exists" in r or "only one CREATE" in r for r in kern.rejected)
 
     def test_create_appears_in_wm(self):
         kern = k()
@@ -4351,7 +4352,7 @@ def make_mcts(
         session_id=session_id,
         question=question,
         kernel=kernel,
-        policy=policy or FixedPolicy([("GOAL(v, is, c)", 0.5, False, None)]),
+        policy=policy or FixedPolicy([("GOAL(v, is, c)", 0.5, False, None, "", [])]),
         value=value or FixedValue(0.5),
         probability=probability or FixedProbability(),
         max_llm_calls=max_llm_calls,
@@ -4471,7 +4472,7 @@ class TestBackpropagate:
 
 class TestBudgetAccounting:
     def test_budget_consumed_by_policy(self):
-        policy = FixedPolicy([("GOAL(v, is, c)", 0.5, False, None)])
+        policy = FixedPolicy([("GOAL(v, is, c)", 0.5, False, None, "", [])])
         mcts = make_mcts(policy=policy, max_llm_calls=4, k=2)
         # Run one iteration manually
         mcts.kernel.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
@@ -4515,8 +4516,8 @@ class TestGoalSatisfaction:
     def test_run_succeeds_when_goal_satisfied(self):
         # Policy proposes GOAL then goal-satisfying FACT
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=20, k=1)
         result = mcts.run()
@@ -4524,15 +4525,15 @@ class TestGoalSatisfaction:
 
     def test_run_fails_when_budget_exhausted(self):
         # Policy only proposes GOAL, never satisfies it
-        policy = FixedPolicy([("GOAL(v, is, correct)", 0.5, False, None)])
+        policy = FixedPolicy([("GOAL(v, is, correct)", 0.5, False, None, "", [])])
         mcts = make_mcts(policy=policy, max_llm_calls=4, k=2)
         result = mcts.run()
         assert not result.success
 
     def test_result_has_llm_calls_used(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=20, k=1)
         result = mcts.run()
@@ -4541,8 +4542,8 @@ class TestGoalSatisfaction:
     def test_best_result_picks_highest_joint_p(self):
         # Two paths to goal satisfaction, one with higher P
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=20, k=1)
         result = mcts.run()
@@ -4557,8 +4558,8 @@ class TestGoalSatisfaction:
 class TestCommitHandling:
     def test_commit_on_goal_satisfying_fact_stops_search(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, True, None),  # commit_flag=True
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, True, None, "", []),  # commit_flag=True
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=50, k=1)
         result = mcts.run()
@@ -4567,9 +4568,9 @@ class TestCommitHandling:
 
     def test_commit_on_non_goal_fact_ignored(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(a, b, c)", 0.9, True, None),  # commit on non-goal fact
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(a, b, c)", 0.9, True, None, "", []),  # commit on non-goal fact
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=50, k=1)
         # Should NOT stop early — commit was on non-goal-satisfying fact
@@ -4586,7 +4587,7 @@ class TestLeaveHandling:
         kern = Kernel(session_id="s1")
         from kernel.types import Goal, Triple, Const
         kern.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
-        policy = FixedPolicy([("LEAVE", 0.5, False, None)])
+        policy = FixedPolicy([("LEAVE", 0.5, False, None, "", [])])
         mcts = MCTS(
             session_id="s1", question="q", kernel=kern,
             policy=policy, value=FixedValue(), probability=FixedProbability(),
@@ -4599,7 +4600,7 @@ class TestLeaveHandling:
     def test_leave_admitted_to_kernel(self):
         kern = Kernel(session_id="s1")
         kern.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
-        policy = FixedPolicy([("LEAVE", 0.5, False, None)])
+        policy = FixedPolicy([("LEAVE", 0.5, False, None, "", [])])
         mcts = MCTS(
             session_id="s1", question="q", kernel=kern,
             policy=policy, value=FixedValue(), probability=FixedProbability(),
@@ -4645,8 +4646,8 @@ class TestChildFactory:
         calls = []
 
         policy = FixedPolicy([
-            ("GOAL(x, is, y)", 0.5, False, None),
-            ("FACT(x, is, y)", 0.9, False, None),
+            ("GOAL(x, is, y)", 0.5, False, None, "", []),
+            ("FACT(x, is, y)", 0.9, False, None, "", []),
         ])
         value = FixedValue(0.5)
         prob = FixedProbability()
@@ -4658,7 +4659,7 @@ class TestChildFactory:
         assert isinstance(result, MCTSResult)
 
     def test_factory_is_recursive(self):
-        policy = FixedPolicy([("GOAL(x, is, y)", 0.5, False, None)])
+        policy = FixedPolicy([("GOAL(x, is, y)", 0.5, False, None, "", [])])
         factory = make_child_factory(policy, FixedValue(), FixedProbability(), k=1)
         # The factory should have itself as child_mcts_factory
         subgoal = Subgoal(id="s1", type=SubgoalType.VERIFY, target="test")
@@ -4674,8 +4675,8 @@ class TestChildFactory:
 class TestRunMcts:
     def test_basic_run(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         result = run_mcts(
             question="test",
@@ -5524,6 +5525,7 @@ class TestSessionExperience:
             remaining_budget=50,
             max_budget=100,
             log_probs=[-0.5, -0.3],
+            old_log_probs=[-0.5, -0.3],
             values=[0.5, 0.7],
         )
         assert exp.reward == 0.0
@@ -5543,7 +5545,7 @@ class TestSessionExperience:
             max_sigma=1.0,
             remaining_budget=80,
             max_budget=100,
-            log_probs=[],
+            log_probs=[], old_log_probs=[],
             values=[],
             reward=0.0,
         )
@@ -5551,9 +5553,9 @@ class TestSessionExperience:
 
     def test_success_rate_calculation(self):
         experiences = [
-            SessionExperience("root", "q", True, 0.9, 0.1, 50, 100, [], [], reward=1.5),
-            SessionExperience("root", "q", False, 0.0, 1.0, 0, 100, [], [], reward=-10.0),
-            SessionExperience("s1", "q", True, 0.8, 0.2, 40, 50, [], [], reward=1.2),
+            SessionExperience("root", "q", True, 0.9, 0.1, 50, 100, [], [], [], reward=1.5),
+            SessionExperience("root", "q", False, 0.0, 1.0, 0, 100, [], [], [], reward=-10.0),
+            SessionExperience("s1", "q", True, 0.8, 0.2, 40, 50, [], [], [], reward=1.2),
         ]
         successes = [e for e in experiences if e.success]
         assert len(successes) == 2

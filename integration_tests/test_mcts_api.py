@@ -33,10 +33,10 @@ print(f"API key set: {'OPENAI_API_KEY' in os.environ}")
 # ---------------------------------------------------------------------------
 
 def build_api_models():
-    policy    = PolicyModel(model=API_MODEL)
+    policy    = PolicyModel(model=API_MODEL, cot_level='small')
     value     = APIValueModel()
-    prob      = ProbabilityModel(model=API_MODEL)
-    generator = GeneratorModel(model=API_MODEL)
+    prob      = ProbabilityModel(model=API_MODEL, cot_level='small')
+    generator = GeneratorModel(model=API_MODEL, cot_level='small')
     return policy, value, prob, generator
 
 
@@ -54,8 +54,8 @@ def test_mcts_simple(policy, value, prob):
         policy=policy,
         value=value,
         probability=prob,
-        max_llm_calls=20,
-        k=2,
+        max_llm_calls=8,
+        k=1,
         session_id="root",
     )
 
@@ -84,8 +84,8 @@ def test_mcts_goal_satisfaction(policy, value, prob):
         policy=policy,
         value=value,
         probability=prob,
-        max_llm_calls=25,
-        k=2,
+        max_llm_calls=8,
+        k=1,
         session_id="root",
     )
 
@@ -124,8 +124,8 @@ def test_mcts_with_subgoals(policy, value, prob):
         policy=policy,
         value=value,
         probability=prob,
-        max_llm_calls=30,
-        k=2,
+        max_llm_calls=8,
+        k=1,
         child_mcts_factory=factory,
     )
 

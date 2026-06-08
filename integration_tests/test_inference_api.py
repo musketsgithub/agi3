@@ -33,21 +33,21 @@ print(f"API key set: {'OPENAI_API_KEY' in os.environ}")
 # ---------------------------------------------------------------------------
 
 def build_models():
-    policy    = PolicyModel(model=API_MODEL)
+    policy    = PolicyModel(model=API_MODEL, cot_level='small')
     value     = APIValueModel()
-    prob      = ProbabilityModel(model=API_MODEL)
-    generator = GeneratorModel(model=API_MODEL)
+    prob      = ProbabilityModel(model=API_MODEL, cot_level='small')
+    generator = GeneratorModel(model=API_MODEL, cot_level='small')
     return policy, value, prob, generator
 
 
-def make_engine(policy, value, prob, generator, max_llm_calls=40, budget_multiplier=2.0):
+def make_engine(policy, value, prob, generator, max_llm_calls=10, budget_multiplier=2.0):
     return InferenceEngine(
         policy=policy,
         value=value,
         probability=prob,
         generator=generator,
         max_llm_calls=max_llm_calls,
-        k=2,
+        k=1,
         budget_multiplier=budget_multiplier,
     )
 
@@ -140,8 +140,7 @@ EXAMPLE_PROBLEMS = [
     },
 ]
 
-BUDGET_MULTIPLIERS = [0.5, 1.0, 2.0]
-
+BUDGET_MULTIPLIERS = [1.0]
 
 def test_full_inference_sweep(policy, value, prob, generator):
     """

@@ -18,9 +18,10 @@ def make_state(question="test", goal_str=None):
 
 
 def make_mock_client(response_text: str):
+    import json
     client = MagicMock()
     choice = MagicMock()
-    choice.message.content = response_text
+    choice.message.content = json.dumps({"reasoning": "test", "line": response_text})
     client.chat.completions.create.return_value = MagicMock(choices=[choice])
     return client
 
