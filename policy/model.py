@@ -23,12 +23,21 @@ def _extract_cost(line: str) -> tuple[str, Optional[float]]:
     return line, None
 
 
+COT_INSTRUCTIONS = {
+    "none":   "State your answer only.",
+    "small":  "One sentence of reasoning.",
+    "medium": "2-3 sentences: what the goal needs, what's in WM, what to propose next.",
+    "large":  "Think carefully: what does the goal require? What rules could fire? What premises are missing? What would waste budget? Then decide.",
+    "heavy":  "Reason exhaustively before committing. Consider: current goal direction, all WM facts, which rule conclusion matches the goal, what premises are missing, whether PRIMITIVE is needed, whether budget is low, whether GENERATE should be called. Only then output the line.",
+}
+
 class PolicyModel:
 
-    def __init__(self, model: str = "o4-mini", client: Optional[OpenAI] = None):
+    def __init__(self, model: str = "o4-mini", client: Optional[OpenAI] = None, cot_level: str = "medium"):
         self.model = model
         self.client = client or OpenAI()
-
+        assert cot_level in COT_INSTRUCTIONS, f"cot_level must be one of {list(COT_INSTRUCTIONS)}"
+        self.cot_level = cot_level
     def propose(
         self,
         state: ReasoningState,
@@ -62,6 +71,7 @@ class PolicyModel:
         return candidates
 
     def _call(self, state: ReasoningState) -> str:
+        import json
         goal_line = state.format_goal()
         goal_section = (
             f"Current goal: {goal_line}\n\n"
@@ -72,6 +82,7 @@ class PolicyModel:
             f"Question: {state.question}\n\n"
             f"{goal_section}"
             f"Working memory:\n{state.format_wm()}\n\n"
+            f"Remaining budget: {state.remaining_budget:.0f} steps\n\n"
             f"NEXT STEP:"
         )
         response = self.client.chat.completions.create(
@@ -80,12 +91,35 @@ class PolicyModel:
                 {"role": "system", "content": FULL_POLICY_PROMPT},
                 {"role": "user",   "content": user_content},
             ],
+            response_format={
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "policy_step",
+                    "strict": True,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "reasoning": {
+                                "type": "string",
+                                "description": COT_INSTRUCTIONS[self.cot_level]
+                            },
+                            "line": {
+                                "type": "string",
+                                "description": "Exactly one line of formal language."
+                            }
+                        },
+                        "required": ["reasoning", "line"],
+                        "additionalProperties": False
+                    }
+                }
+            },
             temperature=1,
         )
-        return response.choices[0].message.content.strip()
+        data = json.loads(response.choices[0].message.content)
+        return data["line"].strip()
 
     def _call_cost(self, state: ReasoningState, subgoal_line: str) -> str:
-        """Second call only when policy proposed a SUBGOAL — gets step count estimate."""
+        import json
         user_content = (
             f"Question: {state.question}\n\n"
             f"Working memory:\n{state.format_wm()}\n\n"
@@ -98,6 +132,23 @@ class PolicyModel:
                 {"role": "system", "content": API_COST_PROMPT},
                 {"role": "user",   "content": user_content},
             ],
+            response_format={
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "cost_estimate",
+                    "strict": True,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "reasoning": {"type": "string"},
+                            "cost": {"type": "integer"}
+                        },
+                        "required": ["reasoning", "cost"],
+                        "additionalProperties": False
+                    }
+                }
+            },
             temperature=0,
         )
-        return response.choices[0].message.content.strip()
+        data = json.loads(response.choices[0].message.content)
+        return f"{subgoal_line} COST={data['cost']}"

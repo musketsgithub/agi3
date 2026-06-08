@@ -14,11 +14,21 @@ from session.state import ReasoningState
 from api_prompts import API_FULL_PROBABILITY_PROMPT as FULL_PROBABILITY_PROMPT
 
 
+COT_INSTRUCTIONS = {
+    "none":   "State your scores only.",
+    "small":  "One sentence on why you chose these scores.",
+    "medium": "2-3 sentences: what the claim says, what world knowledge applies, how confident you are.",
+    "large":  "Think carefully: is this claim true? Is it atomic or compound? Is it context-dependent? What is your actual confidence in your own estimate?",
+    "heavy":  "Reason exhaustively. Consider: exact claim being made, relevant domain knowledge, whether claim is definitionally true, whether context changes the answer, whether you are genuinely uncertain or just unfamiliar. Calibrate p and sigma independently.",
+}
+
 class ProbabilityModel:
 
-    def __init__(self, model: str = "o4-mini", client: Optional[OpenAI] = None):
+    def __init__(self, model: str = "o4-mini", client: Optional[OpenAI] = None, cot_level: str = "medium"):
         self.model = model
         self.client = client or OpenAI()
+        assert cot_level in COT_INSTRUCTIONS, f"cot_level must be one of {list(COT_INSTRUCTIONS)}"
+        self.cot_level = cot_level
 
     def score(
         self,
@@ -36,15 +46,36 @@ class ProbabilityModel:
             f"Assess the epistemic probability of this claim being true."
         )
 
+        import json
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
                 {"role": "system", "content": FULL_PROBABILITY_PROMPT},
                 {"role": "user",   "content": user_content},
             ],
-            temperature=1,
+            response_format={
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "probability_score",
+                    "strict": True,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "reasoning": {"type": "string", "description": COT_INSTRUCTIONS[self.cot_level]},
+                            "p": {"type": "number"},
+                            "sigma": {"type": "number"}
+                        },
+                        "required": ["reasoning", "p", "sigma"],
+                        "additionalProperties": False
+                    }
+                }
+            },
+            temperature=0,
         )
-        return self._parse(response.choices[0].message.content.strip())
+        data = json.loads(response.choices[0].message.content)
+        p     = max(0.0, min(1.0, float(data["p"])))
+        sigma = max(0.0, min(1.0, float(data["sigma"])))
+        return p, sigma
 
     def _parse(self, raw: str) -> tuple[float, float]:
         matches = list(re.finditer(r'\{[^{}]+\}', raw, re.DOTALL))
