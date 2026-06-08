@@ -280,6 +280,11 @@ class Kernel:
         return self.lookup(triple)
 
     def admit_create(self, create: Create) -> None:
+        if self.goal is None and len(self.created_objects) >= 1:
+            msg = "REJECTED: only one CREATE allowed before GOAL"
+            self.rejected.append(msg)
+            self._trace(msg)
+            return
         if not self._require_goal(repr(create)):
             return
         if create.id in self.created_objects:

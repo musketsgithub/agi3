@@ -140,15 +140,23 @@ def test_mcts_with_subgoals(policy, value, prob):
 # Main
 # ---------------------------------------------------------------------------
 
-if __name__ == "__main__":
+def run(verbose=True) -> bool:
     if "OPENAI_API_KEY" not in os.environ:
         print("ERROR: OPENAI_API_KEY not set")
-        sys.exit(1)
+        return False
+    try:
+        policy, value, prob, generator = build_api_models()
+        test_mcts_simple(policy, value, prob)
+        test_mcts_goal_satisfaction(policy, value, prob)
+        test_mcts_with_subgoals(policy, value, prob)
+        return True
+    except Exception as e:
+        if verbose:
+            print(f"  FAILED: {e}")
+            import traceback
+            traceback.print_exc()
+        return False
 
-    policy, value, prob, generator = build_api_models()
-
-    result = test_mcts_simple(policy, value, prob)
-    test_mcts_goal_satisfaction(policy, value, prob)
-    test_mcts_with_subgoals(policy, value, prob)
-
-    print("\n✓ All API MCTS tests passed.")
+if __name__ == "__main__":
+    success = run()
+    sys.exit(0 if success else 1)

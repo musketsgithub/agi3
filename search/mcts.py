@@ -199,8 +199,17 @@ class MCTS:
         start = time.time()
 
         resume_from = self.current_node
+        _loop_count = 0
         while True:
+            _loop_count += 1
+            if _loop_count > 1000:
+                raise RuntimeError(f"MCTS outer loop exceeded 1000 iterations — llm_calls={self.llm_calls_used} best={self.best_result} pending={self.best_node.pending_subgoals if self.best_node else []}")
+            if self.llm_calls_used >= self.max_llm_calls:
+                break
+            calls_before = self.llm_calls_used
             self._run_search(resume_from=resume_from)
+            if self.llm_calls_used == calls_before:
+                break
 
             post_subgoal_node = None
             if self.best_node is not None and self.best_node.pending_subgoals:
@@ -213,6 +222,11 @@ class MCTS:
             if self.best_result is not None and not (
                 self.best_node and self.best_node.pending_subgoals
             ):
+                break
+            if (post_subgoal_node is None
+                    and self.best_node is not None
+                    and self.best_node.pending_subgoals
+                    and self.llm_calls_used >= self.max_llm_calls - self.k):
                 break
 
             resume_from = post_subgoal_node if post_subgoal_node is not None else self.current_node
@@ -252,6 +266,7 @@ class MCTS:
             self._restore(start_node)
             node, path = self._select(start_node)
             value = self._expand_and_evaluate(node)
+            print(f"  _run_search iter: calls={self.llm_calls_used}/{self.max_llm_calls} terminal={node.is_terminal} leaf={node.is_leaf()} value={value:.3f} wm={self.kernel.wm}")
             self._backpropagate(path, value)
             self.current_node = node
             self.total_steps += 1
@@ -329,6 +344,7 @@ class MCTS:
                 child_subgoals.append(obj)
                 child_costs.append(cost_est if cost_est is not None else self.k * 10)
 
+            print(f"  [{tag}] {repr(obj)[:70]} | p={p_epistemic:.3f} sigma={sigma:.3f}")
             self._admit(child_kernel, tag, obj, p_epistemic, sigma, state)
 
             if tag == "LEAVE":
@@ -394,6 +410,8 @@ class MCTS:
                 break
             child_calls = int(cost_est * self.budget_multiplier)
             child_calls = min(child_calls, self.max_llm_calls - self.llm_calls_used)
+            if child_calls <= 0:
+                break
             child_result = self.child_mcts_factory(subgoal, self.kernel, child_calls)
             self.llm_calls_used += child_result.llm_calls_used
             ran_any = True

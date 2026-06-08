@@ -323,7 +323,7 @@ class TestCreate:
         kern = k()
         kern.admit_create(Create("verdict"))
         kern.admit_create(Create("verdict"))
-        assert any("already exists" in r for r in kern.rejected)
+        assert any("already exists" in r or "only one CREATE" in r for r in kern.rejected)
 
     def test_create_appears_in_wm(self):
         kern = k()

@@ -11,3 +11,4 @@ __pycache__/
 prompts_for_project_state.txt
 /PROJECT_DUMP.txt
 /INTEGRATION_TESTS.txt
+experiments/

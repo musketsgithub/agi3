@@ -741,7 +741,7 @@ TESTS = [
     test_kernel_restored_after_run,
 ]
 
-if __name__ == "__main__":
+def run(verbose=True) -> bool:
     passed = 0
     failed = 0
     for test in TESTS:
@@ -749,14 +749,15 @@ if __name__ == "__main__":
             test()
             passed += 1
         except Exception as e:
-            print(f"  FAILED: {e}")
-            import traceback
-            traceback.print_exc()
             failed += 1
+            if verbose:
+                print(f"  FAILED: {e}")
+                import traceback
+                traceback.print_exc()
+    if verbose:
+        print(f"\nResults: {passed} passed, {failed} failed")
+    return failed == 0
 
-    print(f"\n{'='*50}")
-    print(f"Results: {passed} passed, {failed} failed out of {len(TESTS)} tests")
-    if failed:
-        sys.exit(1)
-    else:
-        print("✓ All MCTS integration tests passed.")
+if __name__ == "__main__":
+    success = run()
+    sys.exit(0 if success else 1)

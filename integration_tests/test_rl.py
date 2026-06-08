@@ -1105,7 +1105,7 @@ def test_collector_leave_gives_zero_reward():
             call_count[0] += 1
             if call_count[0] == 1:
                 return [("GOAL(verdict, is, safe)", 0.9, False, None, "", [])] * k
-            return [("LEAVE", 0.5, False, None)] * k
+            return [("LEAVE", 0.5, False, None, "", [])] * k
 
     model_config = ModelConfig()
     model_config.budget_multiplier = 2.0
@@ -1184,52 +1184,32 @@ COLLECTOR_TESTS = [
     test_collector_leave_gives_zero_reward,
 ]
 
-if __name__ == "__main__":
+def run(verbose=True) -> bool:
     passed = 0
     failed = 0
 
-    print("\n" + "="*50)
-    print("PURE TENSOR TESTS")
-    print("="*50)
-    for test in PURE_TESTS:
-        try:
-            test()
-            passed += 1
-        except Exception as e:
-            print(f"  FAILED: {e}")
-            import traceback
-            traceback.print_exc()
-            failed += 1
+    for group_name, tests in [
+        ("PURE TENSOR TESTS", PURE_TESTS),
+        ("COLLECTOR TESTS (mock models)", COLLECTOR_TESTS),
+        ("MODEL TESTS", MODEL_TESTS),
+    ]:
+        if verbose:
+            print(f"\n{'='*50}\n{group_name}\n{'='*50}")
+        for test in tests:
+            try:
+                test()
+                passed += 1
+            except Exception as e:
+                failed += 1
+                if verbose:
+                    print(f"  FAILED: {e}")
+                    import traceback
+                    traceback.print_exc()
 
-    print("\n" + "="*50)
-    print("COLLECTOR TESTS (mock models)")
-    print("="*50)
-    for test in COLLECTOR_TESTS:
-        try:
-            test()
-            passed += 1
-        except Exception as e:
-            print(f"  FAILED: {e}")
-            import traceback
-            traceback.print_exc()
-            failed += 1
+    if verbose:
+        print(f"\nResults: {passed} passed, {failed} failed")
+    return failed == 0
 
-    print("\n" + "="*50)
-    print(f"Loading {MODEL_NAME} for model tests...")
-    print("="*50)
-    for test in MODEL_TESTS:
-        try:
-            test()
-            passed += 1
-        except Exception as e:
-            print(f"  FAILED: {e}")
-            import traceback
-            traceback.print_exc()
-            failed += 1
-
-    print(f"\n{'='*50}")
-    print(f"Results: {passed} passed, {failed} failed out of {len(PURE_TESTS)+len(COLLECTOR_TESTS)+len(MODEL_TESTS)} tests")
-    if failed:
-        sys.exit(1)
-    else:
-        print("✓ All RL integration tests passed.")
+if __name__ == "__main__":
+    success = run()
+    sys.exit(0 if success else 1)

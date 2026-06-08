@@ -720,20 +720,29 @@ def test_sigma_finetune_weights_change(model, tokenizer, tmp_dir):
 # Main
 # ---------------------------------------------------------------------------
 
+def run(verbose=True) -> bool:
+    try:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            model, tokenizer = load_model_and_tokenizer()
+            test_input_masking(tokenizer, tmp_dir)
+            test_truncation_guard(tokenizer, tmp_dir)
+            test_collate_functions(tokenizer, tmp_dir)
+            test_policy_sft_loss_decreases(model, tokenizer, tmp_dir)
+            test_policy_sft_checkpoint(model, tokenizer, tmp_dir)
+            test_prob_head_range(model, tokenizer, tmp_dir)
+            test_sigma_target_computation(model, tokenizer, tmp_dir)
+            test_prob_sft_loss_decreases(model, tokenizer, tmp_dir)
+            test_prob_sft_checkpoints(model, tokenizer, tmp_dir)
+            test_sigma_finetune_freezing_and_gradients(model, tokenizer, tmp_dir)
+            test_sigma_finetune_weights_change(model, tokenizer, tmp_dir)
+        return True
+    except Exception as e:
+        if verbose:
+            print(f"  FAILED: {e}")
+            import traceback
+            traceback.print_exc()
+        return False
+
 if __name__ == "__main__":
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        model, tokenizer = load_model_and_tokenizer()
-
-        test_input_masking(tokenizer, tmp_dir)
-        test_truncation_guard(tokenizer, tmp_dir)
-        test_collate_functions(tokenizer, tmp_dir)
-        test_policy_sft_loss_decreases(model, tokenizer, tmp_dir)
-        test_policy_sft_checkpoint(model, tokenizer, tmp_dir)
-        test_prob_head_range(model, tokenizer, tmp_dir)
-        test_sigma_target_computation(model, tokenizer, tmp_dir)
-        test_prob_sft_loss_decreases(model, tokenizer, tmp_dir)
-        test_prob_sft_checkpoints(model, tokenizer, tmp_dir)
-        test_sigma_finetune_freezing_and_gradients(model, tokenizer, tmp_dir)
-        test_sigma_finetune_weights_change(model, tokenizer, tmp_dir)
-
-    print("\n✓ All SFT integration tests passed.")
+    success = run()
+    sys.exit(0 if success else 1)
