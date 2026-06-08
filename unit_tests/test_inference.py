@@ -160,8 +160,8 @@ class MockPolicy(PolicySkeleton):
     def __init__(self):
         self.n = 0
         self.steps = [
-            ("GOAL(verdict, is, correct)", 0.5, False, None),
-            ("FACT(verdict, is, correct)", 0.9, False, None),
+            ("GOAL(verdict, is, correct)", 0.5, False, None, "", []),
+            ("FACT(verdict, is, correct)", 0.9, False, None, "", []),
         ]
     def propose(self, state, k, remaining_budget=None):
         r = self.steps[self.n % len(self.steps)]
@@ -169,7 +169,7 @@ class MockPolicy(PolicySkeleton):
         return [r]
 
 class MockValue(ValueSkeleton):
-    def evaluate(self, state, jp, ms, n, rb=None): return 0.5
+    def evaluate(self, state, jp, ms, n, remaining_budget=None): return 0.5
 
 class MockProb(ProbabilitySkeleton):
     def score(self, state, candidate): return 0.9, 0.1
@@ -212,7 +212,7 @@ class TestInferenceEngineIntegration:
         # Policy only proposes GOAL but never satisfies it
         class GoalOnlyPolicy(PolicySkeleton):
             def propose(self, state, k, remaining_budget=None):
-                return [("GOAL(verdict, is, correct)", 0.5, False, None)]
+                return [("GOAL(verdict, is, correct)", 0.5, False, None, "", [])]
 
         engine = InferenceEngine(
             policy=GoalOnlyPolicy(),

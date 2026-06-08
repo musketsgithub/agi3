@@ -65,7 +65,7 @@ def make_mcts(
         session_id=session_id,
         question=question,
         kernel=kernel,
-        policy=policy or FixedPolicy([("GOAL(v, is, c)", 0.5, False, None)]),
+        policy=policy or FixedPolicy([("GOAL(v, is, c)", 0.5, False, None, "", [])]),
         value=value or FixedValue(0.5),
         probability=probability or FixedProbability(),
         max_llm_calls=max_llm_calls,
@@ -185,7 +185,7 @@ class TestBackpropagate:
 
 class TestBudgetAccounting:
     def test_budget_consumed_by_policy(self):
-        policy = FixedPolicy([("GOAL(v, is, c)", 0.5, False, None)])
+        policy = FixedPolicy([("GOAL(v, is, c)", 0.5, False, None, "", [])])
         mcts = make_mcts(policy=policy, max_llm_calls=4, k=2)
         # Run one iteration manually
         mcts.kernel.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
@@ -229,8 +229,8 @@ class TestGoalSatisfaction:
     def test_run_succeeds_when_goal_satisfied(self):
         # Policy proposes GOAL then goal-satisfying FACT
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=20, k=1)
         result = mcts.run()
@@ -238,15 +238,15 @@ class TestGoalSatisfaction:
 
     def test_run_fails_when_budget_exhausted(self):
         # Policy only proposes GOAL, never satisfies it
-        policy = FixedPolicy([("GOAL(v, is, correct)", 0.5, False, None)])
+        policy = FixedPolicy([("GOAL(v, is, correct)", 0.5, False, None, "", [])])
         mcts = make_mcts(policy=policy, max_llm_calls=4, k=2)
         result = mcts.run()
         assert not result.success
 
     def test_result_has_llm_calls_used(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=20, k=1)
         result = mcts.run()
@@ -255,8 +255,8 @@ class TestGoalSatisfaction:
     def test_best_result_picks_highest_joint_p(self):
         # Two paths to goal satisfaction, one with higher P
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=20, k=1)
         result = mcts.run()
@@ -271,8 +271,8 @@ class TestGoalSatisfaction:
 class TestCommitHandling:
     def test_commit_on_goal_satisfying_fact_stops_search(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, True, None),  # commit_flag=True
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, True, None, "", []),  # commit_flag=True
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=50, k=1)
         result = mcts.run()
@@ -281,9 +281,9 @@ class TestCommitHandling:
 
     def test_commit_on_non_goal_fact_ignored(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(a, b, c)", 0.9, True, None),  # commit on non-goal fact
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(a, b, c)", 0.9, True, None, "", []),  # commit on non-goal fact
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         mcts = make_mcts(policy=policy, max_llm_calls=50, k=1)
         # Should NOT stop early — commit was on non-goal-satisfying fact
@@ -300,7 +300,7 @@ class TestLeaveHandling:
         kern = Kernel(session_id="s1")
         from kernel.types import Goal, Triple, Const
         kern.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
-        policy = FixedPolicy([("LEAVE", 0.5, False, None)])
+        policy = FixedPolicy([("LEAVE", 0.5, False, None, "", [])])
         mcts = MCTS(
             session_id="s1", question="q", kernel=kern,
             policy=policy, value=FixedValue(), probability=FixedProbability(),
@@ -313,7 +313,7 @@ class TestLeaveHandling:
     def test_leave_admitted_to_kernel(self):
         kern = Kernel(session_id="s1")
         kern.admit_goal(Goal(Triple(Const("v"), Const("is"), Const("c"))))
-        policy = FixedPolicy([("LEAVE", 0.5, False, None)])
+        policy = FixedPolicy([("LEAVE", 0.5, False, None, "", [])])
         mcts = MCTS(
             session_id="s1", question="q", kernel=kern,
             policy=policy, value=FixedValue(), probability=FixedProbability(),
@@ -359,8 +359,8 @@ class TestChildFactory:
         calls = []
 
         policy = FixedPolicy([
-            ("GOAL(x, is, y)", 0.5, False, None),
-            ("FACT(x, is, y)", 0.9, False, None),
+            ("GOAL(x, is, y)", 0.5, False, None, "", []),
+            ("FACT(x, is, y)", 0.9, False, None, "", []),
         ])
         value = FixedValue(0.5)
         prob = FixedProbability()
@@ -372,7 +372,7 @@ class TestChildFactory:
         assert isinstance(result, MCTSResult)
 
     def test_factory_is_recursive(self):
-        policy = FixedPolicy([("GOAL(x, is, y)", 0.5, False, None)])
+        policy = FixedPolicy([("GOAL(x, is, y)", 0.5, False, None, "", [])])
         factory = make_child_factory(policy, FixedValue(), FixedProbability(), k=1)
         # The factory should have itself as child_mcts_factory
         subgoal = Subgoal(id="s1", type=SubgoalType.VERIFY, target="test")
@@ -388,8 +388,8 @@ class TestChildFactory:
 class TestRunMcts:
     def test_basic_run(self):
         policy = FixedPolicy([
-            ("GOAL(v, is, correct)", 0.5, False, None),
-            ("FACT(v, is, correct)", 0.9, False, None),
+            ("GOAL(v, is, correct)", 0.5, False, None, "", []),
+            ("FACT(v, is, correct)", 0.9, False, None, "", []),
         ])
         result = run_mcts(
             question="test",

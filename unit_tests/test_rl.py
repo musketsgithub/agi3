@@ -166,6 +166,7 @@ class TestSessionExperience:
             remaining_budget=50,
             max_budget=100,
             log_probs=[-0.5, -0.3],
+            old_log_probs=[-0.5, -0.3],
             values=[0.5, 0.7],
         )
         assert exp.reward == 0.0
@@ -185,7 +186,7 @@ class TestSessionExperience:
             max_sigma=1.0,
             remaining_budget=80,
             max_budget=100,
-            log_probs=[],
+            log_probs=[], old_log_probs=[],
             values=[],
             reward=0.0,
         )
@@ -193,9 +194,9 @@ class TestSessionExperience:
 
     def test_success_rate_calculation(self):
         experiences = [
-            SessionExperience("root", "q", True, 0.9, 0.1, 50, 100, [], [], reward=1.5),
-            SessionExperience("root", "q", False, 0.0, 1.0, 0, 100, [], [], reward=-10.0),
-            SessionExperience("s1", "q", True, 0.8, 0.2, 40, 50, [], [], reward=1.2),
+            SessionExperience("root", "q", True, 0.9, 0.1, 50, 100, [], [], [], reward=1.5),
+            SessionExperience("root", "q", False, 0.0, 1.0, 0, 100, [], [], [], reward=-10.0),
+            SessionExperience("s1", "q", True, 0.8, 0.2, 40, 50, [], [], [], reward=1.2),
         ]
         successes = [e for e in experiences if e.success]
         assert len(successes) == 2

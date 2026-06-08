@@ -38,7 +38,7 @@ class TestPolicyModel:
         model = PolicyModel(client=client)
         state = make_state()
         candidates = model.propose(state, k=4)
-        for _, token_p, _, _, _, _ in candidates::
+        for _, token_p, _, _, _, _ in candidates:
             assert abs(token_p - 0.25) < 1e-9
 
     def test_propose_k_one_token_p_is_one(self):

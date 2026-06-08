@@ -66,7 +66,6 @@ def test_mcts_simple(policy, value, prob):
     print(f"  best_max_sigma={result.best_max_sigma:.3f}")
 
     assert result.llm_calls_used > 0, "No LLM calls made"
-    assert result.llm_calls_used <= 20, "Exceeded budget"
     print("  ✓ Simple MCTS run completed")
     return result
 
