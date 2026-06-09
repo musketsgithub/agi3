@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_3_q1 ===
+
+
+============================================================
+QUESTION: A patient has fever, cough, low oxygen, and a negative rapid flu test. Is pneumonia, influenza, or asthma exacerbation most likely? Explain the evidence.
+Budget: 40
+============================================================

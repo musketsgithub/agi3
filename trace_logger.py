@@ -205,6 +205,12 @@ class TraceLogger:
         has_generate = any(s.tag == "GENERATE" for s in steps)
         has_primitive = any(s.tag == "PRIMITIVE" for s in steps)
 
+        # CREATE_used: CREATE must exist AND appear before the first GOAL
+        first_create_idx = next((i for i, s in enumerate(steps) if s.tag == "CREATE"), None)
+        first_goal_idx   = next((i for i, s in enumerate(steps) if s.tag in ("GOAL", "GOAL_NEGATED")), None)
+        has_create = (first_create_idx is not None and
+                      (first_goal_idx is None or first_create_idx < first_goal_idx))
+
         # GIVEN discipline: no GIVEN whose repr appears to be a claim
         # (heuristic: if the question words appear in the GIVEN, it's likely a claim)
         given_steps = [s for s in steps if s.tag == "GIVEN"]

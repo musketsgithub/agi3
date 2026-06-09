@@ -1,0 +1,2114 @@
+
+=== batch_14_iter_2_q2 ===
+=== PNSR Trace Log: batch_14_iter_2_q2 ===
+
+
+============================================================
+QUESTION: A small study finds a supplement improves memory, but three larger randomized trials find no benefit. Should we believe the supplement works?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q8 ===
+=== PNSR Trace Log: batch_14_iter_1_q8 ===
+
+
+============================================================
+QUESTION: If the clinical trial had reduced heart attacks from 10% to 9.8% instead of 10% to 7%, how would the absolute risk reduction and NNT change?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q15 ===
+=== PNSR Trace Log: batch_14_iter_1_q15 ===
+
+
+============================================================
+QUESTION: A school wants to improve student learning without increasing homework. Propose and justify a plan.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q12 ===
+=== PNSR Trace Log: batch_14_iter_1_q12 ===
+
+
+============================================================
+QUESTION: Explain how obesity can cause insulin resistance, then type 2 diabetes, then cardiovascular disease.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q2 ===
+=== PNSR Trace Log: batch_14_iter_1_q2 ===
+
+
+============================================================
+QUESTION: A small study finds a supplement improves memory, but three larger randomized trials find no benefit. Should we believe the supplement works?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q10 ===
+=== PNSR Trace Log: batch_14_iter_1_q10 ===
+
+
+============================================================
+QUESTION: Create a prioritized management plan for a patient with diabetes, hypertension, CKD, obesity, and ACE-inhibitor allergy.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q14 ===
+=== PNSR Trace Log: batch_14_iter_1_q14 ===
+
+
+============================================================
+QUESTION: A city wants to reduce traffic congestion, pollution, and commuting cost. Compare public transit expansion, congestion pricing, and bike infrastructure.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q1 ===
+=== PNSR Trace Log: batch_14_iter_2_q1 ===
+
+
+============================================================
+QUESTION: A patient has fever, cough, low oxygen, and a negative rapid flu test. Is pneumonia, influenza, or asthma exacerbation most likely? Explain the evidence.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q13 ===
+=== PNSR Trace Log: batch_14_iter_1_q13 ===
+
+
+============================================================
+QUESTION: Explain how hypertension damages the kidney over time and how kidney disease can worsen hypertension.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q9 ===
+=== PNSR Trace Log: batch_14_iter_1_q9 ===
+
+
+============================================================
+QUESTION: If the disease prevalence rose from 1% to 30% while sensitivity and specificity stayed the same, would a positive test become more convincing?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q11 ===
+=== PNSR Trace Log: batch_14_iter_1_q11 ===
+
+
+============================================================
+QUESTION: Create a diagnostic plan for chest pain when initial ECG and troponins are negative but symptoms persist.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q4 ===
+=== PNSR Trace Log: batch_14_iter_1_q4 ===
+
+
+============================================================
+QUESTION: Does water always boil at 100 degrees Celsius? Explain the exception involving pressure.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q3 ===
+=== PNSR Trace Log: batch_14_iter_2_q3 ===
+
+
+============================================================
+QUESTION: A patient reports severe penicillin allergy, but later tolerated amoxicillin twice. How should this evidence change the allergy assessment?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q0 ===
+=== PNSR Trace Log: batch_14_iter_1_q0 ===
+
+
+============================================================
+QUESTION: A patient has chest pain after eating, a normal ECG, negative troponins, and burning discomfort when lying down. Is GERD or myocardial infarction more likely? Explain.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q6 ===
+=== PNSR Trace Log: batch_14_iter_1_q6 ===
+
+
+============================================================
+QUESTION: Compare NSAIDs, acetaminophen, and opioids for chronic pain in a patient with CKD and prior GI bleeding. Rank them by appropriateness.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q0 ===
+=== PNSR Trace Log: batch_14_iter_2_q0 ===
+
+
+============================================================
+QUESTION: A patient has chest pain after eating, a normal ECG, negative troponins, and burning discomfort when lying down. Is GERD or myocardial infarction more likely? Explain.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q1 ===
+=== PNSR Trace Log: batch_14_iter_1_q1 ===
+
+
+============================================================
+QUESTION: A patient has fever, cough, low oxygen, and a negative rapid flu test. Is pneumonia, influenza, or asthma exacerbation most likely? Explain the evidence.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q7 ===
+=== PNSR Trace Log: batch_14_iter_1_q7 ===
+
+
+============================================================
+QUESTION: A patient with diabetes wants weight loss and kidney protection. Compare metformin, SGLT2 inhibitors, GLP-1 agonists, and insulin.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q5 ===
+=== PNSR Trace Log: batch_14_iter_1_q5 ===
+
+
+============================================================
+QUESTION: Are antibiotics useful for sore throat? Explain when they are and are not appropriate.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q4 ===
+=== PNSR Trace Log: batch_14_iter_2_q4 ===
+
+
+============================================================
+QUESTION: Does water always boil at 100 degrees Celsius? Explain the exception involving pressure.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q5 ===
+=== PNSR Trace Log: batch_14_iter_2_q5 ===
+
+
+============================================================
+QUESTION: Are antibiotics useful for sore throat? Explain when they are and are not appropriate.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_1_q3 ===
+=== PNSR Trace Log: batch_14_iter_1_q3 ===
+
+
+============================================================
+QUESTION: A patient reports severe penicillin allergy, but later tolerated amoxicillin twice. How should this evidence change the allergy assessment?
+Budget: 40
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/40 terminal=False leaf=False value=100.000 wm_len=1
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q9 ===
+=== PNSR Trace Log: batch_14_iter_2_q9 ===
+
+
+============================================================
+QUESTION: If the disease prevalence rose from 1% to 30% while sensitivity and specificity stayed the same, would a positive test become more convincing?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q14 ===
+=== PNSR Trace Log: batch_14_iter_2_q14 ===
+
+
+============================================================
+QUESTION: A city wants to reduce traffic congestion, pollution, and commuting cost. Compare public transit expansion, congestion pricing, and bike infrastructure.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q8 ===
+=== PNSR Trace Log: batch_14_iter_2_q8 ===
+
+
+============================================================
+QUESTION: If the clinical trial had reduced heart attacks from 10% to 9.8% instead of 10% to 7%, how would the absolute risk reduction and NNT change?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q6 ===
+=== PNSR Trace Log: batch_14_iter_2_q6 ===
+
+
+============================================================
+QUESTION: Compare NSAIDs, acetaminophen, and opioids for chronic pain in a patient with CKD and prior GI bleeding. Rank them by appropriateness.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q7 ===
+=== PNSR Trace Log: batch_14_iter_2_q7 ===
+
+
+============================================================
+QUESTION: A patient with diabetes wants weight loss and kidney protection. Compare metformin, SGLT2 inhibitors, GLP-1 agonists, and insulin.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q0 ===
+=== PNSR Trace Log: batch_14_iter_3_q0 ===
+
+
+============================================================
+QUESTION: A patient has chest pain after eating, a normal ECG, negative troponins, and burning discomfort when lying down. Is GERD or myocardial infarction more likely? Explain.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q13 ===
+=== PNSR Trace Log: batch_14_iter_2_q13 ===
+
+
+============================================================
+QUESTION: Explain how hypertension damages the kidney over time and how kidney disease can worsen hypertension.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q10 ===
+=== PNSR Trace Log: batch_14_iter_2_q10 ===
+
+
+============================================================
+QUESTION: Create a prioritized management plan for a patient with diabetes, hypertension, CKD, obesity, and ACE-inhibitor allergy.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q12 ===
+=== PNSR Trace Log: batch_14_iter_2_q12 ===
+
+
+============================================================
+QUESTION: Explain how obesity can cause insulin resistance, then type 2 diabetes, then cardiovascular disease.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q5 ===
+=== PNSR Trace Log: batch_14_iter_3_q5 ===
+
+
+============================================================
+QUESTION: Are antibiotics useful for sore throat? Explain when they are and are not appropriate.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q1 ===
+=== PNSR Trace Log: batch_14_iter_3_q1 ===
+
+
+============================================================
+QUESTION: A patient has fever, cough, low oxygen, and a negative rapid flu test. Is pneumonia, influenza, or asthma exacerbation most likely? Explain the evidence.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q11 ===
+=== PNSR Trace Log: batch_14_iter_2_q11 ===
+
+
+============================================================
+QUESTION: Create a diagnostic plan for chest pain when initial ECG and troponins are negative but symptoms persist.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q2 ===
+=== PNSR Trace Log: batch_14_iter_3_q2 ===
+
+
+============================================================
+QUESTION: A small study finds a supplement improves memory, but three larger randomized trials find no benefit. Should we believe the supplement works?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q4 ===
+=== PNSR Trace Log: batch_14_iter_3_q4 ===
+
+
+============================================================
+QUESTION: Does water always boil at 100 degrees Celsius? Explain the exception involving pressure.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_2_q15 ===
+=== PNSR Trace Log: batch_14_iter_2_q15 ===
+
+
+============================================================
+QUESTION: A school wants to improve student learning without increasing homework. Propose and justify a plan.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q6 ===
+=== PNSR Trace Log: batch_14_iter_3_q6 ===
+
+
+============================================================
+QUESTION: Compare NSAIDs, acetaminophen, and opioids for chronic pain in a patient with CKD and prior GI bleeding. Rank them by appropriateness.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q3 ===
+=== PNSR Trace Log: batch_14_iter_3_q3 ===
+
+
+============================================================
+QUESTION: A patient reports severe penicillin allergy, but later tolerated amoxicillin twice. How should this evidence change the allergy assessment?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q7 ===
+=== PNSR Trace Log: batch_14_iter_3_q7 ===
+
+
+============================================================
+QUESTION: A patient with diabetes wants weight loss and kidney protection. Compare metformin, SGLT2 inhibitors, GLP-1 agonists, and insulin.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q13 ===
+=== PNSR Trace Log: batch_14_iter_3_q13 ===
+
+
+============================================================
+QUESTION: Explain how hypertension damages the kidney over time and how kidney disease can worsen hypertension.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q10 ===
+=== PNSR Trace Log: batch_14_iter_3_q10 ===
+
+
+============================================================
+QUESTION: Create a prioritized management plan for a patient with diabetes, hypertension, CKD, obesity, and ACE-inhibitor allergy.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q14 ===
+=== PNSR Trace Log: batch_14_iter_3_q14 ===
+
+
+============================================================
+QUESTION: A city wants to reduce traffic congestion, pollution, and commuting cost. Compare public transit expansion, congestion pricing, and bike infrastructure.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q9 ===
+=== PNSR Trace Log: batch_14_iter_3_q9 ===
+
+
+============================================================
+QUESTION: If the disease prevalence rose from 1% to 30% while sensitivity and specificity stayed the same, would a positive test become more convincing?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q12 ===
+=== PNSR Trace Log: batch_14_iter_3_q12 ===
+
+
+============================================================
+QUESTION: Explain how obesity can cause insulin resistance, then type 2 diabetes, then cardiovascular disease.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q11 ===
+=== PNSR Trace Log: batch_14_iter_3_q11 ===
+
+
+============================================================
+QUESTION: Create a diagnostic plan for chest pain when initial ECG and troponins are negative but symptoms persist.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q8 ===
+=== PNSR Trace Log: batch_14_iter_3_q8 ===
+
+
+============================================================
+QUESTION: If the clinical trial had reduced heart attacks from 10% to 9.8% instead of 10% to 7%, how would the absolute risk reduction and NNT change?
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+=== batch_14_iter_3_q15 ===
+=== PNSR Trace Log: batch_14_iter_3_q15 ===
+
+
+============================================================
+QUESTION: A school wants to improve student learning without increasing homework. Propose and justify a plan.
+Budget: 40
+============================================================
+Traceback (most recent call last):
+  File "/notebooks/probability/run_rl.py", line 75, in <module>
+    main()
+  File "/notebooks/probability/run_rl.py", line 57, in main
+    result = engine.run(args.question, trace_logger=logger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/inference.py", line 151, in run
+    result: MCTSResult = mcts.run()
+                         ^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 212, in run
+    self._run_search(resume_from=resume_from)
+  File "/notebooks/probability/search/mcts.py", line 270, in _run_search
+    value = self._expand_and_evaluate(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/search/mcts.py", line 311, in _expand_and_evaluate
+    candidates = self.policy.propose(state, self.k, remaining_budget=remaining)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 59, in propose
+    line = self._call(state)
+           ^^^^^^^^^^^^^^^^^
+  File "/notebooks/probability/policy/model.py", line 88, in _call
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/chat/completions/completions.py", line 1251, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}

@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_1_q0 ===
+
+
+============================================================
+QUESTION: A patient has chest pain after eating, a normal ECG, negative troponins, and burning discomfort when lying down. Is GERD or myocardial infarction more likely? Explain.
+Budget: 40
+============================================================

@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_2_q5 ===
+
+
+============================================================
+QUESTION: Are antibiotics useful for sore throat? Explain when they are and are not appropriate.
+Budget: 40
+============================================================

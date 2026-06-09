@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_3_q11 ===
+
+
+============================================================
+QUESTION: Create a diagnostic plan for chest pain when initial ECG and troponins are negative but symptoms persist.
+Budget: 40
+============================================================

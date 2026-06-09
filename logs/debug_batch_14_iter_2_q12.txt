@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_2_q12 ===
+
+
+============================================================
+QUESTION: Explain how obesity can cause insulin resistance, then type 2 diabetes, then cardiovascular disease.
+Budget: 40
+============================================================

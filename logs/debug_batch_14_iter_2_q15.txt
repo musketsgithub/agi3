@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_2_q15 ===
+
+
+============================================================
+QUESTION: A school wants to improve student learning without increasing homework. Propose and justify a plan.
+Budget: 40
+============================================================

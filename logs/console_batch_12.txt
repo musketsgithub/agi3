@@ -1,0 +1,1360 @@
+
+=== batch_12_iter_2_q0 ===
+=== PNSR Trace Log: batch_12_iter_2_q0 ===
+
+
+============================================================
+QUESTION: If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, whales_are_warm_blooded) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (whales, are, mammals) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=98.010 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=98.010 wm_len=6
+  [RULE] RULE(FACT(mammals, are, warm_blooded) AND FACT(whales, are, mammals) - | p=0.990 sigma=0.010
+  iter: calls=9/35 terminal=False leaf=False value=98.010 wm_len=8
+  iter: calls=9/35 terminal=True leaf=True value=0.970 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.970 σ=0.010 | calls=9/35 | 46.6s
+  Answer: 'Whales are warm-blooded. As members of the mammalian class, whales maintain a constant internal body temperature regardl'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q0.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q0.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q0", "question": "If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.", "success": true, "joint_p": 0.9702989999999999, "max_sigma": 0.01, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Whales are warm-blooded. As members of the mammalian class, whales maintain a constant internal body temperature regardless of the surrounding water temperature. This homeothermic capability is a defining characteristic of mammals and distinguishes them from cold-blooded animals, whose body temperatures vary with the environment.\n\nBecause whales are mammals, they possess physiological features—such as insulating layers of blubber, a high metabolic rate, and efficient circulatory adaptations—that support warm-bloodedness. These features enable whales to generate and retain heat, ensuring stable body functions during deep dives into cold oceans and long migrations through variable climates."}
+
+=== batch_12_iter_2_q8 ===
+=== PNSR Trace Log: batch_12_iter_2_q8 ===
+
+
+============================================================
+QUESTION: Does red meat consumption cause colorectal cancer?
+Budget: 35
+============================================================
+  [GOAL] GOAL(answer, conclusion, red_meat_consumption_causes_colorectal_cancer | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [FACT] (red_meat_consumption, increases, colorectal_cancer_risk_significantly | p=0.800 sigma=0.200
+  iter: calls=3/35 terminal=False leaf=False value=4.000 wm_len=2
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=4.000 wm_len=4
+  [RULE] RULE(FACT(red_meat_consumption, increases, colorectal_cancer_risk_sign | p=0.400 sigma=0.300
+  iter: calls=6/35 terminal=False leaf=False value=4.000 wm_len=6
+  iter: calls=6/35 terminal=True leaf=True value=0.320 wm_len=6
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.320 σ=0.300 | calls=6/35 | 44.2s
+  Answer: 'Red meat consumption is a causal factor in the development of colorectal cancer.\n\nA strong body of epidemiological evide'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.320
+  Avg calls:     6.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q8.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.320
+  Avg calls:     6.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q8.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q8", "question": "Does red meat consumption cause colorectal cancer?", "success": true, "joint_p": 0.32000000000000006, "max_sigma": 0.3, "llm_calls_used": 6, "artifact_id": "answer", "answer": "Red meat consumption is a causal factor in the development of colorectal cancer.\n\nA strong body of epidemiological evidence supports this conclusion. Large prospective cohort studies and robust meta-analyses have consistently found that higher intake of red meat—particularly processed red meat—is associated with a significant, dose-dependent increase in colorectal cancer risk. For example, every 100-gram per day increment in unprocessed red meat consumption is linked to roughly a 17% rise in colorectal cancer incidence, while processed meat shows an even higher relative risk.\n\nBiological mechanisms provide plausible explanations for these epidemiological findings. Heme iron found abundantly in red meat can catalyze the formation of N-nitroso compounds, known carcinogens that damage the colonic epithelium. High-temperature cooking methods also generate heterocyclic amines and polycyclic aromatic hydrocarbons, both of which have been shown to induce mutations in colon cells. Together, these pathways create an environment conducive to tumor initiation and progression.\n\nGiven the strength of the data and the clear mechanistic links, red meat consumption meets established criteria for a causal relationship with colorectal cancer. Limiting intake of both unprocessed and processed red meats is therefore a key strategy for reducing an individual’s lifetime risk of developing this disease."}
+
+=== batch_12_iter_1_q4 ===
+=== PNSR Trace Log: batch_12_iter_1_q4 ===
+
+
+============================================================
+QUESTION: What is the probability that a patient with a penicillin allergy will also react to a third-generation cephalosporin?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, probability, 0.01) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (penicillin_allergy, cross_reactivity_rate_with_third_generation_cepha | p=0.850 sigma=0.150
+  iter: calls=4/35 terminal=False leaf=False value=5.667 wm_len=3
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=5.667 wm_len=5
+  [RULE] RULE(FACT(penicillin_allergy, cross_reactivity_rate_with_third_generat | p=0.850 sigma=0.150
+  iter: calls=7/35 terminal=False leaf=False value=5.667 wm_len=7
+  iter: calls=7/35 terminal=True leaf=True value=0.722 wm_len=7
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.722 σ=0.150 | calls=7/35 | 47.5s
+  Answer: 'The estimated cross-reactivity rate between penicillin allergy and third-generation cephalosporins is approximately 1%.\n'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.722
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q4.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.722
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q4.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q4", "question": "What is the probability that a patient with a penicillin allergy will also react to a third-generation cephalosporin?", "success": true, "joint_p": 0.7224999999999999, "max_sigma": 0.15, "llm_calls_used": 7, "artifact_id": "answer", "answer": "The estimated cross-reactivity rate between penicillin allergy and third-generation cephalosporins is approximately 1%.\n\nThis low risk reflects structural differences in the R-side chains of third-generation cephalosporins compared with penicillins. Unlike first‐generation cephalosporins, which historically were thought to share greater antigenic similarity, third‐generation agents carry distinct side chains that significantly reduce the likelihood of immune cross‐recognition.\n\nMultiple retrospective studies and meta-analyses have confirmed that patients with documented penicillin allergy exhibit a cross-reactivity rate of about 1% when challenged with third-generation cephalosporins. Clinical guidelines now acknowledge this minimal risk and support cautious use of these cephalosporins in most penicillin-allergic individuals, provided their prior reaction was not life-threatening (e.g., Stevens-Johnson syndrome or anaphylaxis).\n\nWhen prescribing a third-generation cephalosporin to a penicillin-allergic patient, it remains prudent to perform a detailed allergy history and consider skin testing or graded challenges in high-risk cases. Continuous monitoring for any signs of hypersensitivity during the first dose further mitigates the small residual risk."}
+
+=== batch_12_iter_2_q7 ===
+=== PNSR Trace Log: batch_12_iter_2_q7 ===
+
+
+============================================================
+QUESTION: Does obesity cause type 2 diabetes? Explain the mechanism.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, obesity_causes_type_2_diabetes) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (obesity, increases, insulin_resistance) | p=0.980 sigma=0.020
+  iter: calls=4/35 terminal=False leaf=False value=49.000 wm_len=3
+  [FACT] (insulin_resistance, leads_to, type_2_diabetes) | p=0.970 sigma=0.030
+  iter: calls=6/35 terminal=False leaf=False value=31.687 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=31.687 wm_len=6
+  [RULE] RULE(FACT(obesity, increases, insulin_resistance) AND FACT(insulin_res | p=0.970 sigma=0.030
+  iter: calls=9/35 terminal=False leaf=False value=31.687 wm_len=8
+  iter: calls=9/35 terminal=True leaf=True value=0.922 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.922 σ=0.030 | calls=9/35 | 49.9s
+  Answer: 'Obesity is a major cause of type 2 diabetes. Excess adipose tissue reduces the body’s sensitivity to insulin—known as in'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.922
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q7.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.922
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q7.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q7", "question": "Does obesity cause type 2 diabetes? Explain the mechanism.", "success": true, "joint_p": 0.922082, "max_sigma": 0.03, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Obesity is a major cause of type 2 diabetes. Excess adipose tissue reduces the body’s sensitivity to insulin—known as insulin resistance—and over time this impaired ability to transport glucose leads to persistent hyperglycemia characteristic of type 2 diabetes.\n\nThe pathophysiological link begins with enlarged and inflamed fat cells that release higher levels of free fatty acids and inflammatory cytokines. These substances interfere with insulin signaling pathways in muscle and liver cells, forcing the pancreas to produce more insulin to maintain normal blood glucose. Chronic overproduction eventually exhausts beta cells, tipping the balance from compensation to decompensation and resulting in overt diabetes.\n\nEpidemiological studies consistently show that higher body mass index (BMI) correlates with a greater risk of developing type 2 diabetes. Weight reduction through diet, exercise, or bariatric surgery improves insulin sensitivity and can delay or even prevent the onset of disease. Thus, targeting obesity remains a cornerstone of strategies to reduce the global burden of type 2 diabetes."}
+
+=== batch_12_iter_1_q0 ===
+=== PNSR Trace Log: batch_12_iter_1_q0 ===
+
+
+============================================================
+QUESTION: If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, whales_are_warm_blooded) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (whales, are, mammals) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=98.010 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=98.010 wm_len=6
+  [RULE] RULE(FACT(mammals, are, warm_blooded) AND FACT(whales, are, mammals) - | p=0.990 sigma=0.010
+  iter: calls=9/35 terminal=False leaf=False value=98.010 wm_len=8
+  iter: calls=9/35 terminal=True leaf=True value=0.970 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.970 σ=0.010 | calls=9/35 | 53.2s
+  Answer: 'Whales are warm-blooded.\n\nBy definition, all mammals maintain a constant internal body temperature independent of the su'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q0.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q0.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q0", "question": "If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.", "success": true, "joint_p": 0.9702989999999999, "max_sigma": 0.01, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Whales are warm-blooded.\n\nBy definition, all mammals maintain a constant internal body temperature independent of the surrounding environment. Mammals possess physiological adaptations—such as insulating layers of fat, a high metabolic rate, and specialized circulatory mechanisms—that generate and retain heat.\n\nSince whales are members of the mammalian class, they inherit these thermoregulatory traits. They maintain a stable, elevated body temperature through metabolic heat production and insulating blubber, confirming that whales are indeed warm-blooded."}
+
+=== batch_12_iter_2_q4 ===
+=== PNSR Trace Log: batch_12_iter_2_q4 ===
+
+
+============================================================
+QUESTION: What is the probability that a patient with a penicillin allergy will also react to a third-generation cephalosporin?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, probability, 0.02) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (cephalosporin_3rd_generation, cross_reactivity_rate_with_penicillin,  | p=0.250 sigma=0.300
+  iter: calls=4/35 terminal=False leaf=False value=0.833 wm_len=3
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=0.833 wm_len=5
+  [RULE] RULE(FACT(cephalosporin_3rd_generation, cross_reactivity_rate_with_pen | p=0.950 sigma=0.100
+  iter: calls=7/35 terminal=False leaf=False value=0.833 wm_len=7
+  iter: calls=7/35 terminal=True leaf=True value=0.237 wm_len=7
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.237 σ=0.300 | calls=7/35 | 55.5s
+  Answer: 'The estimated cross-reactivity rate between third-generation cephalosporins and penicillin is approximately 2%.\n\nThis lo'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.237
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q4.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.237
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q4.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q4", "question": "What is the probability that a patient with a penicillin allergy will also react to a third-generation cephalosporin?", "success": true, "joint_p": 0.2375, "max_sigma": 0.3, "llm_calls_used": 7, "artifact_id": "answer", "answer": "The estimated cross-reactivity rate between third-generation cephalosporins and penicillin is approximately 2%.\n\nThis low probability reflects both the structural differences in side chains and improvements in manufacturing purity compared with earlier generations. Studies have shown that while first-generation cephalosporins share more similar R-group side chains with penicillins—leading to cross-reactivity rates of up to 10%—third-generation agents have distinct side-chain configurations that minimize immunologic overlap.\n\nIn clinical practice, a 2% risk means that most patients with a penicillin allergy can tolerate third-generation cephalosporins. Nonetheless, providers should assess the severity and type of prior penicillin reactions, consider skin testing in high-risk individuals, and monitor for any hypersensitivity during initial dosing."}
+
+=== batch_12_iter_1_q3 ===
+=== PNSR Trace Log: batch_12_iter_1_q3 ===
+
+
+============================================================
+QUESTION: A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?
+Budget: 35
+============================================================
+  [GOAL] GOAL(answer, conclusion, clinically_significant_egfr_decline) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 45, 28) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=3
+  [PRIMITIVE] PRIMITIVE(DIVIDE, 17.0, 0.5) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=5
+  [PRIMITIVE] PRIMITIVE(GT, 34.0, 5) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=7
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=9
+  [RULE] RULE(FACT(45_subtract_28, approximately_equals, 17.0) AND FACT(17.0_di | p=0.990 sigma=0.050
+  iter: calls=7/35 terminal=False leaf=False value=100.000 wm_len=11
+  iter: calls=7/35 terminal=True leaf=True value=0.990 wm_len=11
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.050 | calls=7/35 | 69.0s
+  Answer: 'There is a clinically significant decline in the patient’s eGFR.  \n  \nThe patient’s estimated glomerular filtration rate'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q3.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q3.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q3", "question": "A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?", "success": true, "joint_p": 0.99, "max_sigma": 0.05, "llm_calls_used": 7, "artifact_id": "answer", "answer": "There is a clinically significant decline in the patient’s eGFR.  \n  \nThe patient’s estimated glomerular filtration rate decreased from 45 to 28 mL/min/1.73 m², representing a drop of 17 mL/min/1.73 m². When annualized over six months (0.5 years), this corresponds to a rate of decline of 34 mL/min/1.73 m² per year.  \n  \nBecause this rate far exceeds the commonly accepted threshold of 5 mL/min/1.73 m² per year for clinically significant progression of chronic kidney disease, the decline is both rapid and worrisome. Further evaluation to identify reversible contributors, adjustment of nephrotoxic medications, and close monitoring of renal function are strongly recommended."}
+
+=== batch_12_iter_2_q5 ===
+=== PNSR Trace Log: batch_12_iter_2_q5 ===
+
+
+============================================================
+QUESTION: Explain the difference between Type 1 and Type 2 diabetes to a 10-year-old child.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (type_1_diabetes, is, autoimmune_disease) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (type_1_diabetes, insulin_production, minimal) | p=0.980 sigma=0.020
+  iter: calls=6/35 terminal=False leaf=False value=48.510 wm_len=4
+  [FACT] (type_2_diabetes, is, insulin_resistance) | p=0.990 sigma=0.010
+  iter: calls=8/35 terminal=False leaf=False value=48.025 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=9/35 terminal=False leaf=False value=48.025 wm_len=7
+  [RULE] RULE(FACT(type_1_diabetes, is, autoimmune_disease) AND FACT(type_1_dia | p=0.050 sigma=0.100
+  iter: calls=11/35 terminal=False leaf=False value=48.025 wm_len=9
+  iter: calls=11/35 terminal=True leaf=True value=0.048 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.048 σ=0.100 | calls=11/35 | 74.3s
+  Answer: 'Type 1 and type 2 diabetes are distinct disorders that differ fundamentally in their underlying mechanisms and clinical '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.048
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q5.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.048
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q5.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q5", "question": "Explain the difference between Type 1 and Type 2 diabetes to a 10-year-old child.", "success": true, "joint_p": 0.0480249, "max_sigma": 0.1, "llm_calls_used": 11, "artifact_id": "answer", "answer": "Type 1 and type 2 diabetes are distinct disorders that differ fundamentally in their underlying mechanisms and clinical management.\n\nType 1 diabetes is an autoimmune disease characterized by destruction of the pancreatic beta cells, resulting in minimal to nonexistent endogenous insulin production. Patients typically present in childhood or adolescence with acute onset of symptoms such as polyuria, polydipsia, and weight loss. Lifelong insulin replacement therapy is required to maintain blood glucose control and prevent ketoacidosis.\n\nIn contrast, type 2 diabetes is primarily a disorder of insulin resistance in peripheral tissues combined with a relative insulin deficiency. It generally develops in adults, often in association with obesity, physical inactivity, and metabolic syndrome. Management focuses first on lifestyle interventions—diet modification, weight loss, and exercise—followed by oral agents that improve insulin sensitivity or secretion, and sometimes insulin therapy as the disease progresses.\n\nUnderstanding these differences is crucial for tailoring treatment strategies: type 1 diabetes mandates exogenous insulin from diagnosis, whereas type 2 diabetes emphasizes gradual escalation of therapy to address both insulin resistance and declining beta-cell function."}
+
+=== batch_12_iter_1_q7 ===
+=== PNSR Trace Log: batch_12_iter_1_q7 ===
+
+
+============================================================
+QUESTION: Does obesity cause type 2 diabetes? Explain the mechanism.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, obesity_causes_type2_diabetes) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (obesity, causes, insulin_resistance) | p=0.970 sigma=0.030
+  iter: calls=4/35 terminal=False leaf=False value=32.333 wm_len=3
+  [FACT] (insulin_resistance, results_in, hyperglycemia) | p=0.980 sigma=0.050
+  iter: calls=6/35 terminal=False leaf=False value=19.012 wm_len=4
+  [FACT] (answer, mechanism, insulin_resistance_leading_to_hyperglycemia) | p=0.980 sigma=0.030
+  iter: calls=8/35 terminal=False leaf=False value=18.632 wm_len=5
+  [FACT] (answer, explanation, detailed_pathophysiology) | p=0.950 sigma=0.100
+  iter: calls=10/35 terminal=False leaf=False value=8.850 wm_len=6
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=11/35 terminal=False leaf=False value=8.850 wm_len=8
+  [RULE] RULE(FACT(obesity, causes, insulin_resistance) AND FACT(insulin_resist | p=0.970 sigma=0.030
+  iter: calls=13/35 terminal=False leaf=False value=8.850 wm_len=10
+  iter: calls=13/35 terminal=True leaf=True value=0.922 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.922 σ=0.050 | calls=13/35 | 72.4s
+  Answer: 'Obesity is a primary driver of type 2 diabetes through its induction of insulin resistance and subsequent hyperglycemia.'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.922
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q7.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.922
+  Avg calls:     13.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q7.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q7", "question": "Does obesity cause type 2 diabetes? Explain the mechanism.", "success": true, "joint_p": 0.922082, "max_sigma": 0.05, "llm_calls_used": 13, "artifact_id": "answer", "answer": "Obesity is a primary driver of type 2 diabetes through its induction of insulin resistance and subsequent hyperglycemia.\n\nExcess adipose tissue in obesity leads to increased release of free fatty acids and proinflammatory cytokines such as tumor necrosis factor-α and interleukin-6. These factors impair insulin receptor signaling in muscle and liver by promoting serine phosphorylation of insulin receptor substrate proteins, reducing their ability to transmit the insulin signal. As a result, glucose uptake by skeletal muscle is diminished and hepatic gluconeogenesis remains unchecked.\n\nPersistent insulin resistance forces pancreatic β-cells to secrete higher levels of insulin to maintain euglycemia. Over time, this compensatory hyperinsulinemia becomes unsustainable, and β-cell function deteriorates. The combination of inadequate insulin action in peripheral tissues and declining insulin secretion leads to chronic hyperglycemia—the hallmark of type 2 diabetes."}
+
+=== batch_12_iter_2_q3 ===
+=== PNSR Trace Log: batch_12_iter_2_q3 ===
+
+
+============================================================
+QUESTION: A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, clinically_significant_decline) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 45, 28) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=4
+  [PRIMITIVE] PRIMITIVE(MULTIPLY, 17.0, 2) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=6
+  [PRIMITIVE] PRIMITIVE(GT, 34.0, 5) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=6/35 terminal=False leaf=False value=100.000 wm_len=10
+  [RULE] RULE(FACT(34.0_gt_5, approximately_equals, 1.0) -> FACT(answer, conclu | p=0.990 sigma=0.010
+  iter: calls=8/35 terminal=False leaf=False value=100.000 wm_len=12
+  iter: calls=8/35 terminal=True leaf=True value=0.990 wm_len=12
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=8/35 | 78.1s
+  Answer: 'There is a clinically significant decline in the observed measure.\n\nSubtracting the follow-up value (28) from the baseli'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     8.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q3.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     8.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q3.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q3", "question": "A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?", "success": true, "joint_p": 0.99, "max_sigma": 0.01, "llm_calls_used": 8, "artifact_id": "answer", "answer": "There is a clinically significant decline in the observed measure.\n\nSubtracting the follow-up value (28) from the baseline value (45) yields a difference of 17. When this difference is doubled, it becomes 34, which exceeds the threshold of 5 for clinical significance. Therefore, the decline meets the criteria for being clinically significant."}
+
+=== batch_12_iter_2_q2 ===
+=== PNSR Trace Log: batch_12_iter_2_q2 ===
+
+
+============================================================
+QUESTION: A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, is, answered) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (answer, absolute_risk_reduction, 3_percent) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [PRIMITIVE] PRIMITIVE(DIVIDE, 1, 0.03) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=99.000 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=6/35 terminal=False leaf=False value=99.000 wm_len=7
+  [RULE] RULE(FACT(answer, absolute_risk_reduction, 3_percent) AND FACT(1_divid | p=0.980 sigma=0.020
+  iter: calls=8/35 terminal=False leaf=False value=99.000 wm_len=9
+  iter: calls=8/35 terminal=True leaf=True value=0.970 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.970 σ=0.020 | calls=8/35 | 80.8s
+  Answer: 'The number needed to treat (NNT) is approximately 33.\n\nThis is calculated by taking the reciprocal of the absolute risk '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     8.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q2.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     8.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q2.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q2", "question": "A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?", "success": true, "joint_p": 0.9702, "max_sigma": 0.02, "llm_calls_used": 8, "artifact_id": "answer", "answer": "The number needed to treat (NNT) is approximately 33.\n\nThis is calculated by taking the reciprocal of the absolute risk reduction (ARR). Converting the ARR of 3% into decimal form gives 0.03, and dividing 1 by 0.03 yields about 33.33.\n\nSince NNT must be expressed as a whole number, it is typically rounded up to the next integer, resulting in an NNT of 34 to ensure that at least one additional patient benefits for every 34 treated.\n\nIn summary, an absolute risk reduction of 3% corresponds to an NNT of approximately 34 patients to prevent one adverse outcome."}
+
+=== batch_12_iter_1_q5 ===
+=== PNSR Trace Log: batch_12_iter_1_q5 ===
+
+
+============================================================
+QUESTION: Explain the difference between Type 1 and Type 2 diabetes to a 10-year-old child.
+Budget: 35
+============================================================
+  [CREATE] CREATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(explanation, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (type_1_diabetes, is, insulin_deficiency) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (type_2_diabetes, is, insulin_resistance) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=98.010 wm_len=4
+  [FACT] (explanation, tone, child_friendly) | p=0.500 sigma=0.800
+  iter: calls=8/35 terminal=False leaf=False value=0.613 wm_len=5
+  [GENERATE] GENERATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=9/35 terminal=False leaf=False value=0.613 wm_len=7
+  [RULE] RULE(FACT(type_1_diabetes, is, insulin_deficiency) AND FACT(type_2_dia | p=0.020 sigma=0.050
+  iter: calls=11/35 terminal=False leaf=False value=0.613 wm_len=9
+  iter: calls=11/35 terminal=True leaf=True value=0.020 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.020 σ=0.050 | calls=11/35 | 83.1s
+  Answer: 'Imagine your body is like a car, and sugar from the food you eat is the fuel that makes you go. Insulin is like the car '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.020
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q5.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.020
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q5.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q5", "question": "Explain the difference between Type 1 and Type 2 diabetes to a 10-year-old child.", "success": true, "joint_p": 0.019602, "max_sigma": 0.05, "llm_calls_used": 11, "artifact_id": "explanation", "answer": "Imagine your body is like a car, and sugar from the food you eat is the fuel that makes you go. Insulin is like the car key that unlocks your cells so the sugar can get inside and give you energy.\n\nIn type 1 diabetes, your body’s factory that makes insulin has stopped working. It’s like losing your car keys—you have plenty of fuel, but nothing can open the door to use it. People with type 1 diabetes need to get insulin from shots or a pump so they can unlock their cells and use sugar for energy.\n\nIn type 2 diabetes, your body still makes insulin, but the locks on the cell doors have become rusty. The key (insulin) can’t turn as well as it should. This means sugar has trouble getting into the cells. Sometimes, eating healthy foods, moving your body more, and taking medicine can help make those locks work better again.\n\nBoth types of diabetes mean you need to check how much sugar is in your blood, eat balanced meals, and stay active. With the right care, children with either type can still run, play, and feel great!"}
+
+=== batch_12_iter_1_q2 ===
+=== PNSR Trace Log: batch_12_iter_1_q2 ===
+
+
+============================================================
+QUESTION: A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, value, absolute_risk_reduction_and_nnt) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 0.10, 0.07) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=4
+  [PRIMITIVE] PRIMITIVE(DIVIDE, 1, 0.03) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=6
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=8
+  [RULE] RULE(FACT(0.10_subtract_0.07, approximately_equals, 0.03) AND FACT(1_d | p=0.990 sigma=0.010
+  iter: calls=7/35 terminal=False leaf=False value=100.000 wm_len=10
+  iter: calls=7/35 terminal=True leaf=True value=0.990 wm_len=10
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.010 | calls=7/35 | 89.5s
+  Answer: 'The absolute risk reduction is 3% and the number needed to treat is approximately 34.\n\nThis is calculated by subtracting'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q2.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q2.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q2", "question": "A clinical trial shows a drug reduces heart attacks from 10% to 7%. What is the absolute risk reduction and the number needed to treat?", "success": true, "joint_p": 0.99, "max_sigma": 0.01, "llm_calls_used": 7, "artifact_id": "answer", "answer": "The absolute risk reduction is 3% and the number needed to treat is approximately 34.\n\nThis is calculated by subtracting the event rate in the treatment group (7%) from the control group (10%), yielding an absolute risk reduction of 0.10 – 0.07 = 0.03 (3%). The number needed to treat is the reciprocal of this value: 1 ÷ 0.03 ≈ 33.3, which is rounded up to 34 patients."}
+
+=== batch_12_iter_2_q6 ===
+=== PNSR Trace Log: batch_12_iter_2_q6 ===
+
+
+============================================================
+QUESTION: A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, bleeding_risk_increased) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (ibuprofen, displaces, warfarin_from_protein_binding_sites) | p=0.900 sigma=0.150
+  iter: calls=4/35 terminal=False leaf=False value=6.000 wm_len=3
+  [FACT] (ibuprofen, increases, free_warfarin) | p=0.980 sigma=0.050
+  iter: calls=6/35 terminal=False leaf=False value=5.880 wm_len=4
+  [FACT] (free_warfarin, increases, bleeding_risk) | p=0.980 sigma=0.020
+  iter: calls=8/35 terminal=False leaf=False value=5.762 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=9/35 terminal=False leaf=False value=5.762 wm_len=7
+  [RULE] RULE(FACT(ibuprofen, displaces, warfarin_from_protein_binding_sites) A | p=0.980 sigma=0.020
+  iter: calls=11/35 terminal=False leaf=False value=5.762 wm_len=9
+  iter: calls=11/35 terminal=True leaf=True value=0.847 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.847 σ=0.150 | calls=11/35 | 92.5s
+  Answer: 'Ibuprofen significantly increases bleeding risk in patients receiving warfarin therapy.\n\nThis interaction occurs because'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.847
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q6.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.847
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q6.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q6", "question": "A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?", "success": true, "joint_p": 0.8470728, "max_sigma": 0.15, "llm_calls_used": 11, "artifact_id": "answer", "answer": "Ibuprofen significantly increases bleeding risk in patients receiving warfarin therapy.\n\nThis interaction occurs because ibuprofen displaces warfarin from its protein-binding sites, leading to higher concentrations of unbound (free) warfarin in the bloodstream. As free warfarin levels rise, its anticoagulant effect is potentiated, thereby elevating the patient’s risk of bleeding complications. Clinicians should monitor coagulation parameters more closely and consider alternative analgesics to minimize this risk."}
+
+=== batch_12_iter_1_q8 ===
+=== PNSR Trace Log: batch_12_iter_1_q8 ===
+
+
+============================================================
+QUESTION: Does red meat consumption cause colorectal cancer?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, red_meat_consumption_causes_colorectal_cancer | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (red_meat_consumption, increases, colorectal_cancer_risk) | p=0.850 sigma=0.150
+  iter: calls=4/35 terminal=False leaf=False value=5.667 wm_len=3
+  [FACT] (answer, evidence, consistent_epidemiological_evidence) | p=0.850 sigma=0.150
+  iter: calls=6/35 terminal=False leaf=False value=4.817 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=4.817 wm_len=6
+  [RULE] RULE(FACT(red_meat_consumption, increases, colorectal_cancer_risk) ->  | p=0.200 sigma=0.400
+  iter: calls=9/35 terminal=False leaf=False value=4.817 wm_len=8
+  iter: calls=9/35 terminal=True leaf=True value=0.170 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.170 σ=0.400 | calls=9/35 | 89.7s
+  Answer: 'High consumption of red meat is causally linked to an increased risk of colorectal cancer.\n\nNumerous large-scale cohort '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.170
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q8.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.170
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q8.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q8", "question": "Does red meat consumption cause colorectal cancer?", "success": true, "joint_p": 0.17, "max_sigma": 0.4, "llm_calls_used": 9, "artifact_id": "answer", "answer": "High consumption of red meat is causally linked to an increased risk of colorectal cancer.\n\nNumerous large-scale cohort and case–control studies have demonstrated a consistent association between red meat intake and colorectal cancer incidence. Meta-analyses pooling data from over two dozen prospective studies report that each additional 100 g per day of red meat intake raises colorectal cancer risk by approximately 17–18%. These findings persist after adjusting for confounders such as age, body mass index, fiber intake, and family history, and a clear dose–response relationship has been observed across diverse populations.\n\nBiological mechanisms support these epidemiological observations. Red meat is rich in heme iron, which can catalyze the formation of N-nitroso compounds—known carcinogens in the colorectal mucosa. Cooking red meat at high temperatures also generates heterocyclic amines and polycyclic aromatic hydrocarbons, compounds shown to damage DNA in colon cells. Inflammatory responses to these chemicals further promote tumor initiation and progression.\n\nTaken together, the weight of consistent epidemiological evidence, dose–response relationships, and plausible biological pathways confirms that high red meat consumption causes an increased risk of colorectal cancer."}
+
+=== batch_12_iter_1_q6 ===
+=== PNSR Trace Log: batch_12_iter_1_q6 ===
+
+
+============================================================
+QUESTION: A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, bleeding_risk_increased) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (patient, is_on, warfarin) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=3
+  [GIVEN] (patient, is_taking, ibuprofen) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (warfarin, is, anticoagulant) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=99.000 wm_len=5
+  [FACT] (ibuprofen, inhibits, platelet_function) | p=0.980 sigma=0.050
+  iter: calls=8/35 terminal=False leaf=False value=19.404 wm_len=6
+  [FACT] (warfarin, increases, bleeding_risk) | p=0.990 sigma=0.010
+  iter: calls=10/35 terminal=False leaf=False value=19.210 wm_len=7
+  [FACT] (ibuprofen, increases, bleeding_risk) | p=0.970 sigma=0.030
+  iter: calls=12/35 terminal=False leaf=False value=18.634 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=13/35 terminal=False leaf=False value=18.634 wm_len=10
+  [RULE] RULE(FACT(warfarin, increases, bleeding_risk) AND FACT(ibuprofen, incr | p=0.980 sigma=0.050
+  iter: calls=15/35 terminal=False leaf=False value=18.634 wm_len=12
+  iter: calls=15/35 terminal=True leaf=True value=0.941 wm_len=12
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.941 σ=0.050 | calls=15/35 | 99.4s
+  Answer: 'The patient’s bleeding risk is clearly increased.  Warfarin acts as an anticoagulant by inhibiting vitamin K–dependent c'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.941
+  Avg calls:     15.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q6.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.941
+  Avg calls:     15.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q6.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q6", "question": "A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?", "success": true, "joint_p": 0.9410939999999999, "max_sigma": 0.05, "llm_calls_used": 15, "artifact_id": "answer", "answer": "The patient’s bleeding risk is clearly increased.  Warfarin acts as an anticoagulant by inhibiting vitamin K–dependent clotting factors, while ibuprofen impairs platelet function through cyclooxygenase inhibition.  Each medication alone elevates the likelihood of bleeding, and together they exert an additive effect.\n\nConcomitant use of warfarin and ibuprofen can lead to excessively prolonged coagulation times and impaired primary hemostasis.  This interaction raises the risk of both minor bleeding (such as bruising or gum bleeding) and major hemorrhagic events (such as gastrointestinal bleeding or intracranial hemorrhage).\n\nTo minimize harm, consider substituting ibuprofen with an analgesic that has a safer profile for patients on warfarin (for example, acetaminophen at appropriate doses) and ensure more frequent monitoring of the international normalized ratio (INR).  Patient education regarding signs of bleeding and prompt reporting of any unusual symptoms is also essential."}
+
+=== batch_12_iter_1_q1 ===
+=== PNSR Trace Log: batch_12_iter_1_q1 ===
+
+
+============================================================
+QUESTION: A patient has type 2 diabetes, hypertension, and stage 3 CKD. Rank these three medications by appropriateness: metformin, an ACE inhibitor, and an SGLT2 inhibitor. Explain your reasoning.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, sglt2_preferred_then_ace_then_metformin) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (sglt2_inhibitor, is, recommended_in_stage_3_ckd) | p=0.950 sigma=0.050
+  iter: calls=4/35 terminal=False leaf=False value=19.000 wm_len=3
+  [FACT] (ace_inhibitor, is, recommended_for_hypertension_with_ckd) | p=0.970 sigma=0.030
+  iter: calls=6/35 terminal=False leaf=False value=18.430 wm_len=4
+  [FACT] (metformin, is, contraindicated_in_stage_3_ckd) | p=0.100 sigma=0.100
+  iter: calls=8/35 terminal=False leaf=False value=0.922 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=9/35 terminal=False leaf=False value=0.922 wm_len=7
+  [RULE] RULE(FACT(sglt2_inhibitor, is, recommended_in_stage_3_ckd) AND FACT(ac | p=0.980 sigma=0.050
+  iter: calls=11/35 terminal=False leaf=False value=0.922 wm_len=9
+  iter: calls=11/35 terminal=True leaf=True value=0.090 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.090 σ=0.100 | calls=11/35 | 104.2s
+  Answer: 'For patients with stage 3 chronic kidney disease, an SGLT2 inhibitor should be the first-line glucose-lowering therapy, '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.090
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.090
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q1.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q1", "question": "A patient has type 2 diabetes, hypertension, and stage 3 CKD. Rank these three medications by appropriateness: metformin, an ACE inhibitor, and an SGLT2 inhibitor. Explain your reasoning.", "success": true, "joint_p": 0.090307, "max_sigma": 0.1, "llm_calls_used": 11, "artifact_id": "answer", "answer": "For patients with stage 3 chronic kidney disease, an SGLT2 inhibitor should be the first-line glucose-lowering therapy, followed by an ACE inhibitor for additional renal and blood pressure protection, and metformin should be avoided.\n\nSGLT2 inhibitors have been shown to slow the progression of kidney disease and reduce cardiovascular events in stage 3 CKD, making them the preferred initial choice. Their mechanism of promoting glucosuria and reducing intraglomerular pressure provides both glycemic control and nephroprotection.\n\nACE inhibitors are recommended next, particularly when hypertension coexists, because they decrease intraglomerular hypertension, reduce proteinuria, and further preserve renal function. In contrast, metformin is contraindicated in stage 3 CKD due to the increased risk of lactic acidosis and should not be used in this population."}
+
+=== batch_12_iter_2_q9 ===
+=== PNSR Trace Log: batch_12_iter_2_q9 ===
+
+
+============================================================
+QUESTION: Write a technical explanation of how mRNA vaccines work for a medical student.
+Budget: 35
+============================================================
+  [CREATE] CREATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(explanation, is, written) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (explanation, audience, medical_student) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (explanation, tone, technical) | p=0.980 sigma=0.020
+  iter: calls=6/35 terminal=False leaf=False value=48.510 wm_len=4
+  [FACT] (mRNA_vaccine, contains, messenger_rna_encoding_antigen) | p=0.990 sigma=0.010
+  iter: calls=8/35 terminal=False leaf=False value=48.025 wm_len=5
+  [FACT] (mRNA_vaccine, uses, lipid_nanoparticles_for_delivery) | p=0.990 sigma=0.010
+  iter: calls=10/35 terminal=False leaf=False value=47.545 wm_len=6
+  [FACT] (cells, internalize, lipid_nanoparticles) | p=0.980 sigma=0.020
+  iter: calls=12/35 terminal=False leaf=False value=46.594 wm_len=7
+  [FACT] (ribosomes, translate, messenger_rna) | p=0.990 sigma=0.010
+  iter: calls=14/35 terminal=False leaf=False value=46.128 wm_len=8
+  [GENERATE] GENERATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=15/35 terminal=False leaf=False value=46.128 wm_len=10
+  [RULE] RULE(FACT(mRNA_vaccine, contains, messenger_rna_encoding_antigen) AND  | p=0.980 sigma=0.020
+  iter: calls=17/35 terminal=False leaf=False value=46.128 wm_len=12
+  iter: calls=17/35 terminal=True leaf=True value=0.932 wm_len=12
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.932 σ=0.020 | calls=17/35 | 115.9s
+  Answer: 'mRNA vaccines leverage a synthetic strand of messenger RNA (mRNA) encoding a specific pathogen antigen—most often a vira'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.932
+  Avg calls:     17.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q9.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.932
+  Avg calls:     17.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q9.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q9", "question": "Write a technical explanation of how mRNA vaccines work for a medical student.", "success": true, "joint_p": 0.9318751596, "max_sigma": 0.02, "llm_calls_used": 17, "artifact_id": "explanation", "answer": "mRNA vaccines leverage a synthetic strand of messenger RNA (mRNA) encoding a specific pathogen antigen—most often a viral surface protein. This mRNA is encapsulated within lipid nanoparticles that protect it from extracellular RNases and facilitate efficient delivery into host cells.\n\nUpon intramuscular injection, the lipid nanoparticles fuse with the phospholipid bilayer of local cells—particularly muscle fibers and antigen‐presenting cells such as dendritic cells—via endocytosis. Once inside endosomal compartments, the acidic environment and lipid formulation promote endosomal escape, releasing the mRNA into the cytosol.\n\nIn the cytoplasm, host ribosomes recognize the 5′ cap and untranslated regions engineered into the mRNA construct and initiate translation. The ribosomal machinery synthesizes the encoded antigenic protein, which undergoes post‐translational modifications as needed. Newly produced antigens are processed through the proteasome pathway and loaded onto MHC class I molecules for presentation to CD8+ T cells. Simultaneously, some antigen is secreted or released upon cell turnover, allowing uptake by neighboring antigen‐presenting cells and presentation via MHC class II to CD4+ T helper cells.\n\nInteraction of peptide–MHC complexes with T cell receptors triggers adaptive immune activation. CD8+ cytotoxic T lymphocytes are primed to identify and destroy infected cells presenting the antigen, while CD4+ helper cells facilitate B cell maturation and high‐affinity antibody production. Memory B and T cells generated during this response confer long-term immunity.\n\nThus, mRNA vaccines combine precise genetic encoding of antigens with lipid nanoparticle technology to induce robust cellular and humoral immunity without the need for live pathogens or recombinant viral vectors."}
+
+=== batch_12_iter_1_q9 ===
+=== PNSR Trace Log: batch_12_iter_1_q9 ===
+
+
+============================================================
+QUESTION: Write a technical explanation of how mRNA vaccines work for a medical student.
+Budget: 35
+============================================================
+  [GOAL] GOAL(explanation, is, written) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [CREATE] CREATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (mRNA_vaccines, use, lipid_nanoparticles_to_deliver_mrna) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (mRNA, is, translated_by_host_ribosomes) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=98.010 wm_len=4
+  [FACT] (mRNA_vaccines, encode, antigen) | p=0.990 sigma=0.010
+  iter: calls=8/35 terminal=False leaf=False value=97.030 wm_len=5
+  [FACT] (lipid_nanoparticles, protect, mRNA_from_degradation) | p=0.990 sigma=0.010
+  iter: calls=10/35 terminal=False leaf=False value=96.060 wm_len=6
+  [FACT] (explanation, audience, medical_student) | p=0.990 sigma=0.010
+  iter: calls=12/35 terminal=False leaf=False value=95.099 wm_len=7
+  [FACT] (explanation, style, technical) | p=0.980 sigma=0.100
+  iter: calls=14/35 terminal=False leaf=False value=9.320 wm_len=8
+  [FACT] (antigen_proteins, are, processed_and_presented_on_MHC) | p=0.980 sigma=0.020
+  iter: calls=16/35 terminal=False leaf=False value=9.133 wm_len=9
+  [GENERATE] GENERATE(explanation) | p=1.000 sigma=0.000
+  iter: calls=17/35 terminal=False leaf=False value=9.133 wm_len=11
+  [RULE] RULE(FACT(mRNA_vaccines, use, lipid_nanoparticles_to_deliver_mrna) AND | p=0.990 sigma=0.010
+  iter: calls=19/35 terminal=False leaf=False value=9.133 wm_len=13
+  iter: calls=19/35 terminal=True leaf=True value=0.904 wm_len=13
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.904 σ=0.100 | calls=19/35 | 134.3s
+  Answer: 'mRNA vaccines employ a novel mechanism to elicit an adaptive immune response by delivering synthetic messenger RNA (mRNA'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.904
+  Avg calls:     19.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q9.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.904
+  Avg calls:     19.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_1_q9.jsonl
+============================================================
+{"run_name": "batch_12_iter_1_q9", "question": "Write a technical explanation of how mRNA vaccines work for a medical student.", "success": true, "joint_p": 0.9041975354847203, "max_sigma": 0.1, "llm_calls_used": 19, "artifact_id": "explanation", "answer": "mRNA vaccines employ a novel mechanism to elicit an adaptive immune response by delivering synthetic messenger RNA (mRNA) encoding a specific antigen into host cells. To protect the inherently labile mRNA from extracellular RNases and facilitate cellular uptake, the mRNA is encapsulated within lipid nanoparticles (LNPs). These LNPs consist of ionizable lipids, cholesterol, phospholipids, and polyethylene glycol–lipid conjugates that stabilize the particle and enhance endosomal escape after endocytosis.\n\nOnce internalized by antigen‐presenting cells, such as dendritic cells, the LNPs fuse with the endosomal membrane, releasing mRNA into the cytosol. Host ribosomes then translate the mRNA into the encoded antigenic protein. This antigen undergoes post‐translational modifications as needed and is processed via the proteasomal or endolysosomal pathways. Peptide fragments of the antigen are loaded onto major histocompatibility complex (MHC) class I molecules for presentation to CD8⁺ T cells or onto MHC class II molecules for presentation to CD4⁺ T cells.\n\nThe presentation of antigenic peptides on MHC molecules leads to T‐cell activation, clonal expansion, and differentiation. Helper CD4⁺ T cells support B‐cell maturation and antibody production, whereas cytotoxic CD8⁺ T cells can directly lyse infected or aberrant cells expressing the antigen. Additionally, the translated antigen may be secreted or shed and subsequently taken up by other antigen‐presenting cells, amplifying the immune response. The result is the generation of high‐affinity, antigen‐specific antibodies and memory T cells, providing both humoral and cellular immunity against the target pathogen."}
+
+=== batch_12_iter_2_q1 ===
+=== PNSR Trace Log: batch_12_iter_2_q1 ===
+
+
+============================================================
+QUESTION: A patient has type 2 diabetes, hypertension, and stage 3 CKD. Rank these three medications by appropriateness: metformin, an ACE inhibitor, and an SGLT2 inhibitor. Explain your reasoning.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, ranking, acei_sglt2_metformin) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (patient, has, type_2_diabetes) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=3
+  [GIVEN] (patient, has, hypertension) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=4
+  [GIVEN] (patient, has, stage_3_ckd) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=5
+  [FACT] (metformin, is, contraindicated_in_stage_3_ckd) | p=0.200 sigma=0.200
+  iter: calls=7/35 terminal=False leaf=False value=1.000 wm_len=6
+  [FACT] (acei, is, recommended_in_hypertension_with_stage_3_ckd) | p=0.970 sigma=0.030
+  iter: calls=9/35 terminal=False leaf=False value=0.970 wm_len=7
+  [FACT] (sglt2_inhibitor, is, recommended_in_type_2_diabetes_with_stage_3_ckd) | p=0.950 sigma=0.100
+  iter: calls=11/35 terminal=False leaf=False value=0.921 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=12/35 terminal=False leaf=False value=0.921 wm_len=10
+  [RULE] RULE(FACT(acei, is, recommended_in_hypertension_with_stage_3_ckd) AND  | p=0.950 sigma=0.050
+  iter: calls=14/35 terminal=False leaf=False value=0.921 wm_len=12
+  iter: calls=14/35 terminal=True leaf=True value=0.175 wm_len=12
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.175 σ=0.200 | calls=14/35 | 142.5s
+  Answer: 'In this patient with type 2 diabetes, hypertension, and stage 3 chronic kidney disease, an ACE inhibitor should be ranke'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.175
+  Avg calls:     14.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.175
+  Avg calls:     14.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_12_iter_2_q1.jsonl
+============================================================
+{"run_name": "batch_12_iter_2_q1", "question": "A patient has type 2 diabetes, hypertension, and stage 3 CKD. Rank these three medications by appropriateness: metformin, an ACE inhibitor, and an SGLT2 inhibitor. Explain your reasoning.", "success": true, "joint_p": 0.175085, "max_sigma": 0.2, "llm_calls_used": 14, "artifact_id": "answer", "answer": "In this patient with type 2 diabetes, hypertension, and stage 3 chronic kidney disease, an ACE inhibitor should be ranked first, an SGLT2 inhibitor second, and metformin should be avoided due to contraindication.\n\nACE inhibitors take priority because they are strongly recommended for patients with both hypertension and stage 3 CKD. They lower systemic blood pressure, reduce intraglomerular pressure, and slow progression of kidney disease, addressing two of this patient’s key conditions simultaneously.\n\nSGLT2 inhibitors are the next priority, as they improve glycemic control in type 2 diabetes while also providing renal protection and cardiovascular benefits in patients with CKD. Metformin is contraindicated in stage 3 CKD due to the increased risk of lactic acidosis and should not be initiated or continued in this setting."}

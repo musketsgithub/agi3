@@ -1,0 +1,21 @@
+=== PNSR Trace Log: batch_13_iter_3_q8 ===
+
+
+============================================================
+QUESTION: A diagnostic test has 95% sensitivity and 90% specificity. Disease prevalence is 1%. If the test is positive, is the patient likely to have the disease?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, patient_unlikely_to_have_disease_if_test_posi | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [PRIMITIVE] PRIMITIVE(MULTIPLY, 0.95, 0.01) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=4
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 1, 0.90) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=6
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 1, 0.01) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=8
+  [PRIMITIVE] PRIMITIVE(MULTIPLY, 0.09999999999999998, 0.99) | p=1.000 sigma=0.000
+  iter: calls=6/35 terminal=False leaf=False value=100.000 wm_len=10
+  [PRIMITIVE] PRIMITIVE(DIVIDE, 0.0095, 0.10849999999999998) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=100.000 wm_len=12

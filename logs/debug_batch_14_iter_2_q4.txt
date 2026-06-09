@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_2_q4 ===
+
+
+============================================================
+QUESTION: Does water always boil at 100 degrees Celsius? Explain the exception involving pressure.
+Budget: 40
+============================================================

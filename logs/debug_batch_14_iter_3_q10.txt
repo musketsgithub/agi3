@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_3_q10 ===
+
+
+============================================================
+QUESTION: Create a prioritized management plan for a patient with diabetes, hypertension, CKD, obesity, and ACE-inhibitor allergy.
+Budget: 40
+============================================================

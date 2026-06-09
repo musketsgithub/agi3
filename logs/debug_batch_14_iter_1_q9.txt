@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_1_q9 ===
+
+
+============================================================
+QUESTION: If the disease prevalence rose from 1% to 30% while sensitivity and specificity stayed the same, would a positive test become more convincing?
+Budget: 40
+============================================================

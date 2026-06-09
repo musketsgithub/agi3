@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_1_q14 ===
+
+
+============================================================
+QUESTION: A city wants to reduce traffic congestion, pollution, and commuting cost. Compare public transit expansion, congestion pricing, and bike infrastructure.
+Budget: 40
+============================================================

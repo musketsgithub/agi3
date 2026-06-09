@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_2_q2 ===
+
+
+============================================================
+QUESTION: A small study finds a supplement improves memory, but three larger randomized trials find no benefit. Should we believe the supplement works?
+Budget: 40
+============================================================

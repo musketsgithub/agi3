@@ -1,0 +1,7 @@
+=== PNSR Trace Log: batch_14_iter_3_q13 ===
+
+
+============================================================
+QUESTION: Explain how hypertension damages the kidney over time and how kidney disease can worsen hypertension.
+Budget: 40
+============================================================

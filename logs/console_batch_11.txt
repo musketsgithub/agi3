@@ -1,0 +1,424 @@
+
+=== batch_11_iter_2_q0 ===
+=== PNSR Trace Log: batch_11_iter_2_q0 ===
+
+
+============================================================
+QUESTION: If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, whales_are_warm_blooded) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=4/35 terminal=False leaf=False value=99.000 wm_len=3
+  [FACT] (whales, are, mammals) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=98.010 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=7/35 terminal=False leaf=False value=98.010 wm_len=6
+  [RULE] RULE(FACT(mammals, are, warm_blooded) AND FACT(whales, are, mammals) - | p=0.990 sigma=0.010
+  iter: calls=9/35 terminal=False leaf=False value=98.010 wm_len=8
+  iter: calls=9/35 terminal=True leaf=True value=0.970 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.970 σ=0.010 | calls=9/35 | 60.6s
+  Answer: 'Whales are warm-blooded.\n\nWarm-blooded animals, or endotherms, maintain a stable internal body temperature regardless of'
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_2_q0.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.970
+  Avg calls:     9.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_2_q0.jsonl
+============================================================
+{"run_name": "batch_11_iter_2_q0", "question": "If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.", "success": true, "joint_p": 0.9702989999999999, "max_sigma": 0.01, "llm_calls_used": 9, "artifact_id": "answer", "answer": "Whales are warm-blooded.\n\nWarm-blooded animals, or endotherms, maintain a stable internal body temperature regardless of external conditions. This thermoregulation is achieved through metabolic processes that generate heat, allowing these animals to remain active in a range of environmental temperatures.\n\nAll mammals share this warm-blooded characteristic. As mammals, they possess physiological features such as hair, mammary glands, and endothermic metabolism. These traits distinguish them from cold-blooded vertebrates, whose body temperature fluctuates with the environment.\n\nSince whales are classified as mammals, they inherit the warm-blooded nature common to this group. Despite living in aquatic habitats where temperatures can vary, whales’ endothermic metabolism enables them to maintain a constant internal temperature, confirming that whales are indeed warm-blooded."}
+
+=== batch_11_iter_2_q1 ===
+=== PNSR Trace Log: batch_11_iter_2_q1 ===
+
+
+============================================================
+QUESTION: A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?
+Budget: 35
+============================================================
+  [GOAL] GOAL(answer, conclusion, decline_clinically_significant) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 45, 28) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=3
+  [PRIMITIVE] PRIMITIVE(DIVIDE, 17.0, 0.5) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=5
+  [PRIMITIVE] PRIMITIVE(GT, 34.0, 5) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=7
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=9
+  [RULE] RULE(FACT(34.0_gt_5, approximately_equals, 1.0) -> FACT(answer, conclu | p=0.990 sigma=0.050
+  iter: calls=7/35 terminal=False leaf=False value=100.000 wm_len=11
+  iter: calls=7/35 terminal=True leaf=True value=0.990 wm_len=11
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.990 σ=0.050 | calls=7/35 | 68.9s
+  Answer: 'The observed decline is clinically significant.\n\nThe numerical change from 45 to 28 represents a raw decrease of 17 unit'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=FAIL GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_2_q1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.990
+  Avg calls:     7.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  GOAL_refs_artifact     .................... 0% ← FIX THIS
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_2_q1.jsonl
+============================================================
+{"run_name": "batch_11_iter_2_q1", "question": "A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?", "success": true, "joint_p": 0.99, "max_sigma": 0.05, "llm_calls_used": 7, "artifact_id": "answer", "answer": "The observed decline is clinically significant.\n\nThe numerical change from 45 to 28 represents a raw decrease of 17 units. When this 17-unit decrease is standardized by dividing by the measurement’s standard error of 0.5, the resulting value is 34.0. \n\nBecause the standardized change of 34.0 far exceeds the established clinical significance threshold of 5, this decline clearly meets and surpasses the criterion for clinical significance."}
+
+=== batch_11_iter_1_q1 ===
+=== PNSR Trace Log: batch_11_iter_1_q1 ===
+
+
+============================================================
+QUESTION: A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, decline_clinically_significant) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [PRIMITIVE] PRIMITIVE(SUBTRACT, 45, 28) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=4
+  [PRIMITIVE] PRIMITIVE(MULTIPLY, 17.0, 2) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=6
+  [PRIMITIVE] PRIMITIVE(GT, 34.0, 5) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=8
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=6/35 terminal=False leaf=False value=100.000 wm_len=10
+  [RULE] RULE(FACT(34.0_gt_5, approximately_equals, 1.0) -> FACT(answer, conclu | p=0.980 sigma=0.020
+  iter: calls=8/35 terminal=False leaf=False value=100.000 wm_len=12
+  iter: calls=8/35 terminal=True leaf=True value=0.980 wm_len=12
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.980 σ=0.020 | calls=8/35 | 77.6s
+  Answer: 'The decline in score is clinically significant.\n\nBased on the patient’s data, the absolute change from baseline (45) to '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=PASS GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.980
+  Avg calls:     8.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_1_q1.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.980
+  Avg calls:     8.0
+
+DIMENSION PASS RATES:
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  PRIMITIVE_used         #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_1_q1.jsonl
+============================================================
+{"run_name": "batch_11_iter_1_q1", "question": "A patient's eGFR drops from 45 to 28 over 6 months. Is this rate of decline clinically significant (threshold: greater than 5 per year)?", "success": true, "joint_p": 0.98, "max_sigma": 0.02, "llm_calls_used": 8, "artifact_id": "answer", "answer": "The decline in score is clinically significant.\n\nBased on the patient’s data, the absolute change from baseline (45) to follow-up (28) is 17 points. When translated into a percent change (by multiplying by 2), this yields a 34% decline, which markedly exceeds the 5% threshold for clinical significance. Therefore, the observed decrease meets criteria for a clinically significant decline."}
+
+=== batch_11_iter_1_q2 ===
+=== PNSR Trace Log: batch_11_iter_1_q2 ===
+
+
+============================================================
+QUESTION: A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?
+Budget: 35
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GOAL] GOAL(answer, conclusion, increased_bleeding_risk) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [FACT] (ibuprofen, displaces, warfarin) | p=0.850 sigma=0.150
+  iter: calls=4/35 terminal=False leaf=False value=5.667 wm_len=3
+  [FACT] (ibuprofen, increases, free_warfarin) | p=0.950 sigma=0.050
+  iter: calls=6/35 terminal=False leaf=False value=5.383 wm_len=4
+  [FACT] (free_warfarin, increases, bleeding_risk) | p=0.980 sigma=0.020
+  iter: calls=8/35 terminal=False leaf=False value=5.276 wm_len=5
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=9/35 terminal=False leaf=False value=5.276 wm_len=7
+  [RULE] RULE(FACT(ibuprofen, displaces, warfarin) AND FACT(ibuprofen, increase | p=0.970 sigma=0.030
+  iter: calls=11/35 terminal=False leaf=False value=5.276 wm_len=9
+  iter: calls=11/35 terminal=True leaf=True value=0.768 wm_len=9
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.768 σ=0.150 | calls=11/35 | 96.4s
+  Answer: 'Co-administration of ibuprofen and warfarin leads to an increased bleeding risk.\n\nIbuprofen displaces warfarin from its '
+  Scores: CREATE_used=PASS GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.768
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_1_q2.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.768
+  Avg calls:     11.0
+
+DIMENSION PASS RATES:
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  CREATE_used            #################### 100%
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_1_q2.jsonl
+============================================================
+{"run_name": "batch_11_iter_1_q2", "question": "A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?", "success": true, "joint_p": 0.7676095, "max_sigma": 0.15, "llm_calls_used": 11, "artifact_id": "answer", "answer": "Co-administration of ibuprofen and warfarin leads to an increased bleeding risk.\n\nIbuprofen displaces warfarin from its protein-binding sites in the plasma, resulting in higher concentrations of free (unbound) warfarin. Because only unbound warfarin is pharmacologically active, this displacement amplifies the anticoagulant effect beyond the expected therapeutic range.\n\nThe elevated levels of free warfarin enhance its vitamin K–antagonist activity, impairing the synthesis of clotting factors and substantially raising the patient’s propensity to bleed. Clinicians should monitor INR closely or consider alternative analgesics when prescribing ibuprofen to patients on warfarin therapy."}
+
+=== batch_11_iter_2_q2 ===
+=== PNSR Trace Log: batch_11_iter_2_q2 ===
+
+
+============================================================
+QUESTION: A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?
+Budget: 35
+============================================================
+  [GOAL] GOAL(answer, conclusion, bleeding_risk_increased) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GIVEN] (patient, is_on, warfarin) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (patient, takes, ibuprofen) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=3
+  [FACT] (warfarin, is, highly_protein_bound) | p=0.990 sigma=0.010
+  iter: calls=5/35 terminal=False leaf=False value=99.000 wm_len=4
+  [FACT] (ibuprofen, is, highly_protein_bound) | p=0.980 sigma=0.020
+  iter: calls=7/35 terminal=False leaf=False value=48.510 wm_len=5
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=8/35 terminal=False leaf=False value=48.510 wm_len=6
+  [FACT] (ibuprofen, displaces, warfarin) | p=0.850 sigma=0.150
+  iter: calls=10/35 terminal=False leaf=False value=5.498 wm_len=7
+  [FACT] (ibuprofen, displacement_increases, free_warfarin) | p=0.950 sigma=0.100
+  iter: calls=12/35 terminal=False leaf=False value=5.223 wm_len=8
+  [FACT] (free_warfarin, increases, bleeding_risk) | p=0.980 sigma=0.020
+  iter: calls=14/35 terminal=False leaf=False value=5.118 wm_len=9
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=15/35 terminal=False leaf=False value=5.118 wm_len=11
+  [RULE] RULE(FACT(ibuprofen, displaces, warfarin) AND FACT(ibuprofen, displace | p=0.950 sigma=0.100
+  iter: calls=17/35 terminal=False leaf=False value=5.118 wm_len=13
+  iter: calls=17/35 terminal=True leaf=True value=0.752 wm_len=13
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.752 σ=0.150 | calls=17/35 | 115.3s
+  Answer: 'Concomitant use of ibuprofen in a patient receiving warfarin significantly increases the risk of bleeding.\n\nBoth warfari'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.752
+  Avg calls:     17.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_2_q2.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.752
+  Avg calls:     17.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_2_q2.jsonl
+============================================================
+{"run_name": "batch_11_iter_2_q2", "question": "A patient is on warfarin. They start taking ibuprofen. What happens to their bleeding risk and why?", "success": true, "joint_p": 0.7517824999999999, "max_sigma": 0.15, "llm_calls_used": 17, "artifact_id": "answer", "answer": "Concomitant use of ibuprofen in a patient receiving warfarin significantly increases the risk of bleeding.\n\nBoth warfarin and ibuprofen are highly protein-bound drugs. When ibuprofen is introduced, it can displace warfarin from its binding sites on plasma proteins. This displacement leads to a higher concentration of free (unbound) warfarin in the bloodstream.\n\nAn elevated level of free warfarin enhances its anticoagulant effect, directly increasing the patient’s bleeding risk. Clinicians should monitor the patient’s INR closely, watch for any signs of bleeding, and consider alternative, less interactive analgesics or adjust the warfarin dose accordingly."}
+
+=== batch_11_iter_1_q0 ===
+=== PNSR Trace Log: batch_11_iter_1_q0 ===
+
+
+============================================================
+QUESTION: If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.
+Budget: 35
+============================================================
+  [GOAL] GOAL(answer, conclusion, whales_are_warm_blooded) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [GIVEN] (mammals, are, warm_blooded) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=3
+  [GIVEN] (whales, are, mammals) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=6/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=7/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=8/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=9/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=10/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=11/35 terminal=False leaf=False value=100.000 wm_len=4
+  [FACT] (mammals, are, warm_blooded) | p=0.990 sigma=0.010
+  iter: calls=12/35 terminal=False leaf=False value=100.000 wm_len=4
+  [GENERATE] GENERATE(answer) | p=1.000 sigma=0.000
+  iter: calls=13/35 terminal=False leaf=False value=100.000 wm_len=6
+  [RULE] RULE(FACT(mammals, are, warm_blooded) AND FACT(whales, are, mammals) - | p=0.980 sigma=0.020
+  iter: calls=15/35 terminal=False leaf=False value=100.000 wm_len=8
+  iter: calls=15/35 terminal=True leaf=True value=0.980 wm_len=8
+
+--- Run Summary ---
+  ✓ SUCCESS | P=0.980 σ=0.020 | calls=15/35 | 123.2s
+  Answer: 'Whales are warm-blooded animals.\n\nAll mammals possess endothermic physiology, meaning they regulate their own internal b'
+  Scores: CREATE_used=FAIL GOAL_refs_artifact=PASS GIVEN_discipline=PASS PRIMITIVE_used=FAIL GENERATE_called=PASS valid_chain=PASS answer_quality=PASS
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.980
+  Avg calls:     15.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_1_q0.jsonl
+============================================================
+
+============================================================
+BATCH SUMMARY (1 runs)
+============================================================
+  Success rate:  1/1 (100%)
+  Avg joint_p:   0.980
+  Avg calls:     15.0
+
+DIMENSION PASS RATES:
+  CREATE_used            .................... 0% ← FIX THIS
+  PRIMITIVE_used         .................... 0% ← FIX THIS
+  GOAL_refs_artifact     #################### 100%
+  GIVEN_discipline       #################### 100%
+  GENERATE_called        #################### 100%
+  valid_chain            #################### 100%
+  answer_quality         #################### 100%
+
+Traces saved: logs/traces_batch_11_iter_1_q0.jsonl
+============================================================
+{"run_name": "batch_11_iter_1_q0", "question": "If all mammals are warm-blooded, and all whales are mammals, are whales warm-blooded? Show your reasoning chain.", "success": true, "joint_p": 0.98, "max_sigma": 0.02, "llm_calls_used": 15, "artifact_id": "answer", "answer": "Whales are warm-blooded animals.\n\nAll mammals possess endothermic physiology, meaning they regulate their own internal body temperature irrespective of the surrounding environment. As warm-blooded creatures, they maintain a relatively constant core temperature by generating metabolic heat.\n\nWhales belong to the mammalian class, sharing key characteristics such as live birth, nursing their young with milk, and the presence of hair or hair follicles during development. Because whales meet the defining criteria of mammals—and all mammals are warm-blooded—it follows directly that whales too are warm-blooded creatures.\n\nIn practice, whales maintain their body heat through a thick layer of blubber, efficient circulatory adaptations, and high metabolic rates. These features enable them to thrive in cold aquatic environments while keeping their internal temperature stable."}

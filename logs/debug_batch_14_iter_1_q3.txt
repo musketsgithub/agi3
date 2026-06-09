@@ -1,0 +1,9 @@
+=== PNSR Trace Log: batch_14_iter_1_q3 ===
+
+
+============================================================
+QUESTION: A patient reports severe penicillin allergy, but later tolerated amoxicillin twice. How should this evidence change the allergy assessment?
+Budget: 40
+============================================================
+  [CREATE] CREATE(answer) | p=1.000 sigma=0.000
+  iter: calls=1/40 terminal=False leaf=False value=100.000 wm_len=1

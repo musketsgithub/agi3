@@ -1,0 +1,29 @@
+=== PNSR Trace Log: batch_13_iter_3_q12 ===
+
+
+============================================================
+QUESTION: Create a prioritized treatment plan for a patient with type 2 diabetes, hypertension, obesity, and stage 3 CKD.
+Budget: 35
+============================================================
+  [GOAL] GOAL(treatment_plan, is, complete) | p=1.000 sigma=0.000
+  iter: calls=1/35 terminal=False leaf=False value=100.000 wm_len=1
+  [GIVEN] (patient, has, type_2_diabetes) | p=1.000 sigma=0.000
+  iter: calls=2/35 terminal=False leaf=False value=100.000 wm_len=2
+  [CREATE] CREATE(treatment_plan) | p=1.000 sigma=0.000
+  iter: calls=3/35 terminal=False leaf=False value=100.000 wm_len=3
+  [GIVEN] (patient, has, hypertension) | p=1.000 sigma=0.000
+  iter: calls=4/35 terminal=False leaf=False value=100.000 wm_len=4
+  [GIVEN] (patient, has, obesity) | p=1.000 sigma=0.000
+  iter: calls=5/35 terminal=False leaf=False value=100.000 wm_len=5
+  [GIVEN] (patient, has, stage_3_ckd) | p=1.000 sigma=0.000
+  iter: calls=6/35 terminal=False leaf=False value=100.000 wm_len=6
+  [FACT] (lifestyle_modification, is, foundation_of_management) | p=0.980 sigma=0.020
+  iter: calls=8/35 terminal=False leaf=False value=49.000 wm_len=7
+  [FACT] (ace_inhibitor, is, renoprotective_antihypertensive) | p=0.930 sigma=0.050
+  iter: calls=10/35 terminal=False leaf=False value=18.228 wm_len=8
+  [FACT] (metformin, is, first_line_antihyperglycemic) | p=0.990 sigma=0.010
+  iter: calls=12/35 terminal=False leaf=False value=18.046 wm_len=9
+  [FACT] (glp1_agonist, is, beneficial_for_weight_loss) | p=0.980 sigma=0.020
+  iter: calls=14/35 terminal=False leaf=False value=17.685 wm_len=10
+  [FACT] (metformin, is, contraindicated_in_stage_3_ckd) | p=0.100 sigma=0.200
+  iter: calls=16/35 terminal=False leaf=False value=0.442 wm_len=11

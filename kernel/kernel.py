@@ -213,7 +213,7 @@ class Kernel:
         if not triple.is_ground():
             raise ValueError(f"FACT must be ground, got {triple}")
         p = max(0.0, min(1.0, p))
-        sigma2 = max(0.0, min(1.0, sigma2))
+        sigma2 = max(0.0, min(0.25, sigma2))
         entry = BeliefEntry(
             triple=triple, p=p, sigma2=sigma2,
             construct_type=construct_type,
@@ -229,7 +229,7 @@ class Kernel:
         if not self._require_goal(repr(rule)):
             return []
         rule.p = max(0.0, min(1.0, rule.p))
-        rule.sigma2 = max(0.0, min(1.0, rule.sigma2))
+        rule.sigma2 = max(0.0, min(0.25, rule.sigma2))
         self.rules.append(rule)
         self._both(repr(rule), repr(rule))
         return self._fire_rule(rule)
@@ -405,7 +405,11 @@ class Kernel:
 
             # max propagates recursively — each premise's sigma2 already
             # reflects the max over its own derivation chain
-            derived_sigma2 = max([rule.sigma2] + [e.sigma2 for e in premise_entries])
+
+            all_entries = [(rule.p, rule.sigma2)] + [(e.p, e.sigma2) for e in premise_entries]
+            prod_p2 = math.prod(p ** 2 for p, _ in all_entries)
+            prod_p2_plus_s2 = math.prod(p ** 2 + s2 for p, s2 in all_entries)
+            derived_sigma2 = max(0.0, prod_p2_plus_s2 - prod_p2)
 
             new_entry = BeliefEntry(
                 triple=conclusion,
@@ -503,10 +507,16 @@ class Kernel:
         if not scored:
             return 1.0, 0.0, 0
         joint_p = math.prod(e.p for e in scored)
-        max_sigma = max(e.sigma2 for e in scored)
-        n_steps = len(scored)
-        return joint_p, max_sigma, n_steps
 
+        prod_p2 = math.prod(e.p ** 2 for e in scored)
+        prod_p2_plus_s2 = math.prod(e.p ** 2 + e.sigma2 for e in scored)
+        path_sigma2 = max(0.0, prod_p2_plus_s2 - prod_p2)
+
+        path_sigma = math.sqrt(path_sigma2)
+
+        n_steps = len(scored)
+        return joint_p, path_sigma, n_steps
+    
     # -----------------------------------------------------------------------
     # Arithmetic helpers
     # -----------------------------------------------------------------------

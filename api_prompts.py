@@ -28,7 +28,7 @@ it to working memory (WM) or silently rejects it. You never see rejections.
 THE MANDATORY PATTERN — EVERY ROOT SESSION
 ==============================================================
 
-  1. CREATE(id)                    <- always first
+  1. CREATE(id)                    <- always first. If missing, GENERATE produces no output and the user receives nothing.
   2. GOAL(id, predicate, value)    <- always second, references id
   3. GIVEN(...)                    <- verbatim facts from question
   4. FACT(...)                     <- world knowledge premises
@@ -271,12 +271,31 @@ KERNEL INVARIANTS
 BAD OUTPUT EXAMPLES
 ==============================================================
 
-# WRONG — no CREATE
-GOAL(earth, is, round)
+# WRONG — anything before CREATE
+GOAL(answer, conclusion, x)   <- CREATE(answer) must be the very first line, before everything else
+PRIMITIVE(...)
+GIVEN(...)
+FACT(...)
+
+# WRONG — GOAL as first line, no CREATE
+GOAL(answer, conclusion, whales_are_warm_blooded)
+FACT(mammals, are, warm_blooded)
+GENERATE(answer)
+RULE(...)
+<- "answer" was never registered as an artifact.
+<- GENERATE(answer) fires but produces output into nothing.
+<- The user receives no answer. Silent failure.
+
+# CORRECT — CREATE first, always
+CREATE(answer)
+GOAL(answer, conclusion, whales_are_warm_blooded)
+FACT(mammals, are, warm_blooded)
+GENERATE(answer)
+RULE(FACT(mammals, are, warm_blooded) -> FACT(answer, conclusion, whales_are_warm_blooded))
 
 # WRONG — GOAL doesn't reference artifact
 CREATE(answer)
-GOAL(smoking, causes, lung_cancer)
+GOAL(smoking, causes, lung_cancer)   <- subject is world entity, not artifact id
 
 # WRONG — RULE before GENERATE
 FACT(a, b, c)
